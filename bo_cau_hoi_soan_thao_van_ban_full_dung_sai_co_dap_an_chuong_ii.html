@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ngân hàng Đúng/Sai — Soạn thảo văn bản</title>
+<style>
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-subtle: #efeee9;
+  --topbar-bg: rgba(246, 245, 241, 0.88);
+  --ink: #1f221e;
+  --ink-secondary: #585d56;
+  --ink-muted: #848880;
+  --border: #e4e2da;
+  --border-strong: #cbc8be;
+  --accent: #2c4054;
+  --accent-hover: #213142;
+  --accent-soft: #eaeff3;
+  --accent-ink: #ffffff;
+  --ok: #1e6b48;
+  --ok-bg: #eef6f1;
+  --ok-border: #b8d8c5;
+  --no: #9e3838;
+  --no-bg: #fbf1f1;
+  --no-border: #e6c1c1;
+  --warn: #865f14;
+  --warn-bg: #faf5e6;
+  --warn-border: #e7d6ab;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #141513;
+  --surface: #1c1e1b;
+  --surface-subtle: #252723;
+  --topbar-bg: rgba(20, 21, 19, 0.88);
+  --ink: #e7e5df;
+  --ink-secondary: #a6a8a1;
+  --ink-muted: #767a72;
+  --border: #2a2d28;
+  --border-strong: #3d413b;
+  --accent: #8fa9c2;
+  --accent-hover: #a7bed4;
+  --accent-soft: #222a32;
+  --accent-ink: #121518;
+  --ok: #6cc297;
+  --ok-bg: #182720;
+  --ok-border: #2a4939;
+  --no: #e18888;
+  --no-bg: #291c1c;
+  --no-border: #4a2d2d;
+  --warn: #ddb361;
+  --warn-bg: #272217;
+  --warn-border: #493d23;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sticky minimal topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  height: 54px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 550;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.progress-rail {
+  height: 2.5px;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* Main centered reading column */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 18px 72px;
+}
+
+/* Calm editorial header */
+.intro {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3.6vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.intro-sub {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  max-width: 660px;
+}
+
+.stats-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-item strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.stat-item.is-ok strong { color: var(--ok); }
+.stat-item.is-no strong { color: var(--no); }
+
+.stat-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.saved-hint {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.saved-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  opacity: 0.7;
+}
+
+/* Collapsible source disclosure */
+.source-note {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.source-note summary {
+  list-style: none;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+
+.source-note summary::-webkit-details-marker { display: none; }
+.source-note summary:hover { color: var(--ink); }
+
+.source-note summary .chev {
+  transition: transform 0.18s ease;
+  color: var(--ink-muted);
+}
+
+.source-note[open] summary .chev { transform: rotate(180deg); }
+
+.source-note-body {
+  padding: 0 14px 13px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border);
+  padding-top: 11px;
+}
+
+.source-note-body p { margin: 0 0 6px; }
+.source-note-body p:last-child { margin-bottom: 0; }
+
+/* Controls toolbar */
+.controls {
+  margin-bottom: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chapter-tabs {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 550;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.tab-count {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 32px 0 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-input::placeholder { color: var(--ink-muted); }
+.search-input:focus { border-color: var(--accent); }
+
+.search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 6px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-clear.show { display: inline-flex; }
+.search-clear:hover { color: var(--ink); background: var(--surface-subtle); }
+
+/* Status filter chips & mode switch */
+.chips-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.chip .n { opacity: 0.72; font-size: 11.5px; }
+
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.switch {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.18s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.mode-toggle input:checked + .switch { background: var(--accent); }
+.mode-toggle input:checked + .switch::after { transform: translateX(14px); }
+
+/* Chapter section divider */
+.chapter-heading {
+  margin: 26px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chapter-heading:first-child { margin-top: 4px; }
+
+.chapter-heading h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.chapter-heading span {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Question card */
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.q-card.is-correct { border-color: var(--ok-border); }
+.q-card.is-wrong { border-color: var(--no-border); }
+.q-card.is-unverified.is-answered { border-color: var(--warn-border); }
+
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.q-num {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-subtle);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.q-badge {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--ink-muted);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.q-badge.warn {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.bm-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.bm-btn:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+
+.bm-btn.active {
+  color: var(--warn);
+}
+
+.q-stem {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.q-stem p { margin: 0; }
+
+.doc-snippet {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-left: 2.5px solid var(--border-strong);
+  background: var(--surface-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: grid;
+  gap: 4px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.sample-token {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin: 1px 1px;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.doc-snippet .sample-token {
+  background: var(--surface);
+}
+
+.orig-note {
+  font-size: 0.85em;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Answer buttons */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.choice-btn {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 550;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.choice-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.choice-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choice-btn .kbd {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 1.5;
+  display: none;
+}
+
+.focus-card .choice-btn .kbd { display: inline-block; }
+
+.choice-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.choice-btn.state-ok {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 650;
+}
+
+.choice-btn.state-no {
+  border-color: var(--no-border);
+  background: var(--no-bg);
+  color: var(--no);
+  font-weight: 650;
+}
+
+.choice-btn.state-warn {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 650;
+}
+
+/* Inline feedback */
+.feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  line-height: 1.55;
+  border-left: 3px solid transparent;
+  animation: fadeSlide 0.18s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feedback.ok {
+  background: var(--ok-bg);
+  border-left-color: var(--ok);
+  color: var(--ok);
+}
+
+.feedback.no {
+  background: var(--no-bg);
+  border-left-color: var(--no);
+  color: var(--no);
+}
+
+.feedback.warn {
+  background: var(--warn-bg);
+  border-left-color: var(--warn);
+  color: var(--warn);
+}
+
+.feedback-head {
+  font-weight: 650;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.feedback-body {
+  color: var(--ink);
+  opacity: 0.88;
+}
+
+/* Gap indicator card */
+.gap-card {
+  padding: 13px 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  background: transparent;
+}
+
+.gap-card strong {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+/* Focus mode container */
+.focus-stage {
+  display: grid;
+  gap: 14px;
+}
+
+.focus-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-card {
+  padding: 28px 28px;
+}
+
+.focus-card .q-stem {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.focus-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kbd-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* Buttons */
+.btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 0 10px;
+}
+.btn-ghost:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--no);
+  border-color: var(--no-border);
+}
+.btn-danger-ghost:hover {
+  background: var(--no-bg);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Action bar */
+.action-bar {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Result panel */
+.result-panel {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.result-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.score-big {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-sub {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.accuracy-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.accuracy-fill {
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.3s ease;
+}
+
+.result-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.metric-box {
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-md);
+}
+
+.metric-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.metric-val {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.metric-val.ok { color: var(--ok); }
+.metric-val.no { color: var(--no); }
+.metric-val.warn { color: var(--warn); }
+
+.result-note {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  background: var(--surface-subtle);
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.review-list {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.review-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.review-item:last-child { border-bottom: 0; }
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.pill {
+  font-size: 11px;
+  font-weight: 650;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.no { background: var(--no-bg); color: var(--no); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+
+.review-explain {
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--ink-secondary);
+}
+
+.empty-state p { margin: 0 0 12px; font-size: 14px; }
+
+.hidden { display: none !important; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .topbar-inner { padding: 0 12px; gap: 8px; }
+  .brand-meta { display: none; }
+  .brand-title { font-size: 12.5px; }
+  .seg-btn { padding: 4px 8px; font-size: 12px; }
+  .container { padding: 20px 12px 60px; }
+  .q-card, .focus-card { padding: 16px 16px; }
+  .focus-card .q-stem { font-size: 15.5px; }
+  .saved-hint { margin-left: 0; width: 100%; }
+  .result-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kbd-hint, .focus-card .choice-btn .kbd { display: none; }
+  .chapter-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .tab-btn { text-align: center; padding: 6px 6px; font-size: 12.5px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; max-width: 100%; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips-row { flex-direction: column; align-items: stretch; }
+  .mode-toggle { align-self: flex-start; }
+  .action-bar { flex-direction: column; align-items: stretch; }
+  .action-group { width: 100%; }
+  .action-group .btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .topbar, .controls, .action-bar, .kbd-hint, .focus-nav, .bm-btn, .source-note { display: none !important; }
+  .container { max-width: 100%; padding: 0; }
+  .q-card { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 8px; padding: 12px; }
+  .choice-btn .kbd { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">Soạn thảo văn bản · Đúng/Sai</span>
+      <span class="brand-meta" id="topMeta">0 / 169</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="segmented" role="group" aria-label="Chế độ xem">
+        <button type="button" class="seg-btn active" id="viewListBtn" title="Xem theo danh sách">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          <span>Danh sách</span>
+        </button>
+        <button type="button" class="seg-btn" id="viewFocusBtn" title="Tập trung từng câu một">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
+          <span>1 câu</span>
+        </button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <div class="eyebrow">Ôn luyện tĩnh · Tự lưu tiến độ</div>
+    <h1>Ngân hàng câu hỏi Đúng / Sai</h1>
+    <p class="intro-sub">Giữ nguyên câu chữ và thứ tự từ tài liệu gốc. Chọn từng nhận định để ôn luyện theo nhịp chậm rãi hoặc chuyển sang chế độ <strong>1 câu</strong> khi muốn tập trung.</p>
+    <div class="stats-line" id="statsLine">
+      <span class="stat-item">Đã làm <strong id="statDone">0</strong>/169</span>
+      <span class="stat-sep" aria-hidden="true"></span>
+      <span class="stat-item is-ok">Đúng <strong id="statOk">0</strong></span>
+      <span class="stat-sep" aria-hidden="true"></span>
+      <span class="stat-item is-no">Sai <strong id="statNo">0</strong></span>
+      <span class="stat-sep" aria-hidden="true"></span>
+      <span class="stat-item">Chưa xác minh <strong id="statUnv">1</strong></span>
+      <span class="saved-hint" id="savedHint"><span class="saved-dot" aria-hidden="true"></span>Đã lưu trên máy</span>
+    </div>
+
+    <details class="source-note">
+      <summary>
+        <span>Thông tin nguồn &amp; câu bị thiếu (câu 33–38 Chương II)</span>
+        <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="source-note-body">
+        <p><strong>Phạm vi:</strong> 169 câu có nội dung gồm 33 câu Chương I (đều có đáp án tham khảo) và 136 câu Chương II (135 câu đã có đáp án tham khảo, 01 câu chưa thể xác định do dòng ký hiệu bị thiếu trong bản trích xuất; giữ nguyên câu trùng số 26 và 27).</p>
+        <p><strong>Phần bị thiếu:</strong> Bản trích xuất gốc không có nội dung câu 33–37 Chương II và chỉ còn sót một dòng cuối của câu 38. Vị trí 33–38 được đánh dấu ngay giữa câu 32 và câu 39, không tự dựng lại.</p>
+        <p><strong>Cơ sở đáp án:</strong> Phần thể thức Chương II được đối chiếu theo Thông tư 01/2011/TT-BNV (phù hợp giai đoạn tài liệu năm 2018; đã hết hiệu lực từ 15/06/2020). Khi áp dụng thực tế hiện nay cần đối chiếu Nghị định 30/2020/NĐ-CP.</p>
+        <p><strong>Lưu ý pháp lý:</strong> Tài liệu gốc biên soạn theo giai đoạn năm 2018; một số quy định về văn bản và tên cơ quan đã thay đổi. Đáp án hiển thị mang tính tham khảo và không tự đoán cho các câu chưa xác minh.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="controls" aria-label="Bộ lọc câu hỏi">
+    <div class="controls-row">
+      <div class="chapter-tabs" role="tablist" aria-label="Chọn chương">
+        <button type="button" class="tab-btn active" data-chapter="all" role="tab" aria-selected="true">Tất cả<span class="tab-count">169</span></button>
+        <button type="button" class="tab-btn" data-chapter="Chương I" role="tab" aria-selected="false">Chương I<span class="tab-count">33</span></button>
+        <button type="button" class="tab-btn" data-chapter="Chương II" role="tab" aria-selected="false">Chương II<span class="tab-count">136</span></button>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Tìm số câu hoặc từ khóa (vd: quốc hiệu, chữ ký...)" autocomplete="off">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Xóa từ khóa tìm kiếm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="chips-row">
+      <div class="chips" id="statusChips" role="group" aria-label="Lọc theo trạng thái">
+        <button type="button" class="chip active" data-status="all">Tất cả <span class="n" id="cntAll">169</span></button>
+        <button type="button" class="chip" data-status="unanswered">Chưa làm <span class="n" id="cntUnans">169</span></button>
+        <button type="button" class="chip" data-status="wrong">Làm sai <span class="n" id="cntWrong">0</span></button>
+        <button type="button" class="chip" data-status="bookmarked">Đánh dấu <span class="n" id="cntBm">0</span></button>
+        <button type="button" class="chip" data-status="graded">Có đáp án <span class="n" id="cntGraded">168</span></button>
+        <button type="button" class="chip" data-status="unverified">Chưa xác minh <span class="n" id="cntUnv">1</span></button>
+      </div>
+
+      <label class="mode-toggle" title="Tắt để giả lập thi thử: chỉ hiện đúng/sai khi bấm Tổng kết">
+        <input type="checkbox" id="instantToggle" class="sr-only" checked>
+        <span class="switch" aria-hidden="true"></span>
+        <span>Hiện giải thích ngay</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- List View -->
+  <section id="listView" aria-live="polite">
+    <div id="questionList" class="question-list"></div>
+  </section>
+
+  <!-- Focus (1-question) View -->
+  <section id="focusView" class="focus-stage hidden" aria-live="polite">
+    <div class="focus-top">
+      <span id="focusCounter">Câu 1 / 169</span>
+      <button type="button" class="btn btn-ghost" id="randomBtn" style="min-height:32px;font-size:12.5px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        Câu ngẫu nhiên
+      </button>
+    </div>
+    <div id="focusSlot"></div>
+    <div class="focus-nav">
+      <button type="button" class="btn btn-secondary" id="prevFocusBtn">← Câu trước</button>
+      <button type="button" class="btn btn-primary" id="nextFocusBtn">Câu tiếp →</button>
+    </div>
+    <div class="kbd-hint">Phím tắt: <strong>D / 1</strong> Đúng · <strong>S / 2</strong> Sai · <strong>← / → / Space</strong> chuyển câu · <strong>B</strong> đánh dấu</div>
+  </section>
+
+  <!-- Bottom Actions -->
+  <div class="action-bar">
+    <div class="action-group">
+      <button type="button" class="btn btn-primary" id="summaryBtn">Xem tổng kết &amp; đáp án</button>
+      <button type="button" class="btn btn-secondary hidden" id="retryWrongBtn">Ôn lại câu sai</button>
+    </div>
+    <div class="action-group">
+      <button type="button" class="btn btn-ghost" id="resetBtn">Xóa tiến độ</button>
+      <button type="button" class="btn btn-danger-ghost hidden" id="confirmResetBtn">Xác nhận xóa</button>
+      <button type="button" class="btn btn-ghost hidden" id="cancelResetBtn">Hủy</button>
+    </div>
+  </div>
+
+  <!-- Summary Panel -->
+  <section id="resultPanel" class="result-panel hidden" aria-label="Tổng kết ôn luyện">
+    <div class="result-top">
+      <div>
+        <div class="eyebrow">Tổng kết phiên ôn luyện</div>
+        <div class="score-big" id="scoreBig">0 / 0</div>
+        <div class="score-sub" id="scoreSub"></div>
+      </div>
+      <div class="action-group">
+        <button type="button" class="btn btn-secondary" id="reviewWrongJumpBtn" style="min-height:36px">Lọc câu sai</button>
+        <button type="button" class="btn btn-ghost" id="closeResultBtn" style="min-height:36px">Đóng</button>
+      </div>
+    </div>
+
+    <div class="accuracy-bar" aria-hidden="true">
+      <div class="accuracy-fill" id="accuracyFill" style="width:0%"></div>
+    </div>
+
+    <div class="result-metrics">
+      <div class="metric-box"><div class="metric-label">Đã làm</div><div class="metric-val" id="mDone">0/169</div></div>
+      <div class="metric-box"><div class="metric-label">Trả lời đúng</div><div class="metric-val ok" id="mOk">0</div></div>
+      <div class="metric-box"><div class="metric-label">Trả lời sai</div><div class="metric-val no" id="mNo">0</div></div>
+      <div class="metric-box"><div class="metric-label">Chưa xác minh</div><div class="metric-val warn" id="mUnv">0</div></div>
+    </div>
+
+    <div class="result-note">
+      Đáp án này là đáp án tham khảo do đối chiếu quy tắc, không phải đáp án chính thức của giảng viên. Vì bộ bài tập được biên soạn năm 2018, phần thể thức Chương II được đối chiếu theo <a href="https://chinhphu.vn/default.aspx?docid=99777&pageid=27160" target="_blank" rel="noopener">Thông tư 01/2011/TT-BNV</a> (đã hết hiệu lực từ 15/06/2020). Khi soạn văn bản hiện nay, cần áp dụng <a href="https://vbpl.moj.gov.vn/bonoivu/Pages/vbpq-toanvan.aspx?ItemID=141142&dvid=320" target="_blank" rel="noopener">Nghị định 30/2020/NĐ-CP</a>. Riêng câu 32 Chương II không còn dòng ký hiệu trong bản trích xuất nên không thể xác định đáp án.
+    </div>
+
+    <div class="chips" id="reviewFilterChips" role="group" aria-label="Lọc bảng đối chiếu">
+      <button type="button" class="chip active" data-rev="all">Tất cả đã chấm (168)</button>
+      <button type="button" class="chip" data-rev="wrong">Chỉ câu sai</button>
+      <button type="button" class="chip" data-rev="bookmarked">Câu đánh dấu</button>
+      <button type="button" class="chip" data-rev="unverified">Chưa xác minh (1)</button>
+    </div>
+
+    <div id="reviewList" class="review-list"></div>
+  </section>
+</main>
+
+<script>
+const ITEMS = [{"chapter":"Chương I","number":1,"text":"Hiến pháp là văn bản có giá trị pháp lý cao nhất.","key":true,"explain":"Hiến pháp có hiệu lực pháp lý cao nhất trong hệ thống pháp luật.","graded":true,"uid":"c1-1"},{"chapter":"Chương I","number":2,"text":"Hiến pháp là văn bản cá biệt","key":false,"explain":"Hiến pháp là văn bản quy phạm pháp luật, không phải văn bản cá biệt.","graded":true,"uid":"c1-2"},{"chapter":"Chương I","number":3,"text":"Luật là văn bản do Chủ tịch nước ban hành.","key":false,"explain":"Luật do Quốc hội ban hành; Chủ tịch nước công bố luật và ban hành lệnh, quyết định theo thẩm quyền.","graded":true,"uid":"c1-3"},{"chapter":"Chương I","number":4,"text":"Lệnh của Chủ tịch nước là văn bản chứa đựng quy tắc xử riệng *(nguyên văn)*","key":false,"explain":"Lệnh của Chủ tịch nước không thể mặc nhiên được xem là văn bản chứa quy tắc xử sự riêng; câu gốc có lỗi đánh máy “riệng”.","graded":true,"uid":"c1-4"},{"chapter":"Chương I","number":5,"text":"Quyết định của Chủ tịch nước có giá trị pháp lý cao nhất.","key":false,"explain":"Hiến pháp mới là văn bản có giá trị pháp lý cao nhất.","graded":true,"uid":"c1-5"},{"chapter":"Chương I","number":6,"text":"Quyết định luôn chứa đựng quy tắc xử sự riêng.","key":false,"explain":"Quyết định có thể là văn bản quy phạm pháp luật hoặc văn bản cá biệt tùy chủ thể, nội dung và thẩm quyền.","graded":true,"uid":"c1-6"},{"chapter":"Chương I","number":7,"text":"Chỉ thị luôn là văn bản cá biệt","key":false,"explain":"Không thể nói chỉ thị luôn là văn bản cá biệt; phải xét loại, chủ thể và thời kỳ pháp luật áp dụng.","graded":true,"uid":"c1-7"},{"chapter":"Chương I","number":8,"text":"Nghị quyết luôn là văn bản quy phạm pháp luật","key":false,"explain":"Nghị quyết có thể là văn bản quy phạm pháp luật hoặc nghị quyết cá biệt.","graded":true,"uid":"c1-8"},{"chapter":"Chương I","number":9,"text":"Quyết định luôn được áp dụng một lần","key":false,"explain":"Quyết định quy phạm pháp luật được áp dụng nhiều lần; quyết định cá biệt thường áp dụng cho vụ việc/đối tượng xác định.","graded":true,"uid":"c1-9"},{"chapter":"Chương I","number":10,"text":"Chỉ thị có thể chứa đựng quy tắc xử sự chung","key":true,"explain":"Chỉ thị trong hệ thống pháp luật ở giai đoạn trước có thể chứa quy tắc xử sự chung; cần lưu ý thay đổi pháp luật theo thời kỳ.","graded":true,"uid":"c1-10"},{"chapter":"Chương I","number":11,"text":"Quyết định luôn là văn bản quy phạm pháp luật.","key":false,"explain":"Không phải mọi quyết định đều là văn bản quy phạm pháp luật.","graded":true,"uid":"c1-11"},{"chapter":"Chương I","number":12,"text":"Nghị định là văn bản được áp dụng một lần","key":false,"explain":"Nghị định là văn bản quy phạm pháp luật, được áp dụng nhiều lần.","graded":true,"uid":"c1-12"},{"chapter":"Chương I","number":13,"text":"Nghị định là văn bản cá biệt.","key":false,"explain":"Nghị định là văn bản quy phạm pháp luật, không phải văn bản cá biệt.","graded":true,"uid":"c1-13"},{"chapter":"Chương I","number":14,"text":"Thông tư là văn bản chứa đựng quy tắc xử sự chung.","key":true,"explain":"Thông tư là loại văn bản quy phạm pháp luật, chứa quy tắc xử sự chung.","graded":true,"uid":"c1-14"},{"chapter":"Chương I","number":15,"text":"Thông tư là văn bản được áp dụng nhiều lần.","key":true,"explain":"Thông tư quy phạm pháp luật được áp dụng nhiều lần.","graded":true,"uid":"c1-15"},{"chapter":"Chương I","number":16,"text":"Viện trưởng Viện Kiểm sát nhân dân tối cao có quyền ban hành hai loại văn bản quy phạm pháp luật là: Quyết định và Thông tư.","key":false,"explain":"Viện trưởng VKSND tối cao không có thẩm quyền ban hành cả hai loại “Quyết định và Thông tư” như nhận định; thẩm quyền văn bản phụ thuộc luật từng thời kỳ.","graded":true,"uid":"c1-16"},{"chapter":"Chương I","number":17,"text":"Pháp lệnh là văn bản chứa đựng các quy tắc xử sự chung.","key":true,"explain":"Pháp lệnh do UBTVQH ban hành và chứa quy tắc xử sự chung.","graded":true,"uid":"c1-17"},{"chapter":"Chương I","number":18,"text":"Pháp lệnh do Quốc hội ban hành","key":false,"explain":"Pháp lệnh thuộc thẩm quyền ban hành của Ủy ban thường vụ Quốc hội, không phải Quốc hội.","graded":true,"uid":"c1-18"},{"chapter":"Chương I","number":19,"text":"Quốc hội có quyền ban hành mọi loại văn bản quy phạm pháp luật.","key":false,"explain":"Quốc hội không ban hành mọi loại văn bản quy phạm pháp luật; mỗi chủ thể có thẩm quyền riêng.","graded":true,"uid":"c1-19"},{"chapter":"Chương I","number":20,"text":"Quyết địnhh *(nguyên văn)* của Bộ trưởng Bộ lao động – Thương binh và Xã hội là văn bản quy phạm pháp luật","key":false,"explain":"Theo hệ thống pháp luật áp dụng tại thời điểm tài liệu, Bộ trưởng ban hành thông tư; quyết định cá biệt không mặc nhiên là VBQPPL.","graded":true,"uid":"c1-20"},{"chapter":"Chương I","number":21,"text":"Sở Tài chính có quyền phối hợp với Sở Tư pháp ban hành văn bản quy phạm pháp luật liên tịch.","key":false,"explain":"Sở Tài chính và Sở Tư pháp không có thẩm quyền phối hợp ban hành văn bản QPPL liên tịch.","graded":true,"uid":"c1-21"},{"chapter":"Chương I","number":22,"text":"Bộ Tư pháp có thể phố hợp *(nguyên văn)* với Sở Nội vụ để ban hành Thông tư liên tịch","key":false,"explain":"Bộ Tư pháp và Sở Nội vụ không phải cặp chủ thể có thẩm quyền ban hành thông tư liên tịch.","graded":true,"uid":"c1-22"},{"chapter":"Chương I","number":23,"text":"Ủy ban thường vụ Quốc hội là cơ quan duy nhất có quyền ban hành Nghị quyết quy phạm pháp luật.","key":false,"explain":"UBTVQH không phải chủ thể duy nhất có nghị quyết quy phạm pháp luật.","graded":true,"uid":"c1-23"},{"chapter":"Chương I","number":24,"text":"Văn bản quy phạm pháp luật do Chính phủ ban hành bao gồm: Nghị định, Nghị quyết.","key":false,"explain":"Theo Luật Ban hành VBQPPL 2015 áp dụng khi tài liệu năm 2018 được biên soạn, Chính phủ ban hành nghị định; không ban hành nghị quyết QPPL.","graded":true,"uid":"c1-24"},{"chapter":"Chương I","number":25,"text":"Quốc hội là cơ quan duy nhất ban hành Nghị quyết quy phạm pháp luật.","key":false,"explain":"Không chỉ Quốc hội có thể ban hành nghị quyết QPPL; còn có các chủ thể khác theo luật.","graded":true,"uid":"c1-25"},{"chapter":"Chương I","number":26,"text":"Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Chủ tịch nước có quyền ban hành Thông tư.","key":false,"explain":"Chủ tịch nước không có thẩm quyền ban hành thông tư.","graded":true,"uid":"c1-26"},{"chapter":"Chương I","number":27,"text":"Văn bản quy phạm pháp luật do Chính phủ ban hành bao gồm: Nghị định, Thông tư.","key":false,"explain":"Thông tư không phải văn bản do Chính phủ ban hành.","graded":true,"uid":"c1-27"},{"chapter":"Chương I","number":28,"text":"Quốc hội có quyền ban hành Hiến pháp, Luật, Nghị định.","key":false,"explain":"Quốc hội ban hành Hiến pháp, luật và nghị quyết; nghị định thuộc thẩm quyền Chính phủ.","graded":true,"uid":"c1-28"},{"chapter":"Chương I","number":29,"text":"Văn bản quy phạm pháp luật của Toà án nhân dân tối cao có giá trị pháp lý cao nhất.","key":false,"explain":"Văn bản của TAND tối cao không có giá trị pháp lý cao nhất; Hiến pháp có hiệu lực pháp lý cao nhất.","graded":true,"uid":"c1-29"},{"chapter":"Chương I","number":30,"text":"Thứ tự hiệu lực pháp lý của văn bản từ cao xuống thấp là: Luật, Hiến pháp, Nghị định","key":false,"explain":"Thứ tự đúng phải đặt Hiến pháp trước luật, sau đó mới đến nghị định.","graded":true,"uid":"c1-30"},{"chapter":"Chương I","number":31,"text":"Văn bản quy phạm pháp luật liên tịch bao gồm: Nghị quyết, Nghị định, Thông tư.","key":false,"explain":"Mô tả này không đúng về văn bản QPPL liên tịch; không phải nghị quyết, nghị định, thông tư đều là văn bản liên tịch.","graded":true,"uid":"c1-31"},{"chapter":"Chương I","number":32,"text":"Bộ Tư pháp có thể phối hợp với Trường Đại học Luật để ban hành văn bản quy phạm pháp luật.","key":false,"explain":"Trường đại học không phải chủ thể có thẩm quyền phối hợp với Bộ Tư pháp ban hành VBQPPL.","graded":true,"uid":"c1-32"},{"chapter":"Chương I","number":33,"text":"Ủy ban Nhân dân là cơ quan duy nhất có quyền ban hành Nghị quyết quy phạm pháp luật.","key":false,"explain":"HĐND cũng có thẩm quyền ban hành nghị quyết QPPL; UBND không phải chủ thể duy nhất.","graded":true,"uid":"c1-33"},{"chapter":"Chương II","number":1,"text":"Yếu tố quốc hiệu được trình bày:\n• CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\n• Độc lập- Tự do- Hạnh phúc\n• `--00000--`","key":false,"explain":"Sai. Quốc hiệu phải ghi đúng “CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM”; tiêu ngữ viết “Độc lập - Tự do - Hạnh phúc” với khoảng cách đúng quanh dấu gạch nối. Dấu kẻ dưới tiêu ngữ phải là đường kẻ ngang nét liền.","graded":true,"uid":"c2-1-1"},{"chapter":"Chương II","number":2,"text":"Yếu tố quốc hiệu được trình bày:\n• CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\n• Độc lập- Tự do- Hạnh phúc","key":false,"explain":"Sai. Cụm tiêu ngữ trong câu thiếu khoảng cách chuẩn quanh dấu gạch nối; theo thể thức hướng dẫn, viết “Độc lập - Tự do - Hạnh phúc” và có đường kẻ ngang nét liền bên dưới. Bản trích xuất không thể hiện rõ đường kẻ.","graded":true,"uid":"c2-2-1"},{"chapter":"Chương II","number":3,"text":"Yếu tố quốc hiệu được trình bày:\n• CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VN\n• Độc lập – Tự do – Hạnh phúc","key":false,"explain":"Sai. Quốc hiệu phải ghi đầy đủ “CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM”, không viết tắt “VN”.","graded":true,"uid":"c2-3-1"},{"chapter":"Chương II","number":4,"text":"Văn bản của Trường Đại học Lao động - Xã hội trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• TRƯỜNG ĐẠI HỌC LAO ĐỘNG - XÃ HỘI","key":false,"explain":"Sai. Trường Đại học Lao động - Xã hội trực thuộc Bộ Lao động - Thương binh và Xã hội; phần tên cơ quan cần thể hiện cơ quan chủ quản trực tiếp ở trên và trường ở dưới.","graded":true,"uid":"c2-4-1"},{"chapter":"Chương II","number":5,"text":"Văn bản của Uỷ ban Thường vụ Quốc hội trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• QUỐC HỘI\n• UỶ BAN THƯỜNG VỤ QUỐC HỘI","key":false,"explain":"Sai. Phần tên cơ quan ban hành của văn bản Ủy ban Thường vụ Quốc hội ghi trực tiếp “ỦY BAN THƯỜNG VỤ QUỐC HỘI”; không đặt “QUỐC HỘI” làm dòng cơ quan chủ quản phía trên. Mẫu văn bản của UBTVQH trình bày tên UBTVQH độc lập.","graded":true,"uid":"c2-5-1"},{"chapter":"Chương II","number":6,"text":"Văn bản của Bộ Tư pháp trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• CHÍNH PHỦ\n• BỘ TƯ PHÁP","key":false,"explain":"Sai. Đối với Bộ, cơ quan ngang Bộ, Thông tư 01/2011/TT-BNV quy định không ghi cơ quan chủ quản. Chỉ ghi “BỘ TƯ PHÁP”, không ghi “CHÍNH PHỦ” ở dòng trên.","graded":true,"uid":"c2-6-1"},{"chapter":"Chương II","number":7,"text":"Văn bản của Sở Nội vụ thành phố Hà Nội trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• BỘ NỘI VỤ\n• SỞ NỘI VỤ THÀNH PHỐ HÀ NỘI","key":false,"explain":"Sai. Sở Nội vụ thành phố Hà Nội trực thuộc UBND thành phố Hà Nội, không trực thuộc Bộ Nội vụ. Nếu trình bày hai dòng thì dòng trên là UBND thành phố Hà Nội.","graded":true,"uid":"c2-7-1"},{"chapter":"Chương II","number":8,"text":"Văn bản của Uỷ ban nhân dân quận Cầu Giấy, thành phố Hà Nội trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• UBND THÀNH PHỐ HÀ NỘI\n• UBND QUẬN CẦU GIẤY","key":false,"explain":"Sai. UBND các cấp thuộc nhóm không ghi cơ quan chủ quản theo quy định của Thông tư 01/2011/TT-BNV. Chỉ ghi UBND quận Cầu Giấy, không ghi UBND thành phố Hà Nội ở dòng trên.","graded":true,"uid":"c2-8-1"},{"chapter":"Chương II","number":9,"text":"Văn bản của Hội đồng nhân dân thành phố Huế, tỉnh Thừa Thiên Huế trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• HỘI ĐỒNG NHÂN DÂN THÀNH PHỐ HUẾ\n• `- TỈNH THỪA THIÊN HUẾ`","key":false,"explain":"Sai. HĐND các cấp không ghi cơ quan chủ quản. Không thêm dòng “TỈNH THỪA THIÊN HUẾ” phía trên/dưới tên HĐND thành phố Huế.","graded":true,"uid":"c2-9-1"},{"chapter":"Chương II","number":10,"text":"Văn bản của Tổng Công ty Thép Việt Nam trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• BỘ TÀI CHÍNH\n• TỔNG CÔNG TY THÉP VIỆT NAM","key":false,"explain":"Sai. Bộ Tài chính không phải cơ quan chủ quản trực tiếp của Tổng công ty Thép Việt Nam. Không thể đặt Bộ Tài chính lên trên theo dữ kiện đề.","graded":true,"uid":"c2-10-1"},{"chapter":"Chương II","number":11,"text":"Văn bản của Sở Tài nguyên và Môi trường tỉnh Thanh Hoá trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• UBND TỈNH THANH HOÁ\n• SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG TỈNH THANH HOÁ","key":true,"explain":"Đúng. Sở Tài nguyên và Môi trường tỉnh Thanh Hóa trực thuộc UBND tỉnh Thanh Hóa; ghi cơ quan chủ quản ở dòng trên, Sở ở dòng dưới.","graded":true,"uid":"c2-11-1"},{"chapter":"Chương II","number":12,"text":"Văn bản của Trường Đại học Luật Hà Nội trình bày yếu tố tên cơ quan, tổ chức ban hành văn bản như sau:\n• BỘ TƯ PHÁP\n• TRƯỜNG ĐẠI HỌC LUẬT HÀ NỘI","key":true,"explain":"Đúng. Trường Đại học Luật Hà Nội trực thuộc Bộ Tư pháp; thứ tự Bộ Tư pháp ở trên, trường ở dưới là phù hợp. Khi trình bày, tên cơ quan ban hành ở dòng dưới được in đậm.","graded":true,"uid":"c2-12-1"},{"chapter":"Chương II","number":13,"text":"Luật Thuế xuất khẩu, thuế nhập khẩu số 107 do Quốc hội khoá 13 ban hành năm 2016 đánh số, ký hiệu như sau: `Luật số: 13/107/L-QH`","key":false,"explain":"Sai. Luật số 107 năm 2016 của Quốc hội khóa XIII phải thể hiện số văn bản, năm ban hành và khóa Quốc hội theo dạng “107/2016/QH13”; chuỗi “13/107/L-QH” đảo sai cấu trúc.","graded":true,"uid":"c2-13-1"},{"chapter":"Chương II","number":14,"text":"Nghị quyết số 117 bầu Chủ tịch nước của Quốc hội khoá 13 ban hành năm 2016, đánh số, ký hiệu như sau: `Số: 117/NQ-QH`","key":false,"explain":"Sai. Nghị quyết của Quốc hội khóa XIII năm 2016 cần có năm và khóa Quốc hội, dạng “117/2016/QH13”; không dùng “117/NQ-QH”.","graded":true,"uid":"c2-14-1"},{"chapter":"Chương II","number":15,"text":"Pháp lệnh Cảnh sát môi trường số 10 do Uỷ ban Thường vụ Quốc hội khoá 12 ban hành năm 2010, đánh số, ký hiệu như sau: `Pháp lệnh số: 10/2010/PL-UBTVQH`","key":false,"explain":"Sai. Ký hiệu phải thể hiện số, năm, loại Pháp lệnh và cơ quan ban hành, đồng thời thể hiện khóa UBTVQH theo quy tắc văn bản quy phạm pháp luật; dạng nêu trong đề thiếu “12” của khóa.","graded":true,"uid":"c2-15-1"},{"chapter":"Chương II","number":16,"text":"Nghị quyết số 16 về Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ do UBTVQH khoá 12 ban hành năm 2011, đánh số, ký hiệu như sau: `Số: 16/2011/NQ-UBTVQH`","key":false,"explain":"Sai. Ký hiệu thiếu thông tin khóa Quốc hội. Theo cách ghi văn bản QPPL của thời kỳ này cần thể hiện “UBTVQH12”, không chỉ “UBTVQH”.","graded":true,"uid":"c2-16-1"},{"chapter":"Chương II","number":17,"text":"Lệnh số 15 năm 2015 của Chủ tịch nước, đánh số, ký hiệu như sau: `Số: 15/L-CTN`","key":false,"explain":"Sai. Ký hiệu Lệnh của Chủ tịch nước phải bao gồm năm ban hành: “15/2015/L-CTN”, không phải “15/L-CTN”.","graded":true,"uid":"c2-17-1"},{"chapter":"Chương II","number":18,"text":"Nghị quyết số 3 năm 2016 của Hội đồng Thẩm phán Toà án nhân dân tối cao, đánh số, ký hiệu như sau: `Số: 3/2016/NQ-HĐTPTANDTC`","key":false,"explain":"Sai. Số văn bản dưới 10 phải thêm số 0 phía trước; ký hiệu của Hội đồng Thẩm phán dùng “NQ-HĐTP”. Dạng thường dùng: “03/2016/NQ-HĐTP”.","graded":true,"uid":"c2-18-1"},{"chapter":"Chương II","number":19,"text":"Nghị định số 114 của Chính phủ ban hành năm 2009, đánh số, ký hiệu như sau: `Số: 114/NĐ-CP`","key":false,"explain":"Sai. Số, ký hiệu Nghị định phải có năm ban hành: “114/2009/NĐ-CP”.","graded":true,"uid":"c2-19-1"},{"chapter":"Chương II","number":20,"text":"Thông tư số 37 của Bộ Tài chính ban hành năm 2010, đánh số, ký hiệu như sau: `Số: 37/2010/TTr-BTC`","key":false,"explain":"Sai. Viết tắt của Thông tư là “TT”, không phải “TTr” (Tờ trình). Dạng đúng: “37/2010/TT-BTC”.","graded":true,"uid":"c2-20-1"},{"chapter":"Chương II","number":21,"text":"Quyết định quy phạm pháp luật số 9 của Thủ tướng chính phủ ban hành năm 2011, đánh số, ký hiệu như sau: `Số: 9/2011/QĐ-TTg`","key":false,"explain":"Sai. Số 9 phải thêm số 0 ở phía trước: “09/2011/QĐ-TTg”.","graded":true,"uid":"c2-21-1"},{"chapter":"Chương II","number":22,"text":"Nghị quyết quy phạm pháp luật của Hội đồng nhân dân thành phố Hà Nội số 4 năm 2016, đánh số, ký hiệu như sau: `Số: 04/NQ-HĐND`","key":false,"explain":"Sai. Nghị quyết QPPL của HĐND phải thể hiện năm ban hành; dạng phù hợp là “04/2016/NQ-HĐND”.","graded":true,"uid":"c2-22-1"},{"chapter":"Chương II","number":23,"text":"Chỉ thị quy phạm pháp luật của Uỷ ban nhân dân thành phố Hải Phòng số 10 năm 2015, đánh số, ký hiệu như sau: `Số: 10/2015/UBND-CT`","key":false,"explain":"Sai. Ký hiệu phải đặt loại văn bản trước cơ quan ban hành: “10/2015/CT-UBND”, không phải “UBND-CT”.","graded":true,"uid":"c2-23-1"},{"chapter":"Chương II","number":24,"text":"Biên bản số 8 năm 2011 của Trường Đại học Lao động – Xã hội, đánh số, ký hiệu như sau: `Số: 08/2011/BB-ĐHLĐXH`","key":false,"explain":"Sai. Biên bản là văn bản hành chính thông thường; không ghép năm vào ký hiệu theo cách đề nêu. Dạng: “08/BB-ĐHLĐXH”.","graded":true,"uid":"c2-24-1"},{"chapter":"Chương II","number":25,"text":"Tờ trình số 20 năm 2010 của UBND quận Cầu Giấy, đánh số, ký hiệu như sau: `Số: 20/TT-UBND`","key":false,"explain":"Sai. Tờ trình viết tắt là “TTr”, không phải “TT”. Dạng: “20/TTr-UBND”.","graded":true,"uid":"c2-25-1"},{"chapter":"Chương II","number":26,"text":"*(trùng số)* Quyết định cá biệt số 11 năm 2016 của UBND thành phố Hà Nội, đánh số, ký hiệu như sau: `Số: 11/2016/QĐ-UBND`","key":false,"explain":"Sai. Quyết định cá biệt của UBND thành phố Hà Nội là văn bản hành chính; dạng ký hiệu không ghép năm: “11/QĐ-UBND”.","graded":true,"uid":"c2-26-1"},{"chapter":"Chương II","number":26,"text":"*(trùng số)* Thông báo số 78 năm 2016 của Sở Tài nguyên và Môi trường, đánh số, ký hiệu như sau: `Số: 78/2016/TB-STNMT`","key":false,"explain":"Sai. Thông báo là văn bản hành chính có ký hiệu dạng “78/TB-STNMT”; không ghép năm vào ký hiệu theo cách đề nêu.","graded":true,"uid":"c2-26-2"},{"chapter":"Chương II","number":27,"text":"*(trùng số)* Báo cáo số 32 năm 2016 của Phòng Giáo dục và Đào tạo Quận Thanh Xuân đánh số, ký hiệu như sau: `Số: 032/BC-PGDĐT`","key":false,"explain":"Sai. Số văn bản 32 có từ hai chữ số nên không thêm số 0 ở trước; dạng là “32/BC-PGDĐT”, không phải “032/BC-PGDĐT”.","graded":true,"uid":"c2-27-1"},{"chapter":"Chương II","number":27,"text":"*(trùng số)* Nghị quyết cá biệt số 38 của UBND quận Hai Bà Trưng năm 2015, đánh số, ký hiệu như sau: `Số: 38/2015/NQ-UBND`","key":false,"explain":"Sai. UBND ban hành Quyết định, không ban hành “Nghị quyết cá biệt” theo cách nêu trong đề. Ký hiệu phù hợp là dạng “38/QĐ-UBND”.","graded":true,"uid":"c2-27-2"},{"chapter":"Chương II","number":28,"text":"Công văn số 80 năm 2016 của Bộ Nội vụ do Vụ Công chức Viên chức soạn thảo, đánh số, ký hiệu như sau: `Số: 80/2016/BNV-CCVC`","key":false,"explain":"Sai. Công văn gồm chữ viết tắt cơ quan ban hành trước, đơn vị soạn thảo sau; không ghép năm hoặc chữ “CV”. Dạng: “80/BNV-CCVC”.","graded":true,"uid":"c2-28-1"},{"chapter":"Chương II","number":29,"text":"Công văn số 30 năm 2016 của UBND quận Cầu Giấy do Văn phòng UBND soạn thảo, đánh số, ký hiệu như sau: `Số: 30/CV-UNBD`","key":false,"explain":"Sai. Công văn của UBND quận do Văn phòng soạn thảo ghi cơ quan trước, đơn vị sau; không ghi “CV” và phải sửa lỗi “UNBD”. Dạng minh họa: “30/UBND-VP”.","graded":true,"uid":"c2-29-1"},{"chapter":"Chương II","number":30,"text":"Công văn số 3 năm 2009 của trường Đại học Lao động – Xã hội do Phòng Đào tạo soạn thảo: `Số: 03/ĐT-ĐHLĐXH`","key":false,"explain":"Sai. Công văn của trường do Phòng Đào tạo soạn thảo ghi cơ quan ban hành trước, đơn vị soạn thảo sau: “03/ĐHLĐXH-ĐT”, không đảo ngược thứ tự.","graded":true,"uid":"c2-30-1"},{"chapter":"Chương II","number":31,"text":"Luật số 8 của Quốc hội khoá 12 đánh số, ký hiệu như sau: `Luật số: 70/QH/2016`","key":false,"explain":"Sai. Ký hiệu Luật phải theo cấu trúc số luật/năm ban hành/QH-khóa; “70/QH/2016” sai cấu trúc và không khớp số Luật 8. Năm ban hành cần được xác định từ chính văn bản.","graded":true,"uid":"c2-31-1"},{"chapter":"Chương II","number":32,"text":"Pháp lệnh số 90 của UBTVQH khoá 12 đánh số, ký hiệu như sau: *(chưa trích xuất được dòng ký hiệu ở trang 56)*","key":null,"explain":"Chưa thể xác định Đúng/Sai vì bản văn bản trích xuất không còn dòng ký hiệu được đem ra nhận xét. Cần xem trang 56 của PDF gốc; hệ thống không tự dựng lại phần bị mất.","graded":false,"uid":"c2-32-1"},{"chapter":"Chương II","number":39,"text":"Tờ trình của Bộ Lao động – Thương binh và Xã hội số 15 năm 2016 đánh số, ký hiệu như sau: `Số: 015/TT-BLĐ-TB – XH`","key":false,"explain":"Sai. Tờ trình viết tắt là “TTr”; ký hiệu văn bản hành chính không ghép năm như đề. Dạng phù hợp: “15/TTr-BLĐTBXH”.","graded":true,"uid":"c2-39-1"},{"chapter":"Chương II","number":40,"text":"Báo cáo của Bộ Tài nguyên và Môi trường số 67 năm 2016 đánh số, ký hiệu như sau: `Số: 067/2016/BC-BTNMT`","key":false,"explain":"Sai. Báo cáo là văn bản hành chính; số 67 không cần thêm số 0 và ký hiệu không ghép năm. Dạng: “67/BC-BTNMT”.","graded":true,"uid":"c2-40-1"},{"chapter":"Chương II","number":41,"text":"Thông báo của Sở Giáo dục và Đào tạo Thành phố Hà Nội số 54 năm 2016 đánh số, ký hiệu như sau: `Số: 54/ SGD&ĐT – TB`","key":false,"explain":"Sai. Thông báo viết tắt “TB”; cơ quan ban hành đứng trước theo cấu trúc văn bản có tên loại. Dạng: “54/TB-SGDĐT”.","graded":true,"uid":"c2-41-1"},{"chapter":"Chương II","number":42,"text":"Quyết định Quy định tiêu chuẩn các ngạch Thanh tra viên quốc phòng của Thủ tướng Chính phủ số 31 năm 2016 đánh số, ký hiệu như sau: `Số: 31/QĐ – TTCP`","key":false,"explain":"Sai. Đây là Quyết định của Thủ tướng Chính phủ; ký hiệu phải dùng “QĐ-TTg”, không phải “QĐ-TTCP”. Dạng: “31/2016/QĐ-TTg”.","graded":true,"uid":"c2-42-1"},{"chapter":"Chương II","number":43,"text":"Nghị quyết số 3 năm 2016 của Hội đồng nhân dân Thành phố Hà Nội về việc Quy định mức thu học phí đối với giáo dục mầm non, giáo dục phổ thông công lập năm học 2016 - 2017 và mức thu học phí đối với giáo dục đại học, giáo dục nghề nghiệp công lập từ năm học 2016 - 2017 đến năm học 2020 - 2021 của thành phố Hà Nội đánh số, ký hiệu như sau: `Số: 3/NQ – HĐND`","key":false,"explain":"Sai. Nghị quyết QPPL phải có năm ban hành và số dưới 10 phải thêm số 0. Dạng: “03/2016/NQ-HĐND”.","graded":true,"uid":"c2-43-1"},{"chapter":"Chương II","number":44,"text":"Nghị quyết số 9 năm 2016 của Hội đồng Nhân dân Thành phố Hà Nội về việc phê chuẩn danh sách ủy viên của Ban Pháp chế HĐND Thành phố khóa XV, nhiệm kỳ 2016 2021 đánh số, ký hiệu như sau: `Số: 09/2016/NQ-HĐND`","key":true,"explain":"Đúng. “09/2016/NQ-HĐND” đã có số 09, năm ban hành và ký hiệu cơ quan ban hành phù hợp.","graded":true,"uid":"c2-44-1"},{"chapter":"Chương II","number":45,"text":"Công văn số 108 năm 2016 của Bộ Giáo dục và Đào tạo do Vụ Tổ chức cán bộ soạn thảo đánh số, ký hiệu như sau: `Số: 108/2016/TCCB-BGD-ĐT`","key":false,"explain":"Sai. Công văn ghi cơ quan ban hành trước, đơn vị soạn thảo sau; không ghép năm. Dạng: “108/BGDĐT-TCCB”.","graded":true,"uid":"c2-45-1"},{"chapter":"Chương II","number":46,"text":"Công văn số 34 năm 2016 của Bộ Kế hoạch và Đầu tư do Vụ Pháp chế soạn thảo đánh số, ký hiệu như sau: `Số: 034/CV-BKH-ĐT`","key":false,"explain":"Sai. Công văn không dùng ký hiệu “CV” theo dạng nêu; thứ tự là cơ quan ban hành trước, đơn vị soạn thảo sau, số 34 không cần số 0: “34/BKHĐT-PC”.","graded":true,"uid":"c2-46-1"},{"chapter":"Chương II","number":47,"text":"Công văn số 89 năm 2016 của Uỷ ban nhân dân do Phòng Công nghiệp Xây dựng soạn thảo đánh số, ký hiệu như sau: `Số: 89/ CNXD – UB`","key":false,"explain":"Sai. Công văn do UBND ban hành cần ghi cơ quan trước rồi đến đơn vị soạn thảo: “89/UBND-CNXD”, không đảo thứ tự.","graded":true,"uid":"c2-47-1"},{"chapter":"Chương II","number":48,"text":"Quyết định số 7 năm 2016 về việc khen thưởng ông Nguyễn A của Chủ tịch UBND đánh số, ký hiệu như sau: `Số: 7/2016/QĐ – СТ`","key":false,"explain":"Sai. Số 7 phải ghi thêm số 0 phía trước: “07/2016/QĐ-CT” theo cách đánh số văn bản được nêu trong bài tập.","graded":true,"uid":"c2-48-1"},{"chapter":"Chương II","number":49,"text":"Quyết định số 4 năm 2016 của Bộ trưởng Bộ Y tế về việc thành lập Ban chỉ đạo phòng chống dịch cúm gia cầm đánh số, ký hiệu như sau: `Số: 4/2016/ BT – QĐ`","key":false,"explain":"Sai. Ký hiệu đúng phải thể hiện loại Quyết định trước cơ quan ban hành; số 4 phải thêm số 0. Dạng: “04/2016/QĐ-BYT”.","graded":true,"uid":"c2-49-1"},{"chapter":"Chương II","number":50,"text":"Thông tư liên tịch số 81 năm 2016 giữa Bộ Tài nguyên và Môi trường với Bộ Tài chính đánh số, ký hiệu như sau: `Số: 81/TT-BTNMT – BTC`","key":false,"explain":"Sai. Thông tư liên tịch phải dùng ký hiệu “TTLT” và ghi đủ các cơ quan ban hành: “81/2016/TTLT-BTNMT-BTC”.","graded":true,"uid":"c2-50-1"},{"chapter":"Chương II","number":51,"text":"Yếu tố địa danh ghi trên văn bản của Đại học Huế có trụ sở tại thành phố Huế, tỉnh Thừa Thiên Huế được trình bày như sau: `Huế, ngày 2 tháng 2 năm 2016`","key":false,"explain":"Sai. Văn bản của cơ sở trung ương đặt trụ sở tại tỉnh Thừa Thiên Huế ghi địa danh cấp tỉnh là “Thừa Thiên Huế”; ngày và tháng 2 phải ghi đủ hai chữ số: “02 tháng 02”.","graded":true,"uid":"c2-51-1"},{"chapter":"Chương II","number":52,"text":"Yếu tố địa danh ghi trên văn bản của Sở Công thương TP Hải Phòng có trụ sở tại Quận Ngô Quyền, TP Hải Phòng được trình bày như sau: `Ngô Quyền, ngày 3 tháng 1 năm 2016`","key":false,"explain":"Sai. Sở là cơ quan cấp tỉnh tại thành phố trực thuộc trung ương nên địa danh là “Hải Phòng”, không phải quận Ngô Quyền; ngày 3 và tháng 1 phải viết “03 tháng 01”.","graded":true,"uid":"c2-52-1"},{"chapter":"Chương II","number":53,"text":"Yếu tố địa danh ghi trên văn bản của Phòng Tài chính Kế hoạch quận Lê Chân, TP Hải Phòng có trụ sở tại quận Lê Chân, TP Hải Phòng được trình bày như sau: `Hải Phòng, ngày 12 tháng 03 năm 2016`","key":false,"explain":"Sai. Phòng cấp quận ghi địa danh theo đơn vị hành chính cấp quận là “Lê Chân”, không phải Hải Phòng. Tháng 03 phải có số 0 phía trước.","graded":true,"uid":"c2-53-1"},{"chapter":"Chương II","number":54,"text":"Yếu tố địa danh ghi trên văn bản của Bảo hiểm xã hội thị xã Lai Châu có trụ sở tại thị xã Lai Châu, tỉnh Lai Châu được trình bày như sau: `TX Lai Châu, ngày 12 tháng 07 năm 2016`","key":false,"explain":"Sai. Địa danh của cơ quan cấp thị xã ghi tên đơn vị hành chính là “Lai Châu” (không viết tắt “TX”); tháng 07 giữ hai chữ số. Dạng tham khảo: “Lai Châu, ngày 12 tháng 07 năm 2016”.","graded":true,"uid":"c2-54-1"},{"chapter":"Chương II","number":55,"text":"Yếu tố địa danh ghi trên văn bản của Phòng Nội vụ thành phố Vĩnh Yên, tỉnh Vĩnh Phúc có trụ sở tại thành phố Vĩnh Yên, tỉnh Vĩnh Phúc được trình bày như sau: `Thành phố Vĩnh Yên, ngày 8 tháng 3 năm 2016`","key":false,"explain":"Sai. Cơ quan cấp thành phố thuộc tỉnh ghi địa danh “Vĩnh Yên”; ngày 8 và tháng 3 phải viết “08 tháng 03”.","graded":true,"uid":"c2-55-1"},{"chapter":"Chương II","number":56,"text":"Yếu tố địa danh ghi trên văn bản của Chi cục thuế thành phố Ninh Bình, tỉnh Ninh Bình có trụ sở tại thành phố Ninh Bình, tỉnh Ninh Bình được trình bày như sau: `Ninh Bình, ngày 1 tháng 10 năm 2016`","key":false,"explain":"Sai. Thành phố Ninh Bình trùng tên tỉnh Ninh Bình nên cần ghi “TP. Ninh Bình”; ngày 1 phải viết “01”.","graded":true,"uid":"c2-56-1"},{"chapter":"Chương II","number":57,"text":"Yếu tố địa danh ghi trên văn bản của HĐND phường Bùi Thị Xuân, có trụ sở tại phường Bùi Thị Xuân, quận Hai Bà Trưng, TP Hà Nội được trình bày như sau: `Hai Bà Trưng, ngày 9 tháng 4 năm 2016`","key":false,"explain":"Sai. HĐND cấp phường ghi địa danh là tên phường “Phường Bùi Thị Xuân”, không ghi quận Hai Bà Trưng; ngày 9 và tháng 4 phải viết “09 tháng 04”.","graded":true,"uid":"c2-57-1"},{"chapter":"Chương II","number":58,"text":"Yếu tố địa danh ghi trên văn bản của UBND phường 2, có trụ sở tại phường 2, TP Cà Mau, tỉnh Cà Mau được trình bày như sau: `TP. Cà Mau, ngày 18 tháng 04 năm 2016`","key":false,"explain":"Sai. UBND cấp phường ghi địa danh là “Phường 2”, không ghi thành phố Cà Mau. Cách ghi ngày tháng đã đủ số 0.","graded":true,"uid":"c2-58-1"},{"chapter":"Chương II","number":59,"text":"Yếu tố địa danh ghi trên văn bản của Đại học Nha Trang, có trụ sở tại thành phố Nha Trang, tỉnh Khánh Hoà được trình bày như sau: `TP. Nha Trang, ngày 8 tháng 04 năm 2016`","key":false,"explain":"Sai. Đại học Nha Trang là cơ sở trung ương đặt tại tỉnh Khánh Hòa nên địa danh theo quy tắc cho cơ quan trung ương là “Khánh Hòa”; ngày 8 phải viết “08”.","graded":true,"uid":"c2-59-1"},{"chapter":"Chương II","number":60,"text":"Yếu tố địa danh ghi trên văn bản của UBND phường 2, có trụ sở tại phường 2, quận Tân Bình, TP. Hồ Chí Minh được trình bày như sau: `Tân Bình, ngày 09 tháng 09 năm 2016`","key":false,"explain":"Sai. UBND cấp phường ghi địa danh “Phường 2”, không ghi quận Tân Bình. Ngày tháng đã có đủ hai chữ số nhưng địa danh sai.","graded":true,"uid":"c2-60-1"},{"chapter":"Chương II","number":61,"text":"Yếu tố địa danh ghi trên văn bản của Bộ Nội vụ, có trụ sở tại quận Cầu Giấy, thành phố Hà Nội được trình bày như sau: `TP. Hà Nội, ngày 8 tháng 01 năm 2018`","key":false,"explain":"Sai. Bộ là cơ quan trung ương đặt tại Hà Nội nên địa danh ghi “Hà Nội”; ngày 8 phải viết “08”. Không ghi “TP. Hà Nội” theo ví dụ trong quy định.","graded":true,"uid":"c2-61-1"},{"chapter":"Chương II","number":62,"text":"Yếu tố địa danh ghi trên văn bản của Trường Cao đẳng Quản trị kinh doanh thuộc Bộ Tài chính có trụ sở tại thị trấn Như Quỳnh, huyện Mỹ Văn, tỉnh Hưng Yên được trình bày như sau: `TP.Hưng Yên, ngày 08 tháng 03 năm 2018`","key":false,"explain":"Sai. Trường thuộc Bộ là cơ sở trung ương đặt tại tỉnh Hưng Yên nên địa danh là “Hưng Yên”, không phải “TP. Hưng Yên”.","graded":true,"uid":"c2-62-1"},{"chapter":"Chương II","number":63,"text":"Yếu tố địa danh ghi trên văn bản của HĐND tỉnh Bắc Ninh có trụ sở tại thành phố Bắc Ninh, tỉnh Bắc Ninh được trình bày như sau: `Bắc Ninh, ngày 10 tháng 2 năm 2018`","key":false,"explain":"Sai. HĐND tỉnh ghi địa danh “Bắc Ninh”; tháng 2 phải ghi “02”.","graded":true,"uid":"c2-63-1"},{"chapter":"Chương II","number":64,"text":"Yếu tố địa danh ghi trên văn bản của UBND thành phố Hạ Long có trụ sở tại thành phố Hạ Long, tỉnh Quảng Ninh được trình bày như sau: `Quảng Ninh, ngày 28 tháng 2 năm 2018`","key":false,"explain":"Sai. UBND thành phố thuộc tỉnh ghi địa danh theo đơn vị cấp huyện là “Hạ Long”, không phải tên tỉnh Quảng Ninh; tháng 2 phải ghi “02”.","graded":true,"uid":"c2-64-1"},{"chapter":"Chương II","number":65,"text":"Yếu tố địa danh ghi trên văn bản của Cục thuế thành phố Sa Đéc có trụ sở tại thành phố Sa Đéc, tỉnh Đồng Tháp được trình bày như sau: `TP. Sa Đéc, ngày 13 tháng 09 năm 2017`","key":false,"explain":"Sai. Địa danh của cơ quan cấp thành phố thuộc tỉnh là tên riêng đơn vị hành chính “Sa Đéc”, không thêm “TP.” theo cách ghi của bài tập. Các số ngày 13 và tháng 09 đã đúng.","graded":true,"uid":"c2-65-1"},{"chapter":"Chương II","number":66,"text":"Yếu tố địa danh ghi trên văn bản của Toà án nhân dân thị xã Đồng Xoài, có trụ sở tại thị xã Đồng Xoài, tỉnh Bình Phước, được trình bày như sau: `TX. Đồng Xoài, ngày 9 tháng 8 năm 2017`","key":false,"explain":"Sai. Địa danh cấp thị xã ghi tên riêng “Đồng Xoài”; ngày 9 và tháng 8 phải viết “09 tháng 08”.","graded":true,"uid":"c2-66-1"},{"chapter":"Chương II","number":67,"text":"Yếu tố địa danh ghi trên văn bản của Viện kiểm sát nhân dân huyện Đông Anh, trụ sở tại huyện Đông Anh, thành phố Hà Nội được trình bày như sau: `Đông Anh, ngày 10 tháng 10 năm 2017`","key":true,"explain":"Đúng. Cơ quan cấp huyện có địa danh “Đông Anh”; ngày 10 và tháng 10 không cần thêm số 0.","graded":true,"uid":"c2-67-1"},{"chapter":"Chương II","number":68,"text":"Yếu tố địa danh ghi trên văn bản của UBND thị trấn Chũ, huyện Lục Nam, tỉnh Bắc Giang được trình bày như sau: `Thị trấn Chũ, ngày 6 tháng 6 năm 2017`","key":false,"explain":"Sai. Địa danh cấp thị trấn là “Thị trấn Chũ”; tuy nhiên ngày 6 và tháng 6 phải ghi “06 tháng 06”.","graded":true,"uid":"c2-68-1"},{"chapter":"Chương II","number":69,"text":"Yếu tố địa danh ghi trên văn bản của Hội đồng nhân dân xã Vĩnh Châu, huyện Châu Đốc, tỉnh An Giang được trình bày như sau: `Châu Đốc, ngày 30 tháng 1 năm 2017`","key":false,"explain":"Sai. HĐND cấp xã ghi địa danh “Vĩnh Châu”, không ghi huyện Châu Đốc; tháng 1 phải viết “01”.","graded":true,"uid":"c2-69-1"},{"chapter":"Chương II","number":70,"text":"Yếu tố địa danh ghi trên văn bản của Công an phường Yên Hoà, Quận Cầu Giấy, thành phố Hà Nội được trình bày như sau: `Yên Hoà, ngày 5 tháng 10 năm 2017`","key":false,"explain":"Sai. Dù địa danh của cơ quan thuộc Bộ Công an áp dụng quy định riêng của ngành, ngày 5 vẫn phải được trình bày đủ hai chữ số “05”; câu đã ghi “5”.","graded":true,"uid":"c2-70-1"},{"chapter":"Chương II","number":71,"text":"Văn bản của Bộ Tư pháp do Phó Vụ trưởng Vụ Tổ chức cán bộ ký, đề ký như sau:\n• TL. BỘ TRƯỞNG\n• PHÓ VỤ TRƯỞNG TỔ CHỨC CÁN BỘ","key":false,"explain":"Sai theo cách nêu trong bài tập. Phó Vụ trưởng ký thay Vụ trưởng thì công thức tương ứng là “KT. VỤ TRƯỞNG / PHÓ VỤ TRƯỞNG”. “TL. BỘ TRƯỞNG” chỉ dùng khi có quy chế/văn bản giao ký thừa lệnh phù hợp.","graded":true,"uid":"c2-71-1"},{"chapter":"Chương II","number":72,"text":"Văn bản của Sở Kế hoạch và Đầu tư tỉnh X do Phó Trưởng phòng ký, đề ký như sau:\n• TUQ. GIÁM ĐỐC\n• KT. TRƯỞNG PHÒNG ĐĂNG KÝ KINH DOANH\n• PHÓ TRƯỞNG PHÒNG","key":false,"explain":"Sai. Công thức trộn hai tầng ủy quyền “TUQ. GIÁM ĐỐC” và “KT. TRƯỞNG PHÒNG”. Nếu Phó Trưởng phòng ký thay Trưởng phòng thì dùng “KT. TRƯỞNG PHÒNG ĐĂNG KÝ KINH DOANH / PHÓ TRƯỞNG PHÒNG”.","graded":true,"uid":"c2-72-1"},{"chapter":"Chương II","number":73,"text":"Văn bản của Sở Nội vụ tỉnh X do Chánh Văn phòng ký, đề ký như sau:\n• TM. SỞ NỘI VỤ\n• TL. GIÁM ĐỐC\n• CHÁNH VĂN PHÒNG","key":false,"explain":"Sai. “TM.” là ký thay mặt tập thể, không đặt trước tên Sở trong trường hợp Chánh Văn phòng ký thừa lệnh Giám đốc. Dạng phù hợp: “TL. GIÁM ĐỐC / CHÁNH VĂN PHÒNG” nếu được quy định giao ký.","graded":true,"uid":"c2-73-1"},{"chapter":"Chương II","number":74,"text":"Văn bản của Sở Lao động Thương binh và Xã hội tỉnh X do Phó Chánh văn phòng ký, đề ký như sau:\n• TUQ. GIÁM ĐỐC\n• PHÓ CHÁNH VĂN PHÒNG","key":false,"explain":"Sai theo dữ kiện hiện có. “TUQ. GIÁM ĐỐC” chỉ dùng khi có văn bản ủy quyền và quy định rõ phạm vi, thời hạn; đề không nêu căn cứ ủy quyền. Không thể mặc nhiên dùng công thức này.","graded":true,"uid":"c2-74-1"},{"chapter":"Chương II","number":75,"text":"Văn bản của Sở Tư pháp tỉnh X, đề ký như sau:\n• KT. GIÁM ĐỐC\n• PHÓ CHÁNH VĂN PHÒNG","key":false,"explain":"Sai. Phó Chánh Văn phòng không phải Phó Giám đốc để ký thay Giám đốc theo “KT.”. Chỉ được ký theo hình thức thừa lệnh/thừa ủy quyền nếu quy chế hoặc văn bản ủy quyền cho phép.","graded":true,"uid":"c2-75-1"},{"chapter":"Chương II","number":76,"text":"Văn bản của Bộ X đề ký như sau:\n• KT. BỘ TRƯỞNG\n• PHÓ BỘ TRƯỞNG","key":true,"explain":"Đúng. Phó Bộ trưởng ký thay Bộ trưởng ghi “KT. BỘ TRƯỞNG / PHÓ BỘ TRƯỞNG”.","graded":true,"uid":"c2-76-1"},{"chapter":"Chương II","number":77,"text":"Văn bản của Bộ X đề ký như sau:\n• TUQ. BỘ TRƯỞNG\n• PHÓ VỤ TRƯỞNG VỤ TỔ CHỨC CÁN BỘ","key":false,"explain":"Sai theo dữ kiện hiện có. “TUQ. BỘ TRƯỞNG” đòi hỏi văn bản ủy quyền hợp lệ; đề không nêu việc ủy quyền. Không được mặc định Phó Vụ trưởng có quyền ký thừa ủy quyền.","graded":true,"uid":"c2-77-1"},{"chapter":"Chương II","number":78,"text":"Văn bản của Bộ Tư pháp đề ký như sau:\n• TM. BỘ TƯ PHÁP\n• BỘ TRƯỞNG","key":false,"explain":"Sai. Bộ trưởng ký văn bản của Bộ với tư cách người đứng đầu thì ghi chức vụ “BỘ TRƯỞNG”; “TM.” dùng khi ký thay mặt tập thể lãnh đạo/cơ quan.","graded":true,"uid":"c2-78-1"},{"chapter":"Chương II","number":79,"text":"Văn bản của Trường Đại học X đề ký như sau:\n• TL. HIỆU TRƯỞNG\n• PHÓ TRƯỞNG PHÒNG TỔ CHỨC CÁN BỘ","key":false,"explain":"Sai theo dữ kiện hiện có. Ký thừa lệnh “TL. HIỆU TRƯỞNG” phải được quy định cụ thể bằng văn bản nội bộ; đề không nêu căn cứ giao ký cho Phó Trưởng phòng.","graded":true,"uid":"c2-79-1"},{"chapter":"Chương II","number":80,"text":"Văn bản của Trường Đại học X đề ký như sau:\n• TM. HIỆU TRƯỞNG\n• PHÓ HIỆU TRƯỞNG","key":false,"explain":"Sai. Phó Hiệu trưởng ký thay Hiệu trưởng phải ghi “KT. HIỆU TRƯỞNG / PHÓ HIỆU TRƯỞNG”, không dùng “TM. HIỆU TRƯỞNG”.","graded":true,"uid":"c2-80-1"},{"chapter":"Chương II","number":81,"text":"Văn bản của Uỷ ban nhân dân tỉnh X do Chánh văn phòng ký được đề ký như sau:\n• KT. CHỦ TỊCH UBND TỈNH X\n• CHÁNH VĂN PHÒNG","key":false,"explain":"Sai. Chánh Văn phòng ký thừa lệnh Chủ tịch (nếu được phân công bằng quy chế) thì dùng “TL. CHỦ TỊCH / CHÁNH VĂN PHÒNG”; “KT.” là ký thay người đứng đầu, thường dùng cho cấp phó.","graded":true,"uid":"c2-81-1"},{"chapter":"Chương II","number":82,"text":"Văn bản của Trường Đại học X do Trưởng phòng Công tác Sinh viên ký được đề ký như sau:\n• TM. TRƯỜNG ĐẠI HỌC X\n• KT. HIỆU TRƯỞNG\n• TRƯỞNG PHÒNG CÔNG TÁC SINH VIÊN","key":false,"explain":"Sai. Cách ghi đã trộn “TM.” và “KT.” không phù hợp. Trưởng phòng chỉ ký thừa lệnh Hiệu trưởng khi quy chế/văn bản giao ký cho phép; không ghi đồng thời các tầng quyền hạn như đề.","graded":true,"uid":"c2-82-1"},{"chapter":"Chương II","number":83,"text":"Văn bản của Bộ X được đề ký như sau:\n• TM. BỘ TRƯỞNG\n• THỨ TRƯỞNG","key":false,"explain":"Sai. Thứ trưởng ký thay Bộ trưởng phải ghi “KT. BỘ TRƯỞNG / THỨ TRƯỞNG”, không phải “TM. BỘ TRƯỞNG”.","graded":true,"uid":"c2-83-1"},{"chapter":"Chương II","number":84,"text":"Văn bản của Sở Tư pháp tỉnh X được đề ký như sau:\n• TM. SỞ TƯ PHÁP\n• KT. GIÁM ĐỐC SỞ\n• PHÓ GIÁM ĐỐC","key":false,"explain":"Sai. Phó Giám đốc ký thay Giám đốc ghi “KT. GIÁM ĐỐC SỞ / PHÓ GIÁM ĐỐC”; không cần thêm “TM. SỞ TƯ PHÁP”.","graded":true,"uid":"c2-84-1"},{"chapter":"Chương II","number":85,"text":"Văn bản của Viện trưởng Viện Khoa học Công nghệ do Phó viện trưởng ký được đề ký như sau:\n• KT. Q. VIỆN TRƯỞNG\n• PHÓ VIỆN TRƯỞNG","key":true,"explain":"Đúng. Phó Viện trưởng ký thay người đứng đầu đang giữ quyền Viện trưởng có thể ghi “KT. Q. VIỆN TRƯỞNG / PHÓ VIỆN TRƯỞNG”.","graded":true,"uid":"c2-85-1"},{"chapter":"Chương II","number":86,"text":"Văn bản của Chủ tịch Uỷ ban nhân dân do Chánh văn phòng ký được đề ký như sau:\n• TM. UỶ BAN NHÂN DÂN\n• TL. CHỦ TỊCH\n• CHÁNH VĂN PHÒNG","key":false,"explain":"Sai. “TM. ỦY BAN NHÂN DÂN” là ký thay mặt UBND với tư cách tập thể; đề nêu văn bản của Chủ tịch UBND. Chánh Văn phòng chỉ ký thừa lệnh Chủ tịch khi được quy định giao ký.","graded":true,"uid":"c2-86-1"},{"chapter":"Chương II","number":87,"text":"Văn bản của Bộ X được đề ký như sau:\n• TUQ. BỘ TRƯỞNG\n• VỤ TRƯỞNG VỤ TỔ CHỨC CÁN BỘ","key":true,"explain":"Đúng về công thức thừa ủy quyền: “TUQ. BỘ TRƯỞNG / VỤ TRƯỞNG VỤ TỔ CHỨC CÁN BỘ”. Tuy nhiên, việc ký TUQ phải được quy định cụ thể bằng văn bản.","graded":true,"uid":"c2-87-1"},{"chapter":"Chương II","number":88,"text":"Văn bản của Phòng Giáo dục và Đào tạo quận X được đề ký như sau:\n• KT. TRƯỞNG PHÒNG GIÁO DỤC VÀ ĐÀO TẠO\n• PHÓ TRƯỞNG PHÒNG","key":true,"explain":"Đúng. Phó Trưởng phòng ký thay Trưởng phòng ghi “KT. TRƯỞNG PHÒNG GIÁO DỤC VÀ ĐÀO TẠO / PHÓ TRƯỞNG PHÒNG”.","graded":true,"uid":"c2-88-1"},{"chapter":"Chương II","number":89,"text":"Văn bản của Thủ tướng Chính phủ được đề ký như sau:\n• TM. CHÍNH PHỦ\n• THỦ TƯỚNG","key":false,"explain":"Sai. Đây là văn bản của Thủ tướng với tư cách người đứng đầu Chính phủ, không phải văn bản của tập thể Chính phủ. Không ghi “TM. CHÍNH PHỦ” như câu nêu.","graded":true,"uid":"c2-89-1"},{"chapter":"Chương II","number":90,"text":"Văn bản của Chính phủ được đề ký như sau:\n• TM. CHÍNH PHỦ\n• THỦ TƯỚNG CHÍNH PHỦ","key":true,"explain":"Đúng. Văn bản của Chính phủ do Thủ tướng ký được ghi “TM. CHÍNH PHỦ / THỦ TƯỚNG CHÍNH PHỦ”.","graded":true,"uid":"c2-90-1"},{"chapter":"Chương II","number":91,"text":"Quyết định của Giám đốc Sở Giáo dục - Đào tạo về việc kỷ luật buộc thôi việc đối với Ông Nguyễn Văn A đánh số, ký hiệu như sau: `Số: 019/2018/QĐ-SGDĐT`","key":false,"explain":"Sai. Quyết định hành chính cá biệt của Giám đốc Sở là văn bản hành chính; không ghép năm vào ký hiệu theo cách đề. Dạng tham khảo: “19/QĐ-SGDĐT”.","graded":true,"uid":"c2-91-1"},{"chapter":"Chương II","number":92,"text":"Công văn của Bộ Lao động Thương binh Xã hội do Vụ Lao động- Việc làm soạn thảo đánh số, ký hiệu như sau: `Số: 010/ CV-BLĐTBXH`","key":false,"explain":"Sai. Công văn của Bộ do Vụ soạn thảo ghi mã cơ quan trước và mã đơn vị sau; không thêm “CV” hoặc năm. Dạng: “10/BLĐTBXH-LĐVL”.","graded":true,"uid":"c2-92-1"},{"chapter":"Chương II","number":93,"text":"Quốc hội có quyền ban hành mọi loại văn bản quy phạm pháp luật.","key":false,"explain":"Sai. Quốc hội không ban hành mọi loại VBQPPL; mỗi chủ thể chỉ được ban hành các loại văn bản thuộc thẩm quyền luật định.","graded":true,"uid":"c2-93-1"},{"chapter":"Chương II","number":94,"text":"Địa danh ghi trên văn bản của Phòng Giáo dục Quận Hai Bà Trưng có trụ sở tại Phường Bùi Thị Xuân, Quận Hai Bà Trưng, TP Hà Nội: `Hà Nội, ngày 6 tháng 2 năm 2018`","key":false,"explain":"Sai. Phòng Giáo dục cấp quận dùng địa danh “Hai Bà Trưng”, không phải Hà Nội; ngày 6 và tháng 2 phải viết “06 tháng 02”.","graded":true,"uid":"c2-94-1"},{"chapter":"Chương II","number":95,"text":"Văn bản của UBND thành phố Vĩnh Yên, tỉnh Vĩnh Phúc trình bày yếu tố tên cơ quan ban hành văn bản như sau:\n• TỈNH VĨNH PHÚC\n• UBND TỈNH VĨNH YÊN","key":false,"explain":"Sai. UBND các cấp không ghi cơ quan chủ quản ở phía trên. Tên cơ quan ban hành cũng phải ghi đúng “ỦY BAN NHÂN DÂN THÀNH PHỐ VĨNH YÊN”, không phải “UBND TỈNH VĨNH YÊN”.","graded":true,"uid":"c2-95-1"},{"chapter":"Chương II","number":96,"text":"Quyết định của hiệu trưởng trường Đại học Luật Hà Nội về việc kỷ luật đình chỉ học tập đối với sinh viên Nguyễn Văn A đánh số, ký hiệu như sau: `Số: 020/2018/QĐ-ĐHL`","key":false,"explain":"Sai. Số 20 không viết thành 020; với Quyết định hành chính của trường, ký hiệu cần theo quy định của trường và không tự thêm số 0 trước số có hai chữ số. Dạng số mở đầu không phải “020”.","graded":true,"uid":"c2-96-1"},{"chapter":"Chương II","number":97,"text":"Công văn của Sở Kế hoạch- Đầu tư do Phòng Tổ chức soạn thảo đánh số, ký hiệu như sau: `Số: 12/2018/PTC – SKH&ĐT`","key":false,"explain":"Sai. Công văn phải ghi cơ quan ban hành trước, đơn vị soạn thảo sau; không ghép năm và không đảo thứ tự. Dạng minh họa: “12/SKHĐT-TC”.","graded":true,"uid":"c2-97-1"},{"chapter":"Chương II","number":98,"text":"Văn bản quy phạm pháp luật của Tòa án nhân dân tối cao có giá trị pháp lý cao nhất.","key":false,"explain":"Sai. Văn bản của TAND tối cao không có giá trị pháp lý cao nhất; Hiến pháp mới có hiệu lực pháp lý cao nhất.","graded":true,"uid":"c2-98-1"},{"chapter":"Chương II","number":99,"text":"Địa danh ghi trên văn bản của Đại học Vinh có trụ sở tại thành phố Vinh - Tỉnh Nghệ An: `Thành phố Vinh, ngày 9 tháng 2 năm 2018`","key":false,"explain":"Sai. Đại học Vinh là cơ sở trung ương đặt tại tỉnh Nghệ An nên địa danh phải là “Nghệ An”; ngày 9 và tháng 2 phải ghi “09 tháng 02”.","graded":true,"uid":"c2-99-1"},{"chapter":"Chương II","number":100,"text":"Văn bản của Sở Tài nguyên Môi trường Thành phố Hà Nội thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• BỘ TÀI NGUYÊN MÔI TRƯỜNG\n• SỞ TÀI NGUYÊN MÔI TRƯỜNG THÀNH PHỐ HÀ NỘI","key":false,"explain":"Sai. Sở Tài nguyên và Môi trường thành phố Hà Nội trực thuộc UBND thành phố Hà Nội, không trực thuộc Bộ Tài nguyên và Môi trường.","graded":true,"uid":"c2-100-1"},{"chapter":"Chương II","number":101,"text":"Quyết định của Giám đốc Sở Lao động Thương binh Xã hội thành phố Hà Nội về việc thuyên chuyển công tác đối với Ông Nguyễn Văn A, đánh số và ký hiệu như sau: `Số: 030/2018/QĐ-SLĐTBXH`","key":false,"explain":"Sai. Quyết định hành chính của Sở không ghép năm như cách đề; số 30 không viết “030”. Dạng: “30/QĐ-SLĐTBXH”.","graded":true,"uid":"c2-101-1"},{"chapter":"Chương II","number":102,"text":"Công văn của Bộ Tài chính do Vụ Pháp chế soạn thảo đánh số, ký hiệu như sau: `Số: 25/2018/CV-BTC`","key":false,"explain":"Sai. Công văn do Bộ Tài chính ban hành, Vụ Pháp chế soạn thảo, có dạng “25/BTC-PC”; không thêm “CV” hoặc năm.","graded":true,"uid":"c2-102-1"},{"chapter":"Chương II","number":103,"text":"Chính phủ có quyền ban hành những văn bản quy phạm pháp luật sau: nghị định, nghị quyết.","key":false,"explain":"Sai theo khung pháp luật tại thời điểm tài liệu 2018: Chính phủ ban hành Nghị định; không ban hành Nghị quyết quy phạm pháp luật theo danh mục loại văn bản của Luật Ban hành VBQPPL 2015.","graded":true,"uid":"c2-103-1"},{"chapter":"Chương II","number":104,"text":"Địa danh ghi trên văn bản của Chi cục thuế Quận 3 có trụ sở tại Phường 2 Quận 3 TP Hồ Chí Minh: `Hồ Chí Minh, ngày 3 tháng 03 năm 2018`","key":false,"explain":"Sai. Chi cục Thuế cấp quận dùng địa danh “Quận 3”, không phải TP. Hồ Chí Minh; ngày 3 phải ghi “03”.","graded":true,"uid":"c2-104-1"},{"chapter":"Chương II","number":105,"text":"Văn bản của Phòng Giáo dục quận Hoàn Kiếm, TP Hà Nội thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• UBND THÀNH PHỐ HÀ NỘI\n• PHÒNG GIÁO DỤC","key":false,"explain":"Sai. Phòng Giáo dục cấp quận trực thuộc UBND quận Hoàn Kiếm, không phải UBND thành phố Hà Nội. Dòng trên phải là UBND quận Hoàn Kiếm.","graded":true,"uid":"c2-105-1"},{"chapter":"Chương II","number":106,"text":"Quyết định của Trưởng Phòng Giáo dục Quận Cầu Giấy thành phố Hà Nội về việc tuyển dụng Ông Nguyễn Văn A làm chuyên viên phòng kỹ thuật đánh số và ký hiệu như sau: `Số : 040/2006/QĐ-PGD`","key":false,"explain":"Sai. Số 40 không viết “040”; số văn bản hành chính không được tự ghép năm như vậy. Dạng số là “40/QĐ-PGD” theo mã cơ quan của đề.","graded":true,"uid":"c2-106-1"},{"chapter":"Chương II","number":107,"text":"Công văn của Trường Đại học Giao thông-Vận tải do Phòng Công tác sinh viên soạn thảo đánh số, ký hiệu như sau: `Số : 011/2011/PCTSV- Tr ĐHGTVT`","key":false,"explain":"Sai. Công văn phải đặt mã cơ quan ban hành trước, mã đơn vị soạn thảo sau; số 11 viết “11”, không viết “011”, và không ghép năm theo dạng này. Dạng: “11/ĐHGTVT-CTSV”.","graded":true,"uid":"c2-107-1"},{"chapter":"Chương II","number":108,"text":"Văn bản liên tịch bao gồm: nghị quyết, nghị định, thông tư.","key":false,"explain":"Sai. Không thể liệt kê Nghị quyết, Nghị định, Thông tư là các loại văn bản liên tịch một cách chung chung; văn bản liên tịch chỉ do những chủ thể có thẩm quyền phối hợp ban hành theo luật.","graded":true,"uid":"c2-108-1"},{"chapter":"Chương II","number":109,"text":"Địa danh ghi trên văn bản của Viện X thuộc Bộ Y tế có trụ sở tại Thành phố Huế- Tỉnh Thừa Thiên Huế: `Thành phố Huế, ngày 2 tháng 04 năm 2018`","key":false,"explain":"Sai. Viện thuộc Bộ là cơ quan trung ương, đặt tại tỉnh Thừa Thiên Huế nên địa danh là “Thừa Thiên Huế”, không phải “Thành phố Huế”.","graded":true,"uid":"c2-109-1"},{"chapter":"Chương II","number":110,"text":"Văn bản của Sở Tài chính Thành phố Hải Phòng thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• BỘ TÀI CHÍNH\n• SỞ TÀI CHÍNH THÀNH PHỐ HẢI PHÒNG","key":false,"explain":"Sai. Sở Tài chính thành phố Hải Phòng trực thuộc UBND thành phố Hải Phòng; không ghi Bộ Tài chính làm cơ quan chủ quản.","graded":true,"uid":"c2-110-1"},{"chapter":"Chương II","number":111,"text":"Quyết định của UBND tỉnh N về việc nâng bậc lương đối với Ông Nguyễn Văn A đánh số, ký hiệu như sau: `Số: 022/2016/QĐ- UBND`","key":false,"explain":"Sai. Quyết định cá biệt của UBND tỉnh là văn bản hành chính; không ghép năm và số 22 không viết “022”. Dạng: “22/QĐ-UBND”.","graded":true,"uid":"c2-111-1"},{"chapter":"Chương II","number":112,"text":"Công văn của Trường Đại học Thương mại do Phòng Hành chính soạn thảo đánh số, ký hiệu như sau: `Số: 29/2018/HC - trĐHTM`","key":false,"explain":"Sai. Công văn của trường do Phòng Hành chính soạn thảo phải ghi cơ quan ban hành trước, đơn vị soạn thảo sau; không ghép năm. Dạng minh họa: “29/ĐHTM-HC”.","graded":true,"uid":"c2-112-1"},{"chapter":"Chương II","number":113,"text":"Bộ trưởng Bộ Tài chính có quyền ban hành Quyết định quy phạm pháp luật","key":false,"explain":"Sai. Theo Luật Ban hành VBQPPL áp dụng năm 2018, Bộ trưởng ban hành Thông tư; không có thẩm quyền ban hành Quyết định với tư cách một loại VBQPPL.","graded":true,"uid":"c2-113-1"},{"chapter":"Chương II","number":114,"text":"Địa danh ghi trên văn bản của Sở Y tế Thành phố Hải Phòng có trụ sở tại Quận Ngô Quyền, TP Hải Phòng: `Ngô Quyền, ngày 9 tháng 2 năm 2018`","key":false,"explain":"Sai. Sở Y tế là cơ quan cấp tỉnh của thành phố Hải Phòng nên địa danh là “Hải Phòng”, không phải quận Ngô Quyền; ngày 9 và tháng 2 phải ghi “09 tháng 02”.","graded":true,"uid":"c2-114-1"},{"chapter":"Chương II","number":115,"text":"Văn bản của Phòng Nội vụ quận Ninh Kiều, TP Cần Thơ thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• SỞ NỘI VỤ CẦN THƠ\n• PHÒNG NỘI VỤ","key":false,"explain":"Sai. Phòng Nội vụ quận Ninh Kiều trực thuộc UBND quận Ninh Kiều, không trực thuộc Sở Nội vụ thành phố Cần Thơ.","graded":true,"uid":"c2-115-1"},{"chapter":"Chương II","number":116,"text":"Sở Tư pháp có quyền phối hợp với Bộ Tài chính ban hành Thông tư liên tịch.","key":false,"explain":"Sai. Sở Tư pháp và Bộ Tài chính không phải cặp chủ thể có thẩm quyền phối hợp ban hành Thông tư liên tịch.","graded":true,"uid":"c2-116-1"},{"chapter":"Chương II","number":117,"text":"Địa danh ghi trên văn bản của UBND thị xã Kon Tum, tỉnh Kon Tum có trụ sở tại thị xã Kon Tum, tỉnh Kon Tum: `Thị xã Kon Tum, ngày 8 tháng 03 năm 2018`","key":false,"explain":"Sai. UBND cấp thị xã dùng địa danh của thị xã; ngoài ra ngày 8 phải ghi “08”. Câu đã không tuân thủ cách ghi ngày tháng.","graded":true,"uid":"c2-117-1"},{"chapter":"Chương II","number":118,"text":"Văn bản của Phòng Tài chính Kế hoạch Quận Cầu Giấy thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• SỞ TÀI CHÍNH\n• PHÒNG TÀI CHÍNH - KẾ HOẠCH QUẬN CẦU GIẤY","key":false,"explain":"Sai. Phòng Tài chính - Kế hoạch quận Cầu Giấy trực thuộc UBND quận Cầu Giấy, không trực thuộc Sở Tài chính.","graded":true,"uid":"c2-118-1"},{"chapter":"Chương II","number":119,"text":"Nghị định hướng dẫn thi hành một số điều của Luật doanh nghiệp ban hành năm 2008 đánh số, ký hiệu như sau: `Số: 8/NĐ - CP`","key":false,"explain":"Sai. Nghị định ban hành năm 2008 phải thể hiện năm và số văn bản đúng cấu trúc; dạng tham khảo “08/2008/NĐ-CP”, không phải “8/NĐ-CP”.","graded":true,"uid":"c2-119-1"},{"chapter":"Chương II","number":120,"text":"Quyết định của Trưởng phòng Nội vụ huyện Từ Liêm về việc tuyển dụng Ông Nguyễn Văn A làm chuyên viên phòng kỹ thuật đánh số và ký hiệu như sau: `Số: 040/2018/QĐ- PNV`","key":false,"explain":"Sai. Số 40 không viết “040”; ký hiệu Quyết định hành chính không tự thêm số 0 hoặc năm theo mẫu đề. Dạng: “40/QĐ-PNV”.","graded":true,"uid":"c2-120-1"},{"chapter":"Chương II","number":121,"text":"Công văn của Bộ Kế hoạch - Đầu tư do Vụ Tổ chức cán bộ soạn thảo đánh số, ký hiệu như sau: `Số: 025/2018/CV-BKHĐT`","key":false,"explain":"Sai. Công văn của Bộ Kế hoạch và Đầu tư do Vụ Tổ chức cán bộ soạn thảo có thứ tự “BKHĐT-TCCB”; không thêm “CV”, năm hoặc số 0 thừa. Dạng: “25/BKHĐT-TCCB”.","graded":true,"uid":"c2-121-1"},{"chapter":"Chương II","number":122,"text":"Công văn của Cục thuế TP Hà Nội do Phòng Hỗ trợ tuyên truyền soạn thảo đánh số, ký hiệu như sau: `Số: 012/ HTTT- CT Hà Nội`","key":false,"explain":"Sai. Công văn phải ghi cơ quan ban hành trước, đơn vị soạn thảo sau; đề đảo thứ tự, thêm khoảng trắng và viết mã cơ quan không chuẩn.","graded":true,"uid":"c2-122-1"},{"chapter":"Chương II","number":123,"text":"Quốc hội là cơ quan duy nhất có quyền ban hành Nghị quyết quy phạm pháp luật.","key":false,"explain":"Sai. Quốc hội không phải cơ quan duy nhất ban hành Nghị quyết QPPL; HĐND và một số chủ thể khác cũng có thẩm quyền ban hành nghị quyết theo luật.","graded":true,"uid":"c2-123-1"},{"chapter":"Chương II","number":124,"text":"Địa danh ghi trên văn bản của Sở Kế hoạch và Đầu tư tỉnh Khánh Hoà có trụ sở tại phường Trần Hưng Đạo, thành phố Nha Trang, tỉnh Khánh Hoà: `Trần Hưng Đạo, ngày 8 tháng 03 năm 2018`","key":false,"explain":"Sai. Sở Kế hoạch và Đầu tư là cơ quan cấp tỉnh nên địa danh ghi “Khánh Hòa”, không phải phường Trần Hưng Đạo; ngày 8 phải ghi “08”.","graded":true,"uid":"c2-124-1"},{"chapter":"Chương II","number":125,"text":"Văn bản của Ủy ban nhân dân thành phố Phủ Lý, tỉnh Hà Nam thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• HỘI ĐỒNG NHÂN DÂN TỈNH HÀ NAM\n• ỦY BAN NHÂN DÂN THÀNH PHỐ PHỦ LÝ","key":false,"explain":"Sai. UBND thành phố Phủ Lý không ghi cơ quan chủ quản và HĐND tỉnh không phải cơ quan chủ quản trực tiếp của UBND thành phố. Chỉ ghi tên UBND thành phố Phủ Lý.","graded":true,"uid":"c2-125-1"},{"chapter":"Chương II","number":126,"text":"Quyết định của hiệu trưởng trường Đại học Giao thông vận tải về việc đình chỉ học tập đối với sinh viên Nguyễn Văn A đánh số ký hiệu như sau: `Số: 20/2018/QĐ- HT.`","key":false,"explain":"Sai. Ký hiệu phải dùng chữ viết tắt đúng của cơ quan ban hành là trường Đại học Giao thông vận tải; “HT” không xác định đúng cơ quan ban hành trong tình huống.","graded":true,"uid":"c2-126-1"},{"chapter":"Chương II","number":127,"text":"Công văn của Bộ Tư pháp do Vụ Pháp chế soạn thảo đánh số, ký hiệu như sau: `Số: 010/CV-BLĐTBXH`","key":false,"explain":"Sai. Công văn của Bộ Tư pháp do Vụ Pháp chế soạn thảo phải ghi mã Bộ Tư pháp trước, đơn vị sau, dạng “10/BTP-PC”; mã BLĐTBXH là sai cơ quan.","graded":true,"uid":"c2-127-1"},{"chapter":"Chương II","number":128,"text":"Quốc hội có thẩm quyền ban hành Pháp lệnh và Nghị quyết.","key":false,"explain":"Sai. Quốc hội ban hành Hiến pháp, luật và nghị quyết; Pháp lệnh thuộc thẩm quyền của Ủy ban Thường vụ Quốc hội.","graded":true,"uid":"c2-128-1"},{"chapter":"Chương II","number":129,"text":"Địa danh ghi trên văn bản của Bệnh viện điều dưỡng phục hồi chức năng thuộc Bộ Y tế có trụ sở tại Thành phố Quy Nhơn- Tỉnh Bình Định: `Thành phố Quy Nhơn, ngày 22 tháng 1 năm 2018`","key":false,"explain":"Sai. Bệnh viện thuộc Bộ là cơ quan trung ương đặt tại tỉnh Bình Định nên địa danh là “Bình Định”; tháng 1 phải ghi “01”.","graded":true,"uid":"c2-129-1"},{"chapter":"Chương II","number":130,"text":"Văn bản của Sở Tư pháp tỉnh Hà Nam thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• BỘ TƯ PHÁP\n• SỞ TƯ PHÁP TỈNH HÀ NAM","key":false,"explain":"Sai. Sở Tư pháp tỉnh Hà Nam trực thuộc UBND tỉnh Hà Nam, không trực thuộc Bộ Tư pháp.","graded":true,"uid":"c2-130-1"},{"chapter":"Chương II","number":131,"text":"Công văn của Bộ Lao động Thương binh Xã hội do Vụ Lao động- Việc làm soạn thảo đánh số, ký hiệu như sau: `Số 010/ CV-BLĐTBXH`","key":false,"explain":"Sai. Công văn phải ghi mã Bộ Lao động - Thương binh và Xã hội trước, mã đơn vị soạn thảo sau; không dùng “CV” và không thêm số 0 cho số 10.","graded":true,"uid":"c2-131-1"},{"chapter":"Chương II","number":132,"text":"Quyết định của UBND huyện N về việc kỷ luật cán bộ đánh số ký hiệu như sau: `Số: 20/2018/QĐ- UB.`","key":false,"explain":"Sai. UBND huyện ban hành Quyết định, ký hiệu cơ quan phải là “UBND”; không ghi năm hoặc dấu chấm sai ở cuối. Dạng: “20/QĐ-UBND”.","graded":true,"uid":"c2-132-1"},{"chapter":"Chương II","number":133,"text":"ủy ban thường vụ Quốc hội có quyền ban hành : Luật, Pháp lệnh, Nghị quyết.","key":false,"explain":"Sai. Ủy ban Thường vụ Quốc hội có quyền ban hành Pháp lệnh và Nghị quyết, không ban hành Luật.","graded":true,"uid":"c2-133-1"},{"chapter":"Chương II","number":134,"text":"Địa danh ghi trên văn bản của Viện Hải dương học thuộc Bộ Nông nghiệp và Phát triển nông thôn có trụ sở tại thành phố Hạ Long, Tỉnh Quảng Ninh: `Thành phố Hạ Long, ngày 3 tháng 2 năm 2018`","key":false,"explain":"Sai. Viện Hải dương học thuộc cơ quan trung ương, đặt tại tỉnh Quảng Ninh nên địa danh là “Quảng Ninh”, không phải thành phố Hạ Long; ngày 3 và tháng 2 phải ghi “03 tháng 02”.","graded":true,"uid":"c2-134-1"},{"chapter":"Chương II","number":135,"text":"Văn bản của UBND thành phố Nha Trang- Tỉnh Khánh Hòa thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• UBND THÀNH PHỐ NHA TRANG- TỈNH KHÁNH HÒA","key":false,"explain":"Sai. UBND các cấp không ghi tên cơ quan chủ quản; chỉ ghi “ỦY BAN NHÂN DÂN THÀNH PHỐ NHA TRANG”, không thêm tỉnh Khánh Hòa như một dòng tên chủ quản.","graded":true,"uid":"c2-135-1"},{"chapter":"Chương II","number":136,"text":"Công văn của Sở Kế hoạch- Đầu tư do Phòng Hành chính soạn thảo đánh số, ký hiệu như sau: `Số 012/ PHC – SKH&ĐT`","key":false,"explain":"Sai. Công văn phải ghi mã cơ quan ban hành trước, đơn vị soạn thảo sau; không thêm số 0 thừa và không đảo thứ tự. Dạng: “12/SKHĐT-HC”.","graded":true,"uid":"c2-136-1"},{"chapter":"Chương II","number":137,"text":"Quyết định của Giám đốc Sở Tư pháp về việc kỷ luật ông Nguyễn Văn A đánh số, ký hiệu như sau: `Số: 011/2018/QĐ-STP`","key":false,"explain":"Sai. Quyết định hành chính của Sở không ghép năm; số 11 phải có số 0 ở trước nếu tuân theo quy tắc số văn bản nhỏ hơn 10? 11 có hai chữ số, nên không thêm số 0. Dạng: “11/QĐ-STP”.","graded":true,"uid":"c2-137-1"},{"chapter":"Chương II","number":138,"text":"Sở Nội vụ và Sở Tư pháp có quyền phối hợp với nhau để ban hành văn bản quy phạm pháp luật liên tịch","key":false,"explain":"Sai. Hai Sở không có thẩm quyền phối hợp ban hành văn bản QPPL liên tịch theo danh mục chủ thể được luật trao quyền.","graded":true,"uid":"c2-138-1"},{"chapter":"Chương II","number":139,"text":"Địa danh ghi trên văn bản của TAND Thành phố Quy Nhơn, tỉnh Bình Định: `Bình Định, ngày 9 tháng 1 năm 2018`","key":false,"explain":"Sai. Tòa án nhân dân thành phố Quy Nhơn là cơ quan cấp thành phố thuộc tỉnh nên địa danh là “Quy Nhơn”, không phải “Bình Định”; ngày 9 và tháng 1 phải ghi “09 tháng 01”.","graded":true,"uid":"c2-139-1"},{"chapter":"Chương II","number":140,"text":"Văn bản của Phòng Giáo dục Quận Hoàn Kiếm- TP Hà Nội thiết lập yếu tố tên cơ quan ban hành văn bản như sau:\n• SỞ GIÁO DỤC VÀ ĐÀO TẠO\n• PHÒNG GIÁO DỤC QUẬN HOÀN KIẾM","key":false,"explain":"Sai. Phòng Giáo dục quận Hoàn Kiếm thuộc UBND quận Hoàn Kiếm, không thuộc Sở Giáo dục và Đào tạo.","graded":true,"uid":"c2-140-1"}];
+
+const STORAGE_KEY = 'stvb_dungsai_v3_state';
+const ITEM_BY_UID = Object.fromEntries(ITEMS.map(x => [x.uid, x]));
+
+const state = {
+  answers: {},
+  bookmarks: {},
+  chapter: 'all',
+  status: 'all',
+  search: '',
+  view: 'list',
+  instant: true,
+  revealAll: false,
+  theme: 'light',
+  focusIndex: 0,
+  revFilter: 'all'
+};
+
+let resetConfirmTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        state.theme = 'dark';
+      }
+      return;
+    }
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === 'object') {
+      if (saved.answers && typeof saved.answers === 'object') state.answers = saved.answers;
+      if (saved.bookmarks && typeof saved.bookmarks === 'object') state.bookmarks = saved.bookmarks;
+      if (saved.theme === 'dark' || saved.theme === 'light') state.theme = saved.theme;
+      if (saved.view === 'list' || saved.view === 'focus') state.view = saved.view;
+      if (typeof saved.instant === 'boolean') state.instant = saved.instant;
+      if (Number.isInteger(saved.focusIndex) && saved.focusIndex >= 0) state.focusIndex = saved.focusIndex;
+    }
+  } catch (e) {
+    // Ignore storage errors in restricted browsing contexts
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      bookmarks: state.bookmarks,
+      theme: state.theme,
+      view: state.view,
+      instant: state.instant,
+      focusIndex: state.focusIndex
+    }));
+    flashSaved();
+  } catch (e) {}
+}
+
+let savedTimer = null;
+function flashSaved() {
+  const el = document.getElementById('savedHint');
+  if (!el) return;
+  el.innerHTML = '<span class="saved-dot" aria-hidden="true"></span>Đã lưu';
+  clearTimeout(savedTimer);
+  savedTimer = setTimeout(() => {
+    el.innerHTML = '<span class="saved-dot" aria-hidden="true"></span>Đã lưu trên máy';
+  }, 1200);
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function formatInline(raw) {
+  let out = esc(raw);
+  // Highlight exact code/symbol tokens wrapped in backticks
+  out = out.replace(/`([^`]+)`/g, '<code class="sample-token">$1</code>');
+  // Render *(...)* annotations softly without raw markdown asterisks
+  out = out.replace(/\*\(([^)]+)\)\*/g, '<span class="orig-note">($1)</span>');
+  return out;
+}
+
+function formatStemHTML(raw) {
+  const lines = String(raw).split('\n');
+  if (lines.length === 1) {
+    return `<p>${formatInline(lines[0])}</p>`;
+  }
+  const head = `<p>${formatInline(lines[0])}</p>`;
+  const bodyLines = lines.slice(1)
+    .map(l => l.replace(/^•\s*/, ''))
+    .map(l => `<div class="doc-line">${formatInline(l)}</div>`)
+    .join('');
+  return `${head}<div class="doc-snippet">${bodyLines}</div>`;
+}
+
+function isGraded(x) {
+  return Boolean(x.graded && x.key !== null);
+}
+
+function isAnswered(uid) {
+  return state.answers[uid] === true || state.answers[uid] === false;
+}
+
+function isWrong(x) {
+  return isGraded(x) && isAnswered(x.uid) && state.answers[x.uid] !== x.key;
+}
+
+function isCorrect(x) {
+  return isGraded(x) && isAnswered(x.uid) && state.answers[x.uid] === x.key;
+}
+
+function computeStats() {
+  let done = 0, ok = 0, no = 0, unvAnswered = 0, bm = 0, gradedTotal = 0, unvTotal = 0;
+  for (const x of ITEMS) {
+    if (isGraded(x)) gradedTotal++; else unvTotal++;
+    if (state.bookmarks[x.uid]) bm++;
+    if (isAnswered(x.uid)) {
+      done++;
+      if (isGraded(x)) {
+        if (state.answers[x.uid] === x.key) ok++;
+        else no++;
+      } else {
+        unvAnswered++;
+      }
+    }
+  }
+  return {
+    total: ITEMS.length,
+    done,
+    unanswered: ITEMS.length - done,
+    ok,
+    no,
+    unvAnswered,
+    bm,
+    gradedTotal,
+    unvTotal
+  };
+}
+
+function getFilteredItems() {
+  const q = state.search.trim().toLowerCase();
+  return ITEMS.filter(x => {
+    if (state.chapter !== 'all' && x.chapter !== state.chapter) return false;
+    if (state.status === 'unanswered' && isAnswered(x.uid)) return false;
+    if (state.status === 'wrong' && !isWrong(x)) return false;
+    if (state.status === 'bookmarked' && !state.bookmarks[x.uid]) return false;
+    if (state.status === 'graded' && !isGraded(x)) return false;
+    if (state.status === 'unverified' && isGraded(x)) return false;
+    if (q) {
+      const haystack = `${x.number} ${x.chapter} ${x.text}`.toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function itemLabel(x) {
+  const numStr = String(x.number).padStart(2, '0');
+  const ch = x.chapter === 'Chương I' ? 'C.I' : 'C.II';
+  return `${ch} · ${numStr}`;
+}
+
+function showFeedbackFor(x) {
+  return isAnswered(x.uid) && (state.instant || state.revealAll);
+}
+
+function buildCardHTML(x, extraClass = '') {
+  const answered = isAnswered(x.uid);
+  const sel = state.answers[x.uid];
+  const graded = isGraded(x);
+  const showFb = showFeedbackFor(x);
+  const bookmarked = Boolean(state.bookmarks[x.uid]);
+  const isDup = x.chapter === 'Chương II' && x.uid.endsWith('-2');
+
+  let cardState = '';
+  let trueClass = '';
+  let falseClass = '';
+
+  if (showFb) {
+    if (graded) {
+      const ok = sel === x.key;
+      cardState = ok ? 'is-correct' : 'is-wrong';
+      if (sel === true) trueClass = ok ? 'state-ok' : 'state-no';
+      if (sel === false) falseClass = ok ? 'state-ok' : 'state-no';
+    } else {
+      cardState = 'is-unverified is-answered';
+      if (sel === true) trueClass = 'state-warn';
+      if (sel === false) falseClass = 'state-warn';
+    }
+  } else if (answered) {
+    if (sel === true) trueClass = 'selected';
+    if (sel === false) falseClass = 'selected';
+  }
+
+  let badges = '';
+  if (isDup) badges += '<span class="q-badge">trùng số</span>';
+  if (!graded) badges += '<span class="q-badge">chưa xác minh</span>';
+
+  let feedbackHTML = '';
+  if (showFb) {
+    if (graded) {
+      const ok = sel === x.key;
+      feedbackHTML = `
+        <div class="feedback ${ok ? 'ok' : 'no'}">
+          <div class="feedback-head">${ok ? '✓ Chính xác' : `✗ Chưa đúng · Đáp án tham khảo: ${x.key ? 'Đúng' : 'Sai'}`}</div>
+          <div class="feedback-body">${esc(x.explain)}</div>
+        </div>`;
+    } else {
+      feedbackHTML = `
+        <div class="feedback warn">
+          <div class="feedback-head">Đã ghi nhận (${sel ? 'Đúng' : 'Sai'}) · Chưa có đáp án xác minh</div>
+          <div class="feedback-body">${esc(x.explain)}</div>
+        </div>`;
+    }
+  }
+
+  return `
+    <article class="q-card ${cardState} ${extraClass}" data-uid="${x.uid}">
+      <div class="q-head">
+        <div class="q-meta">
+          <span class="q-num">${itemLabel(x)}</span>
+          ${badges}
+        </div>
+        <button type="button" class="bm-btn ${bookmarked ? 'active' : ''}" data-action="bookmark" data-uid="${x.uid}" aria-label="${bookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu ôn lại'}" aria-pressed="${bookmarked}" title="${bookmarked ? 'Bỏ đánh dấu' : 'Đánh dấu ôn lại'}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="${bookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+      <div class="q-stem">${formatStemHTML(x.text)}</div>
+      <div class="choices" role="group" aria-label="Chọn đáp án cho ${itemLabel(x)}">
+        <button type="button" class="choice-btn ${trueClass}" data-action="answer" data-uid="${x.uid}" data-val="true" aria-pressed="${sel === true}">
+          <span>Đúng</span><span class="kbd">D</span>
+        </button>
+        <button type="button" class="choice-btn ${falseClass}" data-action="answer" data-uid="${x.uid}" data-val="false" aria-pressed="${sel === false}">
+          <span>Sai</span><span class="kbd">S</span>
+        </button>
+      </div>
+      ${feedbackHTML}
+    </article>`;
+}
+
+function updateChrome() {
+  const s = computeStats();
+  const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
+
+  document.getElementById('topMeta').textContent = `${s.done} / ${s.total}`;
+  document.getElementById('progressBar').style.width = `${pct}%`;
+
+  const showScored = state.instant || state.revealAll;
+  document.getElementById('statDone').textContent = s.done;
+  document.getElementById('statOk').textContent = showScored ? s.ok : '—';
+  document.getElementById('statNo').textContent = showScored ? s.no : '—';
+  document.getElementById('statUnv').textContent = s.unvTotal;
+
+  // Chip counts
+  document.getElementById('cntAll').textContent = s.total;
+  document.getElementById('cntUnans').textContent = s.unanswered;
+  document.getElementById('cntWrong').textContent = showScored ? s.no : '—';
+  document.getElementById('cntBm').textContent = s.bm;
+  document.getElementById('cntGraded').textContent = s.gradedTotal;
+  document.getElementById('cntUnv').textContent = s.unvTotal;
+
+  // Retry wrong button visibility
+  const retryBtn = document.getElementById('retryWrongBtn');
+  if (showScored && s.no > 0) {
+    retryBtn.classList.remove('hidden');
+    retryBtn.textContent = `Ôn lại ${s.no} câu sai`;
+  } else {
+    retryBtn.classList.add('hidden');
+  }
+
+  // Theme icon
+  const icon = document.getElementById('themeIcon');
+  if (state.theme === 'dark') {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('instantToggle').checked = state.instant;
+
+  // View toggle state
+  document.getElementById('viewListBtn').classList.toggle('active', state.view === 'list');
+  document.getElementById('viewFocusBtn').classList.toggle('active', state.view === 'focus');
+  document.getElementById('listView').classList.toggle('hidden', state.view !== 'list');
+  document.getElementById('focusView').classList.toggle('hidden', state.view !== 'focus');
+
+  // Chapter tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const active = btn.dataset.chapter === state.chapter;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  // Status chips
+  document.querySelectorAll('#statusChips .chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.status === state.status);
+  });
+
+  // Search clear button
+  document.getElementById('searchClear').classList.toggle('show', state.search.length > 0);
+}
+
+function renderEmptyHTML() {
+  return `
+    <div class="empty-state">
+      <p>Không tìm thấy câu hỏi nào phù hợp với bộ lọc hiện tại.</p>
+      <button type="button" class="btn btn-secondary" data-action="clear-filters">Xóa bộ lọc</button>
+    </div>`;
+}
+
+function renderList(filtered) {
+  const container = document.getElementById('questionList');
+  if (!filtered.length) {
+    container.innerHTML = renderEmptyHTML();
+    return;
+  }
+
+  const chapterCounts = { 'Chương I': 0, 'Chương II': 0 };
+  for (const x of filtered) chapterCounts[x.chapter]++;
+
+  const showGapInline = !state.search.trim() && state.status === 'all' && (state.chapter === 'all' || state.chapter === 'Chương II');
+  let html = '';
+  let lastCh = '';
+
+  for (const x of filtered) {
+    if (x.chapter !== lastCh) {
+      lastCh = x.chapter;
+      const title = x.chapter === 'Chương I'
+        ? 'Chương I · Lý luận chung về văn bản quản lý nhà nước'
+        : 'Chương II · Kỹ thuật soạn thảo văn bản';
+      html += `<div class="chapter-heading"><h2>${title}</h2><span>${chapterCounts[x.chapter]} câu</span></div>`;
+    }
+    html += buildCardHTML(x);
+    if (showGapInline && x.uid === 'c2-32-1') {
+      html += `<div class="gap-card"><strong>Khuyết câu 33–38 (Chương II):</strong> Bản trích xuất gốc không có nội dung câu 33–37 và chỉ sót một dòng cuối của câu 38. Vị trí được giữ trống theo đúng số thứ tự gốc.</div>`;
+    }
+  }
+  container.innerHTML = html;
+}
+
+function renderFocus(filtered) {
+  const slot = document.getElementById('focusSlot');
+  const counter = document.getElementById('focusCounter');
+  const prevBtn = document.getElementById('prevFocusBtn');
+  const nextBtn = document.getElementById('nextFocusBtn');
+  const randBtn = document.getElementById('randomBtn');
+
+  if (!filtered.length) {
+    counter.textContent = '0 câu';
+    slot.innerHTML = renderEmptyHTML();
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    randBtn.disabled = true;
+    return;
+  }
+
+  if (state.focusIndex >= filtered.length) state.focusIndex = filtered.length - 1;
+  if (state.focusIndex < 0) state.focusIndex = 0;
+
+  const current = filtered[state.focusIndex];
+  counter.textContent = `Câu ${state.focusIndex + 1} / ${filtered.length} · ${current.chapter}`;
+  slot.innerHTML = buildCardHTML(current, 'focus-card');
+  prevBtn.disabled = state.focusIndex === 0;
+  nextBtn.disabled = state.focusIndex === filtered.length - 1;
+  randBtn.disabled = filtered.length < 2;
+}
+
+function renderSummary() {
+  const panel = document.getElementById('resultPanel');
+  if (panel.classList.contains('hidden')) return;
+
+  const s = computeStats();
+  const gradedAnswered = s.ok + s.no;
+  const pct = gradedAnswered ? Math.round((s.ok / gradedAnswered) * 100) : 0;
+
+  document.getElementById('scoreBig').textContent = gradedAnswered ? `${s.ok} / ${gradedAnswered}` : 'Chưa chấm câu nào';
+  document.getElementById('scoreSub').textContent = gradedAnswered
+    ? `Đạt ${pct}% trên tổng số câu có đáp án đã trả lời (còn ${s.gradedTotal - gradedAnswered} câu có đáp án chưa làm).`
+    : 'Hãy chọn Đúng hoặc Sai ở các câu có đáp án tham khảo để xem tỷ lệ chính xác.';
+  document.getElementById('accuracyFill').style.width = `${pct}%`;
+
+  document.getElementById('mDone').textContent = `${s.done}/${s.total}`;
+  document.getElementById('mOk').textContent = s.ok;
+  document.getElementById('mNo').textContent = s.no;
+  document.getElementById('mUnv').textContent = `${s.unvAnswered}/${s.unvTotal}`;
+
+  document.querySelectorAll('#reviewFilterChips .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.rev === state.revFilter);
+  });
+
+  const revList = ITEMS.filter(x => {
+    if (state.revFilter === 'all') return isGraded(x);
+    if (state.revFilter === 'wrong') return isWrong(x);
+    if (state.revFilter === 'bookmarked') return Boolean(state.bookmarks[x.uid]);
+    if (state.revFilter === 'unverified') return !isGraded(x);
+    return true;
+  });
+
+  const box = document.getElementById('reviewList');
+  if (!revList.length) {
+    box.innerHTML = '<div class="review-item" style="color:var(--ink-muted)">Không có câu nào trong nhóm này.</div>';
+    return;
+  }
+
+  box.innerHTML = revList.map(x => {
+    const answered = isAnswered(x.uid);
+    const sel = state.answers[x.uid];
+    let badge = '';
+    if (isGraded(x)) {
+      if (!answered) badge = `<span class="pill warn">Chưa làm</span>`;
+      else if (sel === x.key) badge = `<span class="pill ok">Đúng</span>`;
+      else badge = `<span class="pill no">Sai (chọn ${sel ? 'Đúng' : 'Sai'})</span>`;
+      return `
+        <div class="review-item">
+          <div class="review-top">
+            ${badge}
+            <strong>${itemLabel(x)}</strong>
+            <span style="color:var(--ink-muted);font-size:12.5px">Đáp án: ${x.key ? 'Đúng' : 'Sai'}</span>
+          </div>
+          <div class="review-explain">${esc(x.explain)}</div>
+        </div>`;
+    } else {
+      badge = `<span class="pill warn">Chưa xác minh</span>`;
+      return `
+        <div class="review-item">
+          <div class="review-top">
+            ${badge}
+            <strong>${itemLabel(x)}</strong>
+            ${answered ? `<span style="color:var(--ink-muted);font-size:12.5px">Bạn chọn: ${sel ? 'Đúng' : 'Sai'}</span>` : ''}
+          </div>
+          <div class="review-explain">${esc(x.text.replace(/\n/g, ' · '))}</div>
+        </div>`;
+    }
+  }).join('');
+}
+
+function renderAll() {
+  updateChrome();
+  const filtered = getFilteredItems();
+  if (state.view === 'list') renderList(filtered);
+  else renderFocus(filtered);
+  renderSummary();
+}
+
+function patchCard(uid) {
+  const x = ITEM_BY_UID[uid];
+  if (!x) return;
+  const el = document.querySelector(`.q-card[data-uid="${uid}"]`);
+  if (!el) return;
+  // In list view, keep in place smoothly when filtering isn't actively hiding it
+  const temp = document.createElement('div');
+  temp.innerHTML = buildCardHTML(x, state.view === 'focus' ? 'focus-card' : '').trim();
+  el.replaceWith(temp.firstElementChild);
+  updateChrome();
+  renderSummary();
+}
+
+function handleAnswer(uid, val) {
+  // Allow toggling off if clicking the already-selected option
+  if (state.answers[uid] === val) {
+    delete state.answers[uid];
+  } else {
+    state.answers[uid] = val;
+  }
+  saveState();
+  // Re-patch directly so cards don't vanish unexpectedly while reviewing wrong/unanswered lists
+  patchCard(uid);
+}
+
+function handleBookmark(uid) {
+  if (state.bookmarks[uid]) delete state.bookmarks[uid];
+  else state.bookmarks[uid] = true;
+  saveState();
+  patchCard(uid);
+}
+
+function clearFilters() {
+  state.chapter = 'all';
+  state.status = 'all';
+  state.search = '';
+  state.focusIndex = 0;
+  document.getElementById('searchInput').value = '';
+  renderAll();
+}
+
+// Event delegation for cards & empty state
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  if (action === 'answer') {
+    handleAnswer(btn.dataset.uid, btn.dataset.val === 'true');
+  } else if (action === 'bookmark') {
+    handleBookmark(btn.dataset.uid);
+  } else if (action === 'clear-filters') {
+    clearFilters();
+  }
+});
+
+// Topbar view switcher
+document.getElementById('viewListBtn').addEventListener('click', () => {
+  state.view = 'list';
+  saveState();
+  renderAll();
+});
+
+document.getElementById('viewFocusBtn').addEventListener('click', () => {
+  state.view = 'focus';
+  saveState();
+  renderAll();
+});
+
+// Theme toggle
+document.getElementById('themeBtn').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  saveState();
+  updateChrome();
+});
+
+// Chapter tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.chapter = btn.dataset.chapter;
+    state.focusIndex = 0;
+    renderAll();
+  });
+});
+
+// Status chips
+document.getElementById('statusChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  state.status = chip.dataset.status;
+  state.focusIndex = 0;
+  renderAll();
+});
+
+// Search
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', e => {
+  state.search = e.target.value;
+  state.focusIndex = 0;
+  renderAll();
+});
+
+document.getElementById('searchClear').addEventListener('click', () => {
+  state.search = '';
+  searchInput.value = '';
+  state.focusIndex = 0;
+  searchInput.focus();
+  renderAll();
+});
+
+// Instant feedback switch
+document.getElementById('instantToggle').addEventListener('change', e => {
+  state.instant = e.target.checked;
+  if (state.instant) state.revealAll = false;
+  saveState();
+  renderAll();
+});
+
+// Focus navigation
+document.getElementById('prevFocusBtn').addEventListener('click', () => {
+  if (state.focusIndex > 0) {
+    state.focusIndex--;
+    saveState();
+    renderFocus(getFilteredItems());
+  }
+});
+
+document.getElementById('nextFocusBtn').addEventListener('click', () => {
+  const filtered = getFilteredItems();
+  if (state.focusIndex < filtered.length - 1) {
+    state.focusIndex++;
+    saveState();
+    renderFocus(filtered);
+  }
+});
+
+document.getElementById('randomBtn').addEventListener('click', () => {
+  const filtered = getFilteredItems();
+  if (filtered.length < 2) return;
+  let next = state.focusIndex;
+  while (next === state.focusIndex) {
+    next = Math.floor(Math.random() * filtered.length);
+  }
+  state.focusIndex = next;
+  saveState();
+  renderFocus(filtered);
+});
+
+// Summary & review actions
+document.getElementById('summaryBtn').addEventListener('click', () => {
+  state.revealAll = true;
+  document.getElementById('resultPanel').classList.remove('hidden');
+  renderAll();
+  document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('closeResultBtn').addEventListener('click', () => {
+  document.getElementById('resultPanel').classList.add('hidden');
+});
+
+document.getElementById('reviewFilterChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  state.revFilter = chip.dataset.rev;
+  renderSummary();
+});
+
+function jumpToWrongReview() {
+  state.revealAll = true;
+  state.status = 'wrong';
+  state.chapter = 'all';
+  state.search = '';
+  state.focusIndex = 0;
+  document.getElementById('searchInput').value = '';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('retryWrongBtn').addEventListener('click', jumpToWrongReview);
+document.getElementById('reviewWrongJumpBtn').addEventListener('click', jumpToWrongReview);
+
+// Non-blocking inline 2-step reset confirm
+const resetBtn = document.getElementById('resetBtn');
+const confirmResetBtn = document.getElementById('confirmResetBtn');
+const cancelResetBtn = document.getElementById('cancelResetBtn');
+
+function hideResetConfirm() {
+  clearTimeout(resetConfirmTimer);
+  resetBtn.classList.remove('hidden');
+  confirmResetBtn.classList.add('hidden');
+  cancelResetBtn.classList.add('hidden');
+}
+
+resetBtn.addEventListener('click', () => {
+  resetBtn.classList.add('hidden');
+  confirmResetBtn.classList.remove('hidden');
+  cancelResetBtn.classList.remove('hidden');
+  resetConfirmTimer = setTimeout(hideResetConfirm, 5000);
+});
+
+cancelResetBtn.addEventListener('click', hideResetConfirm);
+
+confirmResetBtn.addEventListener('click', () => {
+  state.answers = {};
+  state.bookmarks = {};
+  state.revealAll = false;
+  state.focusIndex = 0;
+  state.status = 'all';
+  document.getElementById('resultPanel').classList.add('hidden');
+  hideResetConfirm();
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Keyboard shortcuts in focus mode
+document.addEventListener('keydown', e => {
+  if (state.view !== 'focus') return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  const filtered = getFilteredItems();
+  if (!filtered.length) return;
+  const current = filtered[state.focusIndex];
+  const key = e.key.toLowerCase();
+
+  if (key === 'd' || key === '1') {
+    e.preventDefault();
+    handleAnswer(current.uid, true);
+  } else if (key === 's' || key === '2') {
+    e.preventDefault();
+    handleAnswer(current.uid, false);
+  } else if (key === 'b') {
+    e.preventDefault();
+    handleBookmark(current.uid);
+  } else if (key === 'arrowright' || key === 'j' || key === ' ') {
+    if (tag === 'BUTTON' && key === ' ') return;
+    e.preventDefault();
+    if (state.focusIndex < filtered.length - 1) {
+      state.focusIndex++;
+      saveState();
+      renderFocus(filtered);
+    }
+  } else if (key === 'arrowleft' || key === 'k') {
+    e.preventDefault();
+    if (state.focusIndex > 0) {
+      state.focusIndex--;
+      saveState();
+      renderFocus(filtered);
+    }
+  }
+});
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>

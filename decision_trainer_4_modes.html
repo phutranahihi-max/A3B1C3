@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision Trainer — Luyện 4 loại văn bản hành chính</title>
+<style>
+:root{
+ --bg:#edf1f6;--panel:#fff;--ink:#192235;--muted:#68758b;--line:#dfe5ee;
+ --blue:#315efb;--blue-soft:#edf2ff;--green:#16814d;--amber:#a45b00;--red:#ad3333;
+ --shadow:0 8px 28px rgba(22,35,60,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{min-height:62px;background:#111a2e;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;letter-spacing:.12em}.brand small{display:block;color:#b9c5da;font-size:11px;letter-spacing:.02em;font-weight:450;margin-top:2px}
+button,select{font:inherit}button{border:0;border-radius:8px;padding:9px 12px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.97)}button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:#e9edf5;color:#26334b}button.outline{background:transparent;border:1px solid #64728b;color:#fff}
+button.light-outline{background:#fff;border:1px solid var(--line);color:#29364e}
+select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);width:100%}
+.layout{max-width:1580px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow);height:max-content}
+.side h2{font-size:15px;margin:0 0 9px}.side h3{font-size:13px;margin:15px 0 7px}
+.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:850}
+.case-title{font-size:18px;font-weight:850;margin:5px 0 7px;line-height:1.25}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;background:var(--blue-soft);color:#294bc2;font-size:10px;font-weight:800}
+.pill.amber{background:#fff4e4;color:#8d5000}
+.prompt{background:#f7f9fc;border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0;max-height:265px;overflow:auto;white-space:pre-wrap}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar .subline{font-size:12px;color:var(--muted);margin-top:2px}
+.toolbar-actions{display:flex;gap:7px;flex-wrap:wrap}
+.factrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eef1f5;padding:6px 0;font-size:12px}
+.timer{font-size:28px;font-weight:850;font-variant-numeric:tabular-nums;margin:7px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.doc-type-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+.doc-type-tab{background:#f0f3f8;color:#34425b;border:1px solid #e4e9f1;padding:8px 7px;font-size:11px}
+.doc-type-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.paper-meta-left{display:flex;flex-direction:column;align-items:flex-start;gap:2mm;min-width:0;max-width:52%}
+.paper-meta-left .paper-subject{font-size:12pt;text-align:left;font-weight:normal;margin:0;min-height:0}
+.paper-meta-left .paper-subject:empty{display:none}
+.paper-meta-left .paper-subject:not(:empty){display:block}
+.paper-date{min-width:42%;max-width:48%}
+.paper-dear{margin:6mm 0 4mm;text-align:justify;white-space:pre-wrap;min-height:7mm}
+.paper-body{min-height:24mm;margin:0 0 4mm;text-align:justify;white-space:pre-wrap;text-indent:10mm}
+.paper-body[contenteditable="true"]:empty{min-height:24mm}
+.block{border-top:1px solid #edf0f4;margin-top:14px;padding-top:13px}
+.control-label{display:block;font-size:12px;font-weight:750;margin:0 0 5px}
+.setting{margin:9px 0}
+.note{background:#f7f8fb;border-left:3px solid #9aa8c1;padding:9px 10px;border-radius:5px;font-size:11px;color:#58657a;margin-top:8px}
+.template-box{font-size:12px;line-height:1.45;background:#fbfcfe;border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:8px}
+.template-box ul{padding-left:18px;margin:6px 0}.template-box li{margin:4px 0}
+.review{margin-top:12px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.review-head{padding:10px;background:#f7f9fc;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.review-body{padding:11px}.review-section{margin:10px 0}.review-section h4{margin:0 0 6px;font-size:12px}
+.expected{font-size:12px;background:#f8faff;border:1px solid #e3eaff;border-radius:7px;padding:8px;white-space:pre-wrap}
+.checklist{display:grid;gap:7px}.checkitem{display:flex;align-items:flex-start;gap:8px;font-size:12px;padding:7px 8px;border:1px solid #e8ecf2;border-radius:7px;background:#fff}
+.checkitem input{margin-top:3px;accent-color:var(--blue)}.check-count{font-weight:850;color:var(--blue);font-size:12px}
+.workspace{min-width:0}
+.paper-wrap{background:#dce2eb;border-radius:12px;padding:20px;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.paper{width:210mm;min-width:210mm;height:297mm;min-height:297mm;background:#fff;color:#000;box-shadow:0 5px 25px #1c2b4620;padding:20mm 20mm 20mm 30mm;font:13pt/1.35 "Times New Roman",serif;position:relative;overflow:hidden}
+.paper:focus{outline:2px solid #91aaff;outline-offset:2px}
+.paper-head{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8mm}
+.paper-headcell{min-height:25mm}
+.paper [data-field="orgParent"],.paper [data-field="orgName"],
+.paper [data-field="national"],.paper [data-field="motto"]{min-height:6mm}
+.paper [data-field="orgParent"],.paper [data-field="orgName"],.paper [data-field="national"]{text-transform:uppercase}
+.paper [data-field="orgName"],.paper [data-field="national"],.paper [data-field="motto"]{font-weight:bold}
+.paper [data-field="dateLine"]{font-style:italic}
+.paper-title{text-transform:uppercase}
+.paper-authority{text-transform:uppercase}
+.paper-decision{text-transform:uppercase}
+.paper-sign{text-transform:uppercase}
+.paper-rule{height:1px;background:#000;width:58%;margin:2mm auto}
+.paper-meta{display:flex;justify-content:space-between;align-items:flex-start;margin-top:5mm;min-height:15mm;font-size:12pt;gap:8mm}
+.paper-date{text-align:right}
+.paper-title{text-align:center;font-weight:bold;font-size:16pt;margin:4mm 0 1mm}
+.paper-subject{text-align:center;font-weight:bold;min-height:8mm;margin-bottom:5mm}
+.paper-authority{text-align:center;font-weight:bold;margin:4mm 0 5mm;min-height:7mm}
+.paper-grounds{min-height:38mm;text-align:justify;white-space:pre-wrap}
+.paper-decision{text-align:center;font-weight:bold;margin:4mm 0;min-height:7mm}
+.paper-article{margin:0 0 3mm;text-align:justify;text-indent:10mm;min-height:13mm;white-space:pre-wrap}
+.paper-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:9mm}
+.paper-recipients{font-size:11pt;min-height:28mm;white-space:pre-wrap}
+.paper-sign{text-align:center;font-weight:bold;min-height:18mm;white-space:pre-wrap}
+.paper-sign-gap{height:20mm}
+.paper-sign-name{text-align:center;font-weight:bold;min-height:7mm}
+.paper [contenteditable="true"]{min-width:5mm;cursor:text;outline:none;white-space:pre-wrap}
+.paper [contenteditable="true"]:focus{outline:1px dashed #91aaff;outline-offset:2px}
+.paper [contenteditable="true"]:empty{min-height:5mm}
+.paper .paper-grounds[contenteditable="true"]:empty{min-height:38mm}
+.paper .paper-article[contenteditable="true"]:empty{min-height:13mm}
+.paper .paper-recipients[contenteditable="true"]:empty{min-height:28mm}
+.paper .paper-title[contenteditable="true"]:empty{min-height:8mm}
+.paper .paper-subject[contenteditable="true"]:empty{min-height:8mm}
+.paper .paper-authority[contenteditable="true"]:empty{min-height:7mm}
+.paper .paper-decision[contenteditable="true"]:empty{min-height:7mm}
+.paper .appendix-head{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8mm}
+.paper .appendix-subtitle{text-align:center;font-style:italic;margin:6mm 0;min-height:10mm}
+.paper .appendix-body{min-height:185mm;text-align:justify;white-space:pre-wrap}
+.paper .appendix-sign{text-align:center;font-weight:bold;white-space:pre-wrap;margin:6mm 0 0 auto;width:48%;min-height:36mm}
+.page-chip{width:210mm;display:flex;justify-content:space-between;color:#536078;font-size:11px}
+.rule-separator{border:0;border-top:1px solid #edf0f4;margin:12px 0}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
+summary{font-weight:750;font-size:12px;cursor:pointer}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:16px}
+.hidden{display:none!important}
+.paper-meta.cv-meta{align-items:flex-start;min-height:25mm}
+.paper-meta.cv-meta .paper-meta-left{max-width:58%;width:58%}
+.paper-meta.cv-meta .paper-date{max-width:42%;width:42%}
+@page{size:A4;margin:0}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.paper-wrap{align-items:flex-start;padding:10px}.paper{transform-origin:top left}}
+@media print{
+ body{background:#fff}.no-print,header,aside,.toolbar,footer,.page-chip{display:none!important}
+ .layout{display:block;margin:0;padding:0}.workspace{width:210mm}
+ .paper-wrap{display:block;padding:0;background:#fff;overflow:visible}
+ .paper{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:297mm;break-after:page;page-break-after:always}
+ .paper:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="no-print">
+ <div class="brand">DECISION TRAINER <small>4 loại văn bản · 31 đề mẫu · Soạn trực tiếp trên A4 · Offline</small></div>
+ <div class="actions">
+  <button class="outline" id="randomBtn">Bốc đề ngẫu nhiên</button>
+  <button class="outline" id="prevBtn">← Đề trước</button>
+  <button class="outline" id="nextBtn">Đề tiếp →</button>
+  <button id="printBtn">In / Lưu PDF</button>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="side no-print">
+ <div class="eyebrow">Ngân hàng đề · 4 loại văn bản</div>
+ <h2>Chọn loại văn bản</h2>
+ <div class="doc-type-tabs" id="docTypeTabs">
+  <button class="doc-type-tab active" data-doctype="qd">Quyết định</button>
+  <button class="doc-type-tab" data-doctype="cv">Công văn</button>
+  <button class="doc-type-tab" data-doctype="ttr">Tờ trình</button>
+  <button class="doc-type-tab" data-doctype="tb">Thông báo</button>
+ </div>
+ <div class="small muted" id="docTypeSummary">15 đề luyện tập · Quyết định cá biệt</div>
+ <hr class="rule-separator">
+ <h2>Chọn đề luyện tập</h2>
+ <div class="setting">
+  <label class="control-label" for="questionSelect">Danh sách đề</label>
+  <select id="questionSelect"></select>
+ </div>
+ <div class="row" style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+  <span class="pill" id="difficultyPill">Cơ bản</span>
+  <span class="pill amber" id="templatePill">Quyết định trực tiếp</span>
+ </div>
+ <div class="case-title" id="caseTitle"></div>
+ <div class="prompt" id="casePrompt"></div>
+ <div class="factrow"><span class="muted">Ngày ký</span><strong id="signDate"></strong></div>
+ <div class="factrow"><span class="muted">Số điều gợi ý</span><strong id="articleRange"></strong></div>
+
+ <div class="block">
+  <h2>Thiết lập thể thức</h2>
+  <div class="setting">
+   <label class="control-label" for="theThucMode">Chế độ trình bày phần căn cứ</label>
+   <select id="theThucMode">
+    <option value="ND30_2020">NĐ 30/2020 — chữ nghiêng, dòng cuối dấu chấm</option>
+    <option value="TT01_2011">TT 01/2011 — chữ đứng, dòng cuối dấu phẩy</option>
+   </select>
+  </div>
+  <div class="setting">
+   <label class="control-label" for="canCuOrder">Thứ tự sắp xếp căn cứ</label>
+   <select id="canCuOrder">
+    <option value="logic">Logic: Thẩm quyền → Nội dung → Thực tiễn</option>
+    <option value="hierarchy">Thứ bậc hiệu lực pháp lý: cao → thấp</option>
+   </select>
+  </div>
+  <div class="note" id="modeNote"></div>
+  <div class="note" id="orderNote"></div>
+ </div>
+
+ <div class="block">
+  <h2>Khung cấu trúc của dạng này</h2>
+  <div id="templateDetails" class="template-box"></div>
+ </div>
+
+ <div class="block" id="attachmentControl" hidden>
+  <h2>Văn bản / danh sách kèm theo</h2>
+  <p class="muted small" id="attachmentDescription"></p>
+  <button class="light-outline" id="toggleAppendix">Hiện / ẩn trang A4 thứ hai</button>
+ </div>
+
+ <div class="block">
+  <div class="row" style="display:flex;justify-content:space-between;align-items:center">
+   <h2 style="margin:0">Đồng hồ luyện tập</h2>
+   <span class="muted tiny">Mặc định 15 phút</span>
+  </div>
+  <div class="timer" id="timer">15:00</div>
+  <div class="actions">
+   <button id="startTimer">Bắt đầu</button>
+   <button class="secondary" id="pauseTimer">Tạm dừng</button>
+   <button class="secondary" id="resetTimer">Đặt lại</button>
+  </div>
+  <div class="small muted" id="wordCount" style="margin-top:8px">0 từ đã viết</div>
+ </div>
+
+ <div class="block">
+  <div class="row" style="display:flex;justify-content:space-between;align-items:center">
+   <h2 style="margin:0">Đáp án & tự soát</h2>
+   <span class="check-count" id="reviewCount">0/0</span>
+  </div>
+  <button class="light-outline" id="revealReview" style="width:100%;margin-top:8px">Mở đáp án và checklist</button>
+  <div class="review hidden" id="reviewPanel">
+   <div class="review-head"><strong class="small">Đối chiếu sau khi làm bài</strong><span class="pill">Tự đánh giá</span></div>
+   <div class="review-body" id="reviewContent"></div>
+  </div>
+  <div class="note">Checklist là công cụ tự kiểm tra theo tài liệu bạn cung cấp, không phải chấm điểm pháp lý tự động. Cần đối chiếu yêu cầu giảng viên và văn bản pháp luật áp dụng.</div>
+ </div>
+
+ <div class="block">
+  <h2>Quy tắc thể thức chung</h2>
+  <details>
+   <summary>10 thành phần và nguyên tắc cần nhớ</summary>
+   <ol class="small">
+    <li>Header trái: cơ quan chủ quản (nếu có), cơ quan ban hành; số, ký hiệu không chèn năm.</li>
+    <li>Header phải: Quốc hiệu, Tiêu ngữ, đường kẻ và địa danh – ngày tháng.</li>
+    <li>Tên loại là QUYẾT ĐỊNH; trích yếu trực tiếp dùng “Về việc…”.</li>
+    <li>Quyết định gián tiếp dùng “Ban hành…” hoặc “Phê duyệt…”, không dùng “Về việc”.</li>
+    <li>Dòng thẩm quyền ghi người đứng đầu hoặc tên tập thể đúng thẩm quyền.</li>
+    <li>Căn cứ gồm nhóm thẩm quyền, nội dung và thực tiễn; ngày căn cứ không sau ngày ký.</li>
+    <li>“QUYẾT ĐỊNH:” là từ khóa chuyển tiếp sang nội dung.</li>
+    <li>Điều đánh số Ả-rập; thông thường 2–3 điều, tối đa 5 theo tài liệu.</li>
+    <li>Footer hai cột: Nơi nhận bên trái; quyền hạn/chức vụ, chữ ký, họ tên bên phải.</li>
+    <li>Kết thúc phần quyết định bằng “./.”; dòng lưu hồ sơ ở cuối Nơi nhận.</li>
+   </ol>
+  </details>
+  <details>
+   <summary>Quy tắc ngày tháng, số ký hiệu và căn cứ</summary>
+   <ul class="small">
+    <li>Số quyết định: Số: [XX]/QĐ-[VIẾT TẮT CƠ QUAN], không ghi năm xen giữa số và ký hiệu.</li>
+    <li>Ngày dưới 10 và tháng 01, 02 thêm số 0 theo tài liệu.</li>
+    <li>Không tự bịa số hiệu văn bản pháp luật trung ương; tài liệu gợi ý ghi “hiện hành” khi không có dữ kiện.</li>
+    <li>Kiểm tra mọi văn bản được viện dẫn có ngày ban hành không sau ngày ký quyết định.</li>
+    <li>Không dùng tên minh họa chung chung như “Nguyễn Văn A” trong bài hoàn chỉnh.</li>
+   </ul>
+  </details>
+ </div>
+
+ <div class="actions block">
+  <button class="secondary" id="clearDraft">Xóa bài hiện tại</button>
+  <button class="light-outline" id="downloadTxt">Tải bài làm .txt</button>
+ </div>
+</aside>
+
+<section class="workspace">
+ <div class="toolbar no-print">
+  <div><strong>Giấy A4 — tự soạn toàn bộ</strong><div class="subline">Trang giấy không có chữ mẫu; bạn tự nhập cả Quốc hiệu, Tiêu ngữ, tên quyết định, Điều, căn cứ và chữ ký.</div></div>
+  <div class="toolbar-actions">
+   <button class="light-outline" id="saveDraft">Lưu bài hiện tại</button>
+   <button class="light-outline" id="clearPage">Làm trắng toàn bộ bài</button>
+  </div>
+ </div>
+
+ <div class="paper-wrap" id="paperWrap">
+  <div class="page-chip no-print"><span>TRANG 1 — QUYẾT ĐỊNH</span><span>210 × 297 mm · A4 dọc</span></div>
+  <article class="paper" id="paper1">
+   <div class="paper-head">
+    <div class="paper-headcell">
+     <div class="blank" contenteditable="true" data-field="orgParent"></div>
+     <div class="blank" contenteditable="true" data-field="orgName"></div>
+     <div class="paper-rule"></div>
+    </div>
+    <div class="paper-headcell">
+     <div class="blank" contenteditable="true" data-field="national"></div>
+     <div class="blank" contenteditable="true" data-field="motto"></div>
+     <div class="paper-rule"></div>
+    </div>
+   </div>
+   <div class="paper-meta" id="paperMeta">
+    <div class="paper-meta-left" id="paperMetaLeft">
+     <div class="blank" contenteditable="true" data-field="docNumber"></div>
+    </div>
+    <div class="paper-date blank" contenteditable="true" data-field="dateLine"></div>
+   </div>
+   <div class="paper-title blank" contenteditable="true" data-field="docTitle"></div>
+   <div class="paper-subject blank" id="paperSubject" contenteditable="true" data-field="subject"></div>
+   <div class="paper-rule" id="subjectRule"></div>
+   <div class="paper-authority blank" contenteditable="true" data-field="authority"></div>
+   <div class="paper-grounds blank" contenteditable="true" data-field="grounds"></div>
+   <div class="paper-decision blank" contenteditable="true" data-field="decisionWord"></div>
+   <div class="paper-dear blank hidden" id="dearBlock" contenteditable="true" data-field="dear"></div>
+   <div id="articleFields"></div>
+   <div id="bodyFields" class="hidden">
+    <div class="paper-body blank" contenteditable="true" data-field="body_1"></div>
+    <div class="paper-body blank" contenteditable="true" data-field="body_2"></div>
+    <div class="paper-body blank" contenteditable="true" data-field="body_3"></div>
+   </div>
+   <div class="paper-bottom">
+    <div class="paper-recipients blank" contenteditable="true" data-field="recipients"></div>
+    <div>
+     <div class="paper-sign blank" contenteditable="true" data-field="signTitle"></div>
+     <div class="paper-sign-gap"></div>
+     <div class="paper-sign-name blank" contenteditable="true" data-field="signName"></div>
+    </div>
+   </div>
+  </article>
+
+  <div class="page-chip no-print hidden" id="page2Chip"><span>TRANG 2 — VĂN BẢN / DANH SÁCH KÈM THEO</span><span>210 × 297 mm · A4 dọc</span></div>
+  <article class="paper hidden" id="paper2">
+   <div class="appendix-head">
+    <div class="paper-headcell">
+     <div class="blank" contenteditable="true" data-field="apOrgParent"></div>
+     <div class="blank" contenteditable="true" data-field="apOrgName"></div>
+     <div class="paper-rule"></div>
+    </div>
+    <div class="paper-headcell">
+     <div class="blank" contenteditable="true" data-field="apNational"></div>
+     <div class="blank" contenteditable="true" data-field="apMotto"></div>
+     <div class="paper-rule"></div>
+    </div>
+   </div>
+   <div style="height:12mm"></div>
+   <div class="paper-title blank" contenteditable="true" data-field="apTitle"></div>
+   <div class="paper-subject blank" contenteditable="true" data-field="apSubject"></div>
+   <div class="appendix-subtitle blank" contenteditable="true" data-field="apSubtitle"></div>
+   <div class="appendix-body blank" contenteditable="true" data-field="apBody"></div>
+   <div class="appendix-sign blank" contenteditable="true" data-field="apSign"></div>
+  </article>
+ </div>
+</section>
+</div>
+<footer class="no-print">Decision Trainer · Dữ liệu Quyết định, Công văn, Tờ trình và Thông báo được tích hợp từ tài liệu người dùng cung cấp · Hoạt động offline</footer>
+
+<script>
+const DATA = {"docTypes":{"qd":"Quyết định cá biệt","cv":"Công văn","ttr":"Tờ trình","tb":"Thông báo"},"globalRules":{"noYearInDocNumber":true,"docNumberFormat":"Số: [XX]/QĐ-[VIET_TAT_CQ]","endingPunctuation":"./.","articleRange":[2,5],"theThucModes":{"TT01_2011":{"canCuItalic":false,"canCuEndPunct":","},"ND30_2020":{"canCuItalic":true,"canCuEndPunct":"."}},"canCuOrderModes":{"hierarchy":["Luật/Pháp lệnh","Nghị định/NQ","Thông tư/QĐ Bộ","QĐ nội bộ/địa phương","Biên bản/Thông báo","Xét/Theo đề nghị"],"logic":["tham_quyen","noi_dung","thuc_tien"]},"noFakeCentralLawNumber":true,"dateMustBeforeOrEqualSignDate":true,"zeroPadDayMonth1to9":true,"noGenericNamesLikeNguyenVanA":true},"templates":[{"id":"truc_tiep","name":"Quyết định trực tiếp (tổng quát)","trichYeuPrefix":"Về việc ","hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền","VB nội dung","Căn cứ thực tiễn / Xét đề nghị của..."],"articles":["Điều 1. Nội dung mệnh lệnh chính (ai, làm gì, ở đâu, thời điểm, lý do).","Điều 2. Điều kiện, biện pháp thực hiện hoặc quyền lợi, nghĩa vụ cụ thể.","Điều 3. Trách nhiệm thi hành và hiệu lực thi hành."],"docType":"qd"},{"id":"gian_tiep","name":"Quyết định gián tiếp (ban hành/phê duyệt VB kèm theo)","trichYeuPrefix":"Ban hành | Phê duyệt ","forbidVeViec":true,"hasAttachment":true,"attachmentSchema":{"hasDocNumber":false,"hasDateLine":false,"subtitle":"(Ban hành kèm theo Quyết định số .../QĐ-... ngày ... tháng ... năm ... của ...)","bodyStructure":"Chương (La Mã) -> Mục -> Điều (Ả-rập) -> Khoản -> Điểm","showSignBlock":true},"canCuSlots":["VB thẩm quyền","VB nội dung","Xét đề nghị của đơn vị chủ trì soạn thảo"],"articles":["Điều 1. Ban hành/Phê duyệt kèm theo Quyết định này [tên loại và tên văn bản].","Điều 2. Hiệu lực thi hành (và thay thế/bãi bỏ văn bản cũ nếu có).","Điều 3. Trách nhiệm thi hành của các đơn vị, cá nhân liên quan."],"docType":"qd"},{"id":"tuyen_dung","name":"Quyết định tuyển dụng","trichYeuPrefix":"Về việc tuyển dụng ","legalBranches":["cong_chuc","vien_chuc"],"hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền","Luật/NĐ tuyển dụng đúng nhánh (CC hoặc VC)","Kết quả tuyển dụng + Xét đề nghị của Phòng TCCB"],"articles":["Điều 1. Tuyển dụng ông/bà, ngày sinh, quê quán, trình độ (nếu có), vị trí, đơn vị, chế độ tập sự, ngày bắt đầu.","Điều 2. Thời gian thử việc/tập sự, % mức lương khởi điểm, ngạch/chức danh nghề nghiệp, mã số, bậc, hệ số và phụ cấp.","Điều 3 (tùy chọn). Giao đơn vị tiếp nhận hướng dẫn, nhận xét, đánh giá kết thúc tập sự.","Điều cuối (3 hoặc 4). Thủ trưởng đơn vị liên quan và ông/bà được tuyển dụng chịu trách nhiệm thi hành."],"docType":"qd"},{"id":"cong_nhan_tap_su","name":"Quyết định công nhận hết thời gian thử việc, tập sự","trichYeuPrefix":"Về việc công nhận hết thời gian thử việc/tập sự ","hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền","VB quản lý CC/VC","QĐ tuyển dụng cũ (nếu có)","Đánh giá kết quả tập sự + Xét đề nghị của Phòng TCCB"],"articles":["Điều 1. Công nhận hết thời gian thử việc/tập sự kể từ ngày..., đối tượng, ngày sinh, đơn vị (có thể kèm bổ nhiệm ngạch/CDNN).","Điều 2. Xếp ngạch/CDNN, mã số, bậc, hệ số lương, phụ cấp và mốc nâng bậc lương lần sau.","Điều 3. Thủ trưởng đơn vị liên quan và ông/bà có tên chịu trách nhiệm thi hành."],"docType":"qd"},{"id":"khen_thuong","name":"Quyết định khen thưởng","trichYeuPrefix":"Về việc khen thưởng ","targetBranches":["ca_nhan","tap_the"],"hasAttachment":false,"hasListAttachment":"only_when_tap_the","canCuSlots":["VB thẩm quyền","Luật/NĐ thi đua khen thưởng","Biên bản bình xét / Tờ trình Hội đồng TĐ-KT"],"articles":["Điều 1. Khen thưởng/Tặng danh hiệu cho cá nhân hoặc tập thể (có danh sách kèm theo nếu tập thể) + thành tích cụ thể.","Điều 2. Hình thức, mức tiền thưởng/chế độ được hưởng theo quy định Nhà nước.","Điều 3. Văn phòng, Ban TĐ-KT, Tài chính/Kho bạc và tập thể/cá nhân tại Điều 1 chịu trách nhiệm thi hành."],"docType":"qd"},{"id":"ky_luat","name":"Quyết định kỷ luật","trichYeuPrefix":"Về việc thi hành kỷ luật ","legalBranches":["cong_chuc","vien_chuc","nguoi_lao_dong","sinh_vien"],"hasAttachment":false,"hasListAttachment":"only_when_tap_the","canCuSlots":["VB thẩm quyền","VB kỷ luật đúng 1 trong 4 nhánh đối tượng","Biên bản Hội đồng kỷ luật + Xét đề nghị"],"articles":["Điều 1. Kỷ luật ông/bà (tập thể/sinh viên) + hành vi vi phạm cụ thể.","Điều 2. Hình thức/mức xử lý kỷ luật (+ thời hạn thi hành nếu có).","Điều 3. Thủ trưởng đơn vị liên quan và đối tượng bị kỷ luật chịu trách nhiệm thi hành."],"docType":"qd"},{"id":"bo_nhiem","name":"Quyết định bổ nhiệm nhân sự","trichYeuPrefix":"Về việc bổ nhiệm ông (bà) ","hasAttachment":false,"hasListAttachment":false,"specialHeaderTrap":"Với Chủ tịch UBND bổ nhiệm cấp Sở: góc trái ỦY BAN NHÂN DÂN / TỈNH ..., số .../QĐ-UBND; thẩm quyền dưới trích yếu CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH ...; chữ ký CHỦ TỊCH (không ghi TM.).","canCuSlots":["VB thẩm quyền","Luật/NĐ quản lý CC/VC","QĐ phân cấp quản lý cán bộ + Thông báo cấp ủy (nếu có)","Xét/Theo đề nghị của Trưởng Phòng TCCB / Chánh Văn phòng"],"articles":["Điều 1. Bổ nhiệm ông/bà, chức vụ/đơn vị cũ -> giữ chức vụ/đơn vị mới, thời hạn bổ nhiệm, ngày bắt đầu.","Điều 2. Hưởng lương và hệ số phụ cấp chức vụ lãnh đạo kể từ ngày...","Điều 3. Hiệu lực từ ngày ký và trách nhiệm thi hành của các đơn vị, cá nhân liên quan."],"docType":"qd"},{"id":"thanh_lap","name":"Quyết định thành lập tổ chức","trichYeuPrefix":"Về việc thành lập ","hasAttachment":false,"hasListAttachment":"if_member_list_long","canCuSlots":["VB thẩm quyền","VB nội dung/căn cứ pháp lý nhiệm vụ","Xét đề nghị của đơn vị tham mưu"],"articles":["Điều 1. Thành lập [tên tổ chức] trực thuộc [...] + danh sách thành viên (họ tên, chức vụ hiện tại, đơn vị, chức danh trong tổ chức mới).","Điều 2. Chức năng, nhiệm vụ (và cơ chế làm việc/tự giải thể nếu là tổ chức lâm thời).","Điều 3. Thủ trưởng đơn vị liên quan và các thành viên tại Điều 1 chịu trách nhiệm thi hành; hiệu lực từ ngày ký."],"docType":"qd"},{"id":"cu_di_hoc","name":"Quyết định cử đi học","trichYeuPrefix":"Về việc cử ","hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền","VB đào tạo bồi dưỡng CC/VC","Quy chế nội bộ + Giấy báo nhập học","Xét đề nghị của Phòng TCCB"],"articles":["Điều 1. Cử ông/bà, chức vụ, đơn vị theo học bậc/ngành, hình thức tại trường, thời gian (... tháng, từ... đến...).","Điều 2. Chế độ lương, học phí theo quy định hiện hành và quy chế cơ quan (+ nghĩa vụ chấp hành nội quy, báo cáo kết quả).","Điều 3. Phòng TCCB, Kế toán - Tài vụ, đơn vị quản lý và người đi học chịu trách nhiệm thi hành; hiệu lực từ ngày ký."],"docType":"qd"},{"id":"dinh_chi_vb","name":"Quyết định đình chỉ thi hành văn bản","trichYeuPrefix":"Về việc đình chỉ thi hành ","hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền kiểm tra/đình chỉ VB","VB pháp luật bị vi phạm","Xét đề nghị của đơn vị kiểm tra/tham mưu"],"articles":["Điều 1. Đình chỉ việc thi hành [loại VB] số... ngày... của..., kể từ ngày..., vì lý do..., để chờ... xem xét.","Điều 2. Thủ trưởng đơn vị liên quan và người/cơ quan liên quan chịu trách nhiệm thi hành."],"docType":"qd"},{"id":"xu_phat_vphc","name":"Quyết định xử phạt vi phạm hành chính","trichYeuPrefix":"Về việc xử phạt vi phạm hành chính đối với ","hasAttachment":false,"hasListAttachment":false,"mandatoryCanCu":"Căn cứ Biên bản vi phạm hành chính lập ngày ... tháng ... năm ...;","canCuSlots":["VB thẩm quyền","Luật/NĐ xử lý VPHC","Biên bản VPHC lập ngày...","Xét nội dung và tính chất hành vi VPHC"],"articles":["Điều 1. Xử phạt VPHC đối với [cá nhân/tổ chức] + hành vi vi phạm + Điều khoản bị vi phạm (+ Hình thức phạt chính / + Phạt bổ sung / + Xử lý tang vật, phương tiện).","Điều 2. Địa điểm, trách nhiệm và thời hạn nộp tiền phạt.","Điều 3. Các bên chịu trách nhiệm thi hành; hiệu lực từ ngày ký."],"docType":"qd"},{"id":"nhan_su_khac","name":"Tổ chức nhân sự khác (tiếp nhận, điều động, tăng lương, thôi việc, quy định CNNV)","trichYeuPrefix":"Về việc ","hasAttachment":false,"hasListAttachment":false,"specialRule":"Nếu điều động có kèm thay đổi ngạch/bậc lương thì gộp chung 1 quyết định.","canCuSlots":["VB thẩm quyền","VB nội dung nhân sự/tiền lương","Xét đề nghị của Phòng TCCB / nhu cầu công tác"],"articles":["Điều 1. Nội dung nhân sự chính (đối tượng, sự thay đổi, đơn vị, ngày hiệu lực).","Điều 2. Chế độ lương/phụ cấp/trợ cấp hoặc bàn giao công việc, thời điểm nâng lương lần sau.","Điều 3. Trách nhiệm thi hành và hiệu lực."],"docType":"qd"},{"id":"bai_bo_huy_bo_vb","name":"Bãi bỏ / hủy bỏ văn bản","trichYeuPrefix":"Về việc bãi bỏ | Về việc hủy bỏ ","hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền","VB pháp luật làm căn cứ bãi bỏ","Kết luận kiểm tra / Xét đề nghị"],"articles":["Điều 1. Bãi bỏ/hủy bỏ toàn bộ hoặc một phần [VB số... ngày... của...], lý do, từ ngày...","Điều 2. Xử lý hậu quả (nếu có), trách nhiệm thi hành và hiệu lực."],"docType":"qd"},{"id":"giai_quyet_kntc","name":"Giải quyết khiếu nại, tố cáo","trichYeuPrefix":"Về việc giải quyết khiếu nại | Về việc giải quyết tố cáo ","hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền","Luật Khiếu nại/Tố cáo","Đơn + Biên bản/Báo cáo kết quả xác minh"],"articles":["Điều 1. Kết luận giải quyết nội dung khiếu nại/tố cáo.","Điều 2. Biện pháp xử lý/khôi phục quyền lợi và quyền khiếu nại lần 2 hoặc khởi kiện (nếu có).","Điều 3. Trách nhiệm thi hành và hiệu lực."],"docType":"qd"},{"id":"to_tung","name":"Quyết định trong lĩnh vực tố tụng","trichYeuPrefix":"Về việc ","subCases":["phân công thẩm phán thụ lý","khởi tố vụ án/bị can","biện pháp khẩn cấp tạm thời","đưa vụ án ra xét xử"],"hasAttachment":false,"hasListAttachment":false,"canCuSlots":["VB thẩm quyền tố tụng","Bộ luật/Luật tố tụng","Hồ sơ vụ án"],"articles":["Điều 1. Mệnh lệnh tố tụng cụ thể, thông tin vụ án và đương sự/bị can.","Điều 2. Quyền, nghĩa vụ và biện pháp bảo đảm thực hiện.","Điều 3. Trách nhiệm thi hành và hiệu lực."],"docType":"qd"},{"id":"cv_chi_dao","docType":"cv","name":"Công văn chỉ đạo","trichYeuPrefix":"V/v ","sections":["Mở đầu: Giao nhiệm vụ, nhắc chủ trương/tình hình cần chỉ đạo.","Nội dung: Yêu cầu cụ thể các công việc cần triển khai, phân công đơn vị thực hiện.","Kết thúc: Giao thời hạn báo cáo kết quả và đầu mối theo dõi (./.)."]},{"id":"cv_huong_dan","docType":"cv","name":"Công văn hướng dẫn","trichYeuPrefix":"V/v hướng dẫn ","sections":["Mở đầu: Nêu tên loại, số ký hiệu, ngày tháng, trích yếu văn bản cần hướng dẫn.","Nội dung: Hướng dẫn cụ thể từng bước, quy trình thực hiện (logic, chi tiết).","Kết thúc: Nêu đầu mối tiếp nhận, phản ánh vướng mắc và yêu cầu thi hành (./.)."]},{"id":"cv_giai_thich","docType":"cv","name":"Công văn giải thích","trichYeuPrefix":"V/v giải thích ","specialRule":"Chỉ cụ thể hóa quy định dễ hiểu sai; KHÔNG được sửa đổi, bổ sung nội dung văn bản gốc.","sections":["Mở đầu: Nêu quy định/vấn đề đang có cách hiểu chưa thống nhất.","Nội dung: Giải thích rõ ràng, chuẩn xác theo đúng tinh thần văn bản gốc.","Kết thúc: Yêu cầu áp dụng thống nhất (./.)."]},{"id":"cv_de_nghi","docType":"cv","name":"Công văn đề nghị / yêu cầu","trichYeuPrefix":"V/v đề nghị ","specialRule":"Gửi được cả 3 chiều (trên→dưới, dưới→trên, ngang cấp). Nếu việc quan trọng/mới/xin kinh phí lớn → chuyển sang Tờ trình.","sections":["Mở đầu: Nêu lý do, thực trạng (hay mở bằng 'Để đảm bảo...', 'Để thực hiện...').","Nội dung: Nêu rõ đề nghị phối hợp/hỗ trợ, thời gian, địa điểm, hình thức.","Kết thúc: Lời văn cầu thị, lịch sự, cảm ơn (./.)."]},{"id":"cv_don_doc","docType":"cv","name":"Công văn đôn đốc, nhắc nhở","trichYeuPrefix":"V/v đôn đốc ","sections":["Mở đầu: Nhắc lại văn bản/nhiệm vụ đã giao và thời hạn ban đầu.","Nội dung: Nêu thực trạng chậm tiến độ, nhắc nhở nghiêm khắc (có thể nêu hậu quả).","Kết thúc: Ấn định hạn chót hoàn thành và yêu cầu báo cáo (./.)."]},{"id":"cv_hoi_y_kien","docType":"cv","name":"Công văn hỏi ý kiến","trichYeuPrefix":"V/v xin ý kiến ","specialRule":"Bắt buộc ghi rõ thời hạn và hình thức trả lời.","sections":["Mở đầu: Nêu mục đích hỏi ý kiến (góp ý dự thảo hoặc tháo gỡ vướng mắc).","Nội dung: Trình bày cụ thể các điểm cần xin ý kiến.","Kết thúc: Ghi rõ thời hạn, hình thức gửi trả lời và lời cảm ơn (./.)."]},{"id":"cv_phuc_dap","docType":"cv","name":"Công văn phúc đáp (trả lời)","trichYeuPrefix":"V/v trả lời ","sections":["Mở đầu: 'Trả lời (Phúc đáp) Công văn số... ngày... của... về vấn đề...'.","Nội dung: Trả lời trực tiếp từng ý người hỏi nêu (ý chưa trả lời được phải giải thích lý do và hẹn thời gian).","Kết thúc: Lời chào xã giao, lịch sự (./.)."]},{"id":"cv_moi_hop","docType":"cv","name":"Công văn mời họp / mời dự sự kiện","trichYeuPrefix":"V/v mời ","sections":["Mở đầu: Lý do tổ chức cuộc họp/sự kiện.","Nội dung: Nội dung chính, chương trình, thời gian, địa điểm, yêu cầu chuẩn bị tài liệu/trang phục/chi phí.","Kết thúc: Yêu cầu dự đúng thành phần, thông tin người liên hệ xác nhận/báo vắng (./.)."]},{"id":"ttr_kinh_phi","docType":"ttr","name":"Tờ trình xin kinh phí / xây dựng cơ sở vật chất","trichYeuPrefix":"Về việc xin phê duyệt kinh phí ","sections":["Mở đầu: Phân tích thực trạng xuống cấp/nhu cầu bức thiết.","Nội dung: Địa điểm, hạng mục, tổng kinh phí dự trù, nguồn vốn (ngân sách nhà nước / tự cân đối), thời gian dự kiến.","Kết thúc: Nhấn mạnh ý nghĩa và lời đề nghị phê duyệt ('Trân trọng kính trình./.')."]},{"id":"ttr_du_thao_vb","docType":"ttr","name":"Tờ trình dự thảo văn bản","trichYeuPrefix":"Về việc đề nghị ban hành ","specialRule":"Phần mở đầu đặt tiêu đề 'Sự cần thiết sửa đổi, bổ sung hoặc ban hành văn bản'.","sections":["Mở đầu: Sự cần thiết sửa đổi, bổ sung hoặc ban hành văn bản.","Nội dung: Bố cục và các nội dung cơ bản của dự thảo văn bản.","Kết thúc: Kính đề nghị cấp trên xem xét, cho ý kiến phê duyệt ('Trân trọng kính trình./.')."]},{"id":"ttr_to_chuc","docType":"ttr","name":"Tờ trình thay đổi cơ cấu tổ chức / nhiệm vụ","trichYeuPrefix":"Về việc đề xuất thành lập ","sections":["Mở đầu: Phân tích tình hình thực tế và tính cấp thiết phải điều chỉnh bộ máy.","Nội dung: Phương án tổ chức mới, nhân sự, thuận lợi – khó khăn và biện pháp khắc phục.","Kết thúc: Ý nghĩa đề xuất và lời kính trình phê duyệt ('Trân trọng kính trình./.')."]},{"id":"tb_chu_truong","docType":"tb","name":"Thông báo truyền đạt chủ trương, quyết định cấp trên","trichYeuPrefix":"Về việc ","specialRule":"Thông báo KHÔNG được dùng thay thế VBQPPL hoặc Quyết định cá biệt.","sections":["Mở đầu: Nêu mục đích, chủ thể/thẩm quyền thông báo (nhắc tên VB cấp trên).","Nội dung: Tóm tắt nội dung cơ bản cần truyền đạt (ngắn gọn, tường thuật).","Kết thúc: Thời gian áp dụng và yêu cầu triển khai (./.)."]},{"id":"tb_ket_luan","docType":"tb","name":"Thông báo kết luận hội nghị, cuộc họp","trichYeuPrefix":"Kết luận của ","sections":["Mở đầu: Thời gian, địa điểm, thành phần tham dự, người chủ trì cuộc họp.","Nội dung: Tóm tắt ý kiến kết luận và phân công nhiệm vụ cụ thể.","Kết thúc: Yêu cầu các đơn vị khẩn trương thực hiện (./.)."]},{"id":"tb_nhiem_vu","docType":"tb","name":"Thông báo nhiệm vụ được giao","trichYeuPrefix":"Về việc ","sections":["Mở đầu: Mục đích, chủ thể phát động/giao nhiệm vụ.","Nội dung: Nhiệm vụ cụ thể, yêu cầu và biện pháp thực hiện.","Kết thúc: Thời gian hoàn thành và yêu cầu thực hiện (./.)."]},{"id":"tb_bo_may","docType":"tb","name":"Thông báo quan hệ mới trong bộ máy quản lý","trichYeuPrefix":"Về việc thay đổi ","sections":["Mở đầu: Lý do thay đổi cơ cấu tổ chức / địa điểm / lãnh đạo.","Nội dung: Chi tiết nội dung thay đổi.","Kết thúc: Thời gian bắt đầu áp dụng và yêu cầu phối hợp thực hiện (./.)."]},{"id":"tb_hoat_dong","docType":"tb","name":"Thông báo thông tin hoạt động quản lý","trichYeuPrefix":"Về việc ","sections":["Mở đầu: Mục đích, đối tượng tiếp nhận thông báo.","Nội dung: Nội dung hoạt động, lý do, thời gian bắt đầu – kết thúc, hình thức.","Kết thúc: Lưu ý thực hiện và đầu mối hỗ trợ (./.)."]}],"questionBank":[{"id":"q01_truc_tiep","templateId":"truc_tiep","difficulty":"co_ban","signDate":"2026-01-08","docNumberExpected":"Số: .../QĐ-SGDĐT","headerLeft":["ỦY BAN NHÂN DÂN TỈNH H","SỞ GIÁO DỤC VÀ ĐÀO TẠO"],"thamQuyenBanner":"GIÁM ĐỐC SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH H","trichYeuExpected":"Về việc tạm dừng hoạt động giảng dạy đối với Trung tâm Ngoại ngữ Ánh Dương","signBlockExpected":["GIÁM ĐỐC","Phạm Minh Tuấn"],"signTrapType":"truc_tiep","prompt":"Soạn thảo Quyết định cá biệt của Giám đốc Sở Giáo dục và Đào tạo tỉnh H (ký trực tiếp ngày 08/01/2026, người ký: Phạm Minh Tuấn) về việc tạm dừng hoạt động giảng dạy trong thời hạn 03 tháng kể từ ngày 15/01/2026 đối với Trung tâm Ngoại ngữ Ánh Dương (đại diện: bà Lê Thị Hạnh, số 42 đường Lê Lợi, phường Quang Trung, tỉnh H) do chưa bảo đảm điều kiện an toàn phòng cháy, chữa cháy theo Biên bản kiểm tra số 04/BB-KT ngày 05/01/2026. Trong thời gian tạm dừng, Trung tâm phải hoàn thành khắc phục và bảo lưu quyền lợi học viên.","mustHaveCanCu":["Luật Giáo dục hiện hành","Nghị định số 150/2025/NĐ-CP","Biên bản kiểm tra số 04/BB-KT ngày 05/01/2026","Xét đề nghị của Trưởng phòng"],"trapChecklist":["Có tên cơ quan chủ quản UBND tỉnh H phía trên","Không ghi năm trong số ký hiệu QĐ","Thêm số 0 cho ngày 08 và tháng 01","Ký trực tiếp GIÁM ĐỐC (không TM.)"],"docType":"qd"},{"id":"q02_gian_tiep","templateId":"gian_tiep","difficulty":"nang_cao","signDate":"2026-02-15","docNumberExpected":"Số: .../QĐ-UBND","headerLeft":["ỦY BAN NHÂN DÂN","XÃ TÂN PHÚ"],"thamQuyenBanner":"ỦY BAN NHÂN DÂN XÃ TÂN PHÚ","trichYeuExpected":"Ban hành Quy chế tiếp công dân và văn hóa công sở tại Ủy ban nhân dân xã Tân Phú","signBlockExpected":["TM. ỦY BAN NHÂN DÂN","KT. CHỦ TỊCH","PHÓ CHỦ TỊCH","Nguyễn Quang Hưng"],"signTrapType":"TM_KT","prompt":"Soạn thảo Quyết định của UBND xã Tân Phú, tỉnh K (ký ngày 15/02/2026, do Phó Chủ tịch UBND xã Nguyễn Quang Hưng ký thay) ban hành Quy chế tiếp công dân và văn hóa công sở tại UBND xã Tân Phú (thay thế Quy chế kèm theo QĐ số 18/QĐ-UBND ngày 12/06/2022). Soạn đầy đủ Quyết định chính (Trang 1) và khung Quy chế kèm theo (Trang 2) gồm Chương I (2–3 điều) và tiêu đề các chương tiếp theo. Xét Tờ trình số 06/TTr-VP ngày 09/02/2026.","mustHaveCanCu":["Luật Tổ chức chính quyền địa phương số 72/2025/QH15","Quyết định số 18/QĐ-UBND ngày 12/06/2022 (hoặc nêu thay thế tại Điều 2)","Tờ trình số 06/TTr-VP ngày 09/02/2026"],"trapChecklist":["CẤM dùng cụm 'Về việc' trong trích yếu","Khối ký đủ 3 dòng TM. + KT. + PHÓ CHỦ TỊCH","Trang 2 bỏ Số/ký hiệu và bỏ Địa danh ngày tháng","Trang 2 có dòng nghiêng (Ban hành kèm theo Quyết định số...)"],"docType":"qd"},{"id":"q03_tuyen_dung","templateId":"tuyen_dung","difficulty":"trung_binh","signDate":"2026-02-03","docNumberExpected":"Số: .../QĐ-ĐHKTK","headerLeft":["BỘ CÔNG THƯƠNG","TRƯỜNG ĐẠI HỌC KINH TẾ - KỸ THUẬT K"],"thamQuyenBanner":"HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC KINH TẾ - KỸ THUẬT K","trichYeuExpected":"Về việc tuyển dụng bà Đỗ Ngọc Mai","signBlockExpected":["Q. HIỆU TRƯỞNG","Trần Quốc Việt"],"signTrapType":"Q","prompt":"Soạn thảo Quyết định của Trường Đại học Kinh tế - Kỹ thuật K (trực thuộc Bộ Công Thương, ký ngày 03/02/2026) do ông Trần Quốc Việt (người được giao quyền Hiệu trưởng) ký tuyển dụng bà Đỗ Ngọc Mai (sinh ngày 14/08/1999, quê quán: Nam Định, Thạc sĩ Tài chính - Ngân hàng) vào viên chức giảng viên tập sự tại Khoa Tài chính, mã số CDNN V.07.01.03, bậc 1/9, hệ số 2,34, hưởng 85%, tập sự 12 tháng từ 01/03/2026. Căn cứ QĐ công nhận kết quả số 45/QĐ-ĐHKTK ngày 28/01/2026 và Tờ trình số 11/TTr-TCCB ngày 30/01/2026.","mustHaveCanCu":["Luật Viên chức hiện hành","Nghị định về tuyển dụng, sử dụng và quản lý viên chức hiện hành","QĐ số 45/QĐ-ĐHKTK ngày 28/01/2026","Tờ trình số 11/TTr-TCCB ngày 30/01/2026"],"trapChecklist":["Có BỘ CÔNG THƯƠNG phía trên tên Trường","Dẫn đúng nhánh Viên chức (cấm dẫn Luật/NĐ công chức)","Ghi Q. HIỆU TRƯỞNG (cấm ghi 'PHỤ TRÁCH')","Thêm số 0 cho ngày 03 và tháng 02"],"docType":"qd"},{"id":"q04_cong_nhan_tap_su","templateId":"cong_nhan_tap_su","difficulty":"nang_cao","signDate":"2026-04-09","docNumberExpected":"Số: .../QĐ-STP","headerLeft":["ỦY BAN NHÂN DÂN TỈNH Q","SỞ TƯ PHÁP"],"thamQuyenBanner":"GIÁM ĐỐC SỞ TƯ PHÁP TỈNH Q","trichYeuExpected":"Về việc công nhận hết thời gian tập sự đối với ông Hoàng Đức Anh","signBlockExpected":["TUQ. GIÁM ĐỐC","TRƯỞNG PHÒNG TỔ CHỨC - HÀNH CHÍNH","Vũ Thị Lan Hương"],"signTrapType":"TUQ","prompt":"Soạn thảo Quyết định của Giám đốc Sở Tư pháp tỉnh Q (ký ngày 09/04/2026) công nhận hết tập sự công chức từ 01/04/2026 và bổ nhiệm ngạch Chuyên viên (mã số 01.003), bậc 1/9, hệ số 2,34, thời gian nâng bậc lương lần sau từ 01/04/2026 đối với ông Hoàng Đức Anh (sinh ngày 22/05/1998, Phòng Xây dựng và Kiểm tra VBQPPL; QĐ tuyển dụng số 36/QĐ-STP ngày 01/04/2025). Căn cứ đánh giá kết quả ngày 03/04/2026 và Tờ trình số 19/TTr-TCHC ngày 06/04/2026. Giám đốc đã ủy quyền bằng văn bản (01/01–30/06/2026) cho Trưởng phòng Tổ chức - Hành chính Vũ Thị Lan Hương ký.","mustHaveCanCu":["Luật Cán bộ, công chức số 80/2025/QH15","Nghị định số 170/2025/NĐ-CP","QĐ số 36/QĐ-STP ngày 01/04/2025","Tờ trình số 19/TTr-TCHC ngày 06/04/2026"],"trapChecklist":["Ký TUQ. GIÁM ĐỐC / TRƯỞNG PHÒNG TỔ CHỨC - HÀNH CHÍNH (TUQ. không ủy quyền lại)","Đủ mã số ngạch 01.003, bậc 1/9, hệ số 2,34 và mốc nâng lương lần sau","Ngày 09 và tháng 04 thêm số 0"],"docType":"qd"},{"id":"q05_khen_thuong","templateId":"khen_thuong","difficulty":"co_ban","signDate":"2026-01-20","docNumberExpected":"Số: .../QĐ-UBND","headerLeft":["ỦY BAN NHÂN DÂN","TỈNH N"],"thamQuyenBanner":"ỦY BAN NHÂN DÂN TỈNH N","trichYeuExpected":"Về việc khen thưởng các tập thể, cá nhân có thành tích xuất sắc trong phong trào thi đua cải cách hành chính năm 2025","signBlockExpected":["TM. ỦY BAN NHÂN DÂN","CHỦ TỊCH","Lê Hoàng Nam"],"signTrapType":"TM","prompt":"Soạn thảo Quyết định của UBND tỉnh N (ký ngày 20/01/2026, Chủ tịch Lê Hoàng Nam ký) tặng Bằng khen cho 02 tập thể (Sở Nội vụ, Văn phòng UBND tỉnh) và 01 cá nhân (ông Bùi Văn Kiên, chuyên viên Phòng Cải cách hành chính) vì thành tích xuất sắc trong phong trào thi đua cải cách hành chính năm 2025 (kèm danh sách). Tiền thưởng trích từ Quỹ Thi đua, Khen thưởng tỉnh N. Căn cứ Biên bản họp Hội đồng TĐ-KT ngày 12/01/2026 và Tờ trình số 09/TTr-SNV ngày 15/01/2026.","mustHaveCanCu":["Luật Tổ chức chính quyền địa phương số 72/2025/QH15","Luật Thi đua, khen thưởng hiện hành","Biên bản họp Hội đồng Thi đua - Khen thưởng ngày 12/01/2026","Tờ trình số 09/TTr-SNV ngày 15/01/2026"],"trapChecklist":["Khối ký TM. ỦY BAN NHÂN DÂN / CHỦ TỊCH","Điều 1 có ghi chú (Theo danh sách kèm theo)","Điều 2 nêu rõ Quỹ Thi đua, Khen thưởng tỉnh N","Điều 3 và Nơi nhận có Sở Tài chính, Kho bạc Nhà nước"],"docType":"qd"},{"id":"q06_ky_luat","templateId":"ky_luat","difficulty":"trung_binh","signDate":"2026-06-08","docNumberExpected":"Số: .../QĐ-ĐHM","headerLeft":["BỘ GIÁO DỤC VÀ ĐÀO TẠO","TRƯỜNG ĐẠI HỌC M"],"thamQuyenBanner":"HIỆU TRƯỞNG TRƯỜNG ĐẠI HỌC M","trichYeuExpected":"Về việc thi hành kỷ luật đối với sinh viên Nguyễn Thảo Linh","signBlockExpected":["KT. HIỆU TRƯỞNG","PHÓ HIỆU TRƯỞNG","Trần Xuân Bắc"],"signTrapType":"KT","prompt":"Soạn thảo Quyết định của Hiệu trưởng Trường Đại học M (trực thuộc Bộ Giáo dục và Đào tạo, ký ngày 08/06/2026, Phó Hiệu trưởng PGS.TS. Trần Xuân Bắc ký thay) thi hành kỷ luật Cảnh cáo đối với sinh viên Nguyễn Thảo Linh (MSV 23110045, lớp K65A-LUẬT, Khoa Luật) do mang và sử dụng tài liệu trái phép trong phòng thi học phần Lý luận nhà nước và pháp luật ngày 18/05/2026. Căn cứ Biên bản Hội đồng kỷ luật ngày 02/06/2026 và Tờ trình số 31/TTr-CTSV ngày 04/06/2026.","mustHaveCanCu":["Quy chế công tác sinh viên đối với chương trình đào tạo đại học hệ chính quy hiện hành (giáo trình ghi Thông tư 10/2016/TT-BGDĐT)","Biên bản họp Hội đồng kỷ luật ngày 02/06/2026","Tờ trình số 31/TTr-CTSV ngày 04/06/2026"],"trapChecklist":["Dẫn đúng nhánh Sinh viên (cấm dẫn NĐ kỷ luật CC/VC/NLĐ)","Có BỘ GIÁO DỤC VÀ ĐÀO TẠO phía trên","Lưu ý bỏ học hàm/học vị PGS.TS. trên quyết định hành chính thông thường"],"docType":"qd"},{"id":"q07_bo_nhiem","templateId":"bo_nhiem","difficulty":"nang_cao","signDate":"2026-05-11","docNumberExpected":"Số: .../QĐ-UBND","headerLeft":["ỦY BAN NHÂN DÂN","TỈNH P"],"thamQuyenBanner":"CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH P","trichYeuExpected":"Về việc bổ nhiệm ông Trần Quang Huy giữ chức vụ Giám đốc Sở Nội vụ tỉnh P","signBlockExpected":["CHỦ TỊCH","Nguyễn Minh Đức"],"signTrapType":"ca_nhan_trong_tap_the","prompt":"Soạn thảo Quyết định của Chủ tịch UBND tỉnh P (ký ngày 11/05/2026, người ký: Nguyễn Minh Đức) bổ nhiệm có thời hạn 05 năm đối với ông Trần Quang Huy (Phó Giám đốc Sở Nội vụ tỉnh P) giữ chức vụ Giám đốc Sở Nội vụ tỉnh P kể từ ngày ký. Căn cứ QĐ số 14/2026/QĐ-UBND ngày 20/01/2026 về phân cấp quản lý cán bộ, Thông báo số 86-TB/TU ngày 04/05/2026 của Ban Thường vụ Tỉnh ủy P và đề nghị của Chánh Văn phòng UBND tỉnh P.","mustHaveCanCu":["Luật Tổ chức chính quyền địa phương số 72/2025/QH15","Luật Cán bộ, công chức số 80/2025/QH15","Nghị định số 150/2025/NĐ-CP","Nghị định số 170/2025/NĐ-CP","QĐ số 14/2026/QĐ-UBND ngày 20/01/2026","Thông báo số 86-TB/TU ngày 04/05/2026"],"trapChecklist":["Góc trái ghi ỦY BAN NHÂN DÂN / TỈNH P nhưng thẩm quyền ghi CHỦ TỊCH UBND TỈNH P","CẤM ghi TM. ỦY BAN NHÂN DÂN trước chữ CHỦ TỊCH","Ghi rõ thời hạn bổ nhiệm 05 năm"],"docType":"qd"},{"id":"q08_thanh_lap","templateId":"thanh_lap","difficulty":"trung_binh","signDate":"2026-08-25","docNumberExpected":"Số: .../QĐ-BNV","headerLeft":["BỘ NỘI VỤ"],"thamQuyenBanner":"BỘ TRƯỞNG BỘ NỘI VỤ","trichYeuExpected":"Về việc thành lập Ban Tổ chức Hội nghị tập huấn nghiệp vụ công tác văn thư năm 2026","signBlockExpected":["KT. BỘ TRƯỞNG","THỨ TRƯỞNG","Phan Văn Thành"],"signTrapType":"KT","prompt":"Soạn thảo Quyết định của Bộ trưởng Bộ Nội vụ (ký ngày 25/08/2026, Thứ trưởng Phan Văn Thành ký thay) thành lập Ban Tổ chức Hội nghị tập huấn nghiệp vụ công tác văn thư năm 2026 gồm 06 thành viên: Phan Văn Thành (Thứ trưởng – Trưởng ban), Đinh Thị Thu Thủy (Cục trưởng Cục VTLTNN – Phó Trưởng ban Thường trực), Ngô Quang Dũng (Vụ trưởng Vụ TCCB – Ủy viên), Tạ Minh Châu (Phó Vụ trưởng Vụ KH-TC – Ủy viên), Lý Hoài An (Trưởng phòng Nghiệp vụ, Cục VTLTNN – Ủy viên kiêm Thư ký), Đoàn Trung Kiên (Chuyên viên Văn phòng Bộ – Ủy viên). Ban tự giải thể sau khi xong nhiệm vụ. Căn cứ Kế hoạch ngày 10/08/2026 và Tờ trình số 88/TTr-VTLTNN ngày 18/08/2026.","mustHaveCanCu":["Nghị định quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nội vụ hiện hành","Kế hoạch ngày 10/08/2026","Tờ trình số 88/TTr-VTLTNN ngày 18/08/2026"],"trapChecklist":["CẤM ghi CHÍNH PHỦ phía trên BỘ NỘI VỤ","Số ký hiệu lấy QĐ-BNV (của Bộ)","Đủ 6 thành viên với chức vụ hiện tại + chức danh trong Ban","Điều 2 nêu rõ cơ chế tự giải thể"],"docType":"qd"},{"id":"q09_cu_di_hoc","templateId":"cu_di_hoc","difficulty":"nang_cao","signDate":"2026-02-05","docNumberExpected":"Số: .../QĐ-BYT","headerLeft":["BỘ Y TẾ"],"thamQuyenBanner":"BỘ TRƯỞNG BỘ Y TẾ","trichYeuExpected":"Về việc cử bà Lê Thị Thu Trang đi học thạc sĩ","signBlockExpected":["TL. BỘ TRƯỞNG","KT. VỤ TRƯỞNG VỤ TỔ CHỨC CÁN BỘ","PHÓ VỤ TRƯỞNG","Cao Thị Bích Ngọc"],"signTrapType":"TL_KT","prompt":"Soạn thảo Quyết định của Bộ trưởng Bộ Y tế (ký ngày 05/02/2026) cử bà Lê Thị Thu Trang (chuyên viên Cục Quản lý Khám, chữa bệnh) đi học Thạc sĩ Quản lý bệnh viện, hình thức chính quy tập trung tại Trường Đại học Y tế công cộng, 24 tháng (03/2026–03/2028). Căn cứ QĐ số 1120/QĐ-BYT ngày 10/10/2024 ban hành Quy chế đào tạo, Giấy báo nhập học ngày 15/01/2026 và Tờ trình số 17/TTr-TCCB ngày 29/01/2026. Bộ trưởng giao Vụ trưởng Vụ TCCB ký thừa lệnh; nay Phó Vụ trưởng Cao Thị Bích Ngọc ký thay Vụ trưởng.","mustHaveCanCu":["Nghị định về đào tạo, bồi dưỡng cán bộ, công chức, viên chức hiện hành","QĐ số 1120/QĐ-BYT ngày 10/10/2024","Giấy báo nhập học ngày 15/01/2026","Tờ trình số 17/TTr-TCCB ngày 29/01/2026"],"trapChecklist":["Bẫy TL. nhảy cóc: đủ 3 dòng TL. BỘ TRƯỞNG / KT. VỤ TRƯỞNG... / PHÓ VỤ TRƯỞNG","Không ghi CHÍNH PHỦ phía trên BỘ Y TẾ","Điều 2 đủ cả chế độ lẫn nghĩa vụ báo cáo kết quả học tập"],"docType":"qd"},{"id":"q10_dinh_chi_vb","templateId":"dinh_chi_vb","difficulty":"trung_binh","signDate":"2026-04-02","docNumberExpected":"Số: .../QĐ-UBND","headerLeft":["ỦY BAN NHÂN DÂN","TỈNH T"],"thamQuyenBanner":"CHỦ TỊCH ỦY BAN NHÂN DÂN TỈNH T","trichYeuExpected":"Về việc đình chỉ thi hành Nghị quyết số 05/2026/NQ-HĐND ngày 12 tháng 3 năm 2026 của Hội đồng nhân dân xã Phước Lộc","signBlockExpected":["CHỦ TỊCH","Hồ Ngọc Sơn"],"signTrapType":"ca_nhan_trong_tap_the","prompt":"Soạn thảo Quyết định của Chủ tịch UBND tỉnh T (ký ngày 02/04/2026, người ký: Hồ Ngọc Sơn) đình chỉ thi hành Nghị quyết số 05/2026/NQ-HĐND ngày 12/03/2026 của HĐND xã Phước Lộc quy định mức thu phí sử dụng đường giao thông nông thôn trái thẩm quyền kể từ ngày ký, để đề nghị HĐND tỉnh T xem xét bãi bỏ. Căn cứ Báo cáo kiểm tra văn bản số 29/BC-STP ngày 25/03/2026 và đề nghị của Giám đốc Sở Tư pháp.","mustHaveCanCu":["Luật Tổ chức chính quyền địa phương số 72/2025/QH15","Báo cáo số 29/BC-STP ngày 25/03/2026","Xét đề nghị của Giám đốc Sở Tư pháp"],"trapChecklist":["Cấu trúc gọn đúng 2 Điều (theo Mẫu 10)","Chỉ ghi 'đình chỉ ... để chờ HĐND tỉnh T xem xét bãi bỏ' (không tự bãi bỏ)","Ký CHỦ TỊCH (không ghi TM.)"],"docType":"qd"},{"id":"q11_xu_phat_vphc","templateId":"xu_phat_vphc","difficulty":"nang_cao","signDate":"2026-09-18","docNumberExpected":"Số: .../QĐ-XPHC","headerLeft":["ỦY BAN NHÂN DÂN","PHƯỜNG HÒA BÌNH"],"thamQuyenBanner":"CHỦ TỊCH ỦY BAN NHÂN DÂN PHƯỜNG HÒA BÌNH","trichYeuExpected":"Về việc xử phạt vi phạm hành chính đối với ông Trần Văn Bình","signBlockExpected":["KT. CHỦ TỊCH","PHÓ CHỦ TỊCH","Đặng Quốc Khánh"],"signTrapType":"KT_khong_TM","prompt":"Soạn thảo Quyết định xử phạt vi phạm hành chính (ký ngày 18/09/2026, Phó Chủ tịch UBND phường Hòa Bình Đặng Quốc Khánh ký thay Chủ tịch theo phân công) đối với ông Trần Văn Bình (sinh năm 1985, tổ 5, phường Hòa Bình, tỉnh X) vì tập kết vật liệu xây dựng lấn chiếm vỉa hè trái phép, theo Biên bản VPHC số 12/BB-VPHC lập ngày 14/09/2026. Phạt tiền chính: 3.000.000 đồng (Ba triệu đồng); phạt bổ sung: không; khắc phục hậu quả: buộc thu dọn, khôi phục hiện trạng trong 03 ngày; nộp tiền tại Kho bạc Nhà nước trong 10 ngày kể từ ngày nhận quyết định.","mustHaveCanCu":["Luật Xử lý vi phạm hành chính hiện hành","Biên bản vi phạm hành chính số 12/BB-VPHC lập ngày 14 tháng 9 năm 2026","Xét nội dung và tính chất hành vi vi phạm hành chính"],"trapChecklist":["Bắt buộc có dòng căn cứ Biên bản VPHC ngày 14/09/2026","CẤM ghi TM. ỦY BAN NHÂN DÂN (chỉ KT. CHỦ TỊCH / PHÓ CHỦ TỊCH)","Đủ số tiền bằng số và bằng chữ + hạn nộp tại Kho bạc Nhà nước"],"docType":"qd"},{"id":"q12_nhan_su_khac","templateId":"nhan_su_khac","difficulty":"trung_binh","signDate":"2026-10-16","docNumberExpected":"Số: .../QĐ-STC","headerLeft":["ỦY BAN NHÂN DÂN TỈNH D","SỞ TÀI CHÍNH"],"thamQuyenBanner":"GIÁM ĐỐC SỞ TÀI CHÍNH TỈNH D","trichYeuExpected":"Về việc điều động và chuyển xếp ngạch, bậc lương đối với ông Trịnh Văn Hùng","signBlockExpected":["KT. GIÁM ĐỐC","PHÓ GIÁM ĐỐC","Nguyễn Thị Mai Phương"],"signTrapType":"KT_chuc_vu_cam","prompt":"Soạn thảo Quyết định của Giám đốc Sở Tài chính tỉnh D (ký ngày 16/10/2026, do Phó Giám đốc Thường trực Nguyễn Thị Mai Phương ký thay) điều động ông Trịnh Văn Hùng (Kế toán viên, mã số 06.031, bậc 2/9, hệ số 2,67, Phòng Quản lý Ngân sách) sang Phòng Tài chính đầu tư giữ vị trí Chuyên viên, mã số 01.003, chuyển xếp bậc 3/9, hệ số 3,00 kể từ ngày 01/11/2026, mốc nâng bậc lương lần sau tính từ 01/11/2026. Căn cứ Thông báo chủ trương ngày 05/10/2026 và Tờ trình số 44/TTr-VP ngày 12/10/2026.","mustHaveCanCu":["Luật Cán bộ, công chức số 80/2025/QH15","Nghị định số 170/2025/NĐ-CP","Thông báo ngày 05/10/2026","Tờ trình số 44/TTr-VP ngày 12/10/2026"],"trapChecklist":["Gộp điều động + đổi ngạch/bậc lương trong 1 Quyết định duy nhất","CẤM ghi chữ 'THƯỜNG TRỰC' sau PHÓ GIÁM ĐỐC","Đủ cả ngạch/bậc/hệ số cũ lẫn mới và mốc nâng lương lần sau"],"docType":"qd"},{"id":"q13_bai_bo_huy_bo_vb","templateId":"bai_bo_huy_bo_vb","difficulty":"co_ban","signDate":"2026-11-09","docNumberExpected":"Số: .../QĐ-UBND","headerLeft":["ỦY BAN NHÂN DÂN","TỈNH S"],"thamQuyenBanner":"ỦY BAN NHÂN DÂN TỈNH S","trichYeuExpected":"Về việc bãi bỏ Quyết định số 88/QĐ-UBND ngày 18 tháng 7 năm 2023 của Ủy ban nhân dân tỉnh S","signBlockExpected":["TM. ỦY BAN NHÂN DÂN","KT. CHỦ TỊCH","PHÓ CHỦ TỊCH","Dương Thanh Tùng"],"signTrapType":"TM_KT","prompt":"Soạn thảo Quyết định của UBND tỉnh S (ký ngày 09/11/2026, Phó Chủ tịch Dương Thanh Tùng ký thay) tự bãi bỏ toàn bộ Quyết định số 88/QĐ-UBND ngày 18/07/2023 của UBND tỉnh S về việc phê duyệt cơ chế thu phí tham quan vượt mức trần quy định (tự phát hiện không còn phù hợp pháp luật) kể từ ngày ký. Căn cứ Kết luận tự kiểm tra và Tờ trình số 102/TTr-STP ngày 03/11/2026 của Sở Tư pháp.","mustHaveCanCu":["Luật Tổ chức chính quyền địa phương số 72/2025/QH15","QĐ số 88/QĐ-UBND ngày 18/07/2023","Tờ trình số 102/TTr-STP ngày 03/11/2026"],"trapChecklist":["Dùng đúng động từ 'bãi bỏ' (tự xử lý VB trái PL của chính mình)","Đủ 3 dòng TM. + KT. + PHÓ CHỦ TỊCH","Thêm số 0 cho ngày 09"],"docType":"qd"},{"id":"q14_giai_quyet_kntc","templateId":"giai_quyet_kntc","difficulty":"trung_binh","signDate":"2026-08-24","docNumberExpected":"Số: .../QĐ-UBND","headerLeft":["ỦY BAN NHÂN DÂN","XÃ ĐÔNG SƠN"],"thamQuyenBanner":"CHỦ TỊCH ỦY BAN NHÂN DÂN XÃ ĐÔNG SƠN","trichYeuExpected":"Về việc giải quyết khiếu nại của bà Nguyễn Thị Liên (lần đầu)","signBlockExpected":["CHỦ TỊCH","Mai Văn Đức"],"signTrapType":"ca_nhan_trong_tap_the","prompt":"Soạn thảo Quyết định của Chủ tịch UBND xã Đông Sơn, tỉnh B (ký ngày 24/08/2026, người ký: Mai Văn Đức) giải quyết khiếu nại lần đầu của bà Nguyễn Thị Liên (thôn 2, xã Đông Sơn) đối với Quyết định xử phạt VPHC số 15/QĐ-XPHC ngày 10/07/2026 của Chủ tịch UBND xã. Kết luận giữ nguyên QĐ số 15/QĐ-XPHC do khiếu nại không có cơ sở. Căn cứ Đơn khiếu nại ngày 22/07/2026 và Báo cáo xác minh số 19/BC-XM ngày 18/08/2026.","mustHaveCanCu":["Luật Khiếu nại hiện hành","Đơn khiếu nại ngày 22/07/2026","Báo cáo kết quả xác minh số 19/BC-XM ngày 18/08/2026"],"trapChecklist":["CẤM ghi TM. ỦY BAN NHÂN DÂN","Điều 1 ghi rõ giữ nguyên QĐ số 15/QĐ-XPHC","Điều 2 nêu đủ quyền khiếu nại lần hai hoặc khởi kiện tại Tòa án"],"docType":"qd"},{"id":"q15_to_tung","templateId":"to_tung","difficulty":"nang_cao","signDate":"2026-10-08","docNumberExpected":"Số: .../QĐ-TA","headerLeft":["TÒA ÁN NHÂN DÂN","TỈNH V"],"thamQuyenBanner":"CHÁNH ÁN TÒA ÁN NHÂN DÂN TỈNH V","trichYeuExpected":"Về việc phân công Thẩm phán giải quyết vụ án dân sự","signBlockExpected":["KT. CHÁNH ÁN","PHÓ CHÁNH ÁN","Vương Đình Khôi"],"signTrapType":"KT","prompt":"Soạn thảo Quyết định của Chánh án Tòa án nhân dân tỉnh V (ký ngày 08/10/2026, Phó Chánh án Vương Đình Khôi ký thay) phân công bà Phạm Thu Hà (Thẩm phán Trung cấp) giải quyết vụ án dân sự sơ thẩm về 'Tranh chấp hợp đồng vay tài sản' thụ lý số 45/2026/TLST-DS ngày 06/10/2026, giữa nguyên đơn ông Lê Văn Thắng và bị đơn ông Chu Minh Tâm.","mustHaveCanCu":["Bộ luật Tố tụng dân sự hiện hành","Thông báo thụ lý vụ án số 45/2026/TLST-DS ngày 06/10/2026"],"trapChecklist":["Ký KT. CHÁNH ÁN / PHÓ CHÁNH ÁN","Không dùng tên giả 'Nguyễn Văn A'","Kèm ghi chú: thực hành chuyên sâu dùng biểu mẫu tố tụng riêng của TANDTC"],"docType":"qd"},{"id":"cv01_chi_dao","docType":"cv","templateId":"cv_chi_dao","difficulty":"co_ban","signDate":"2026-09-10","docNumberExpected":"Số: .../UBND-VP","headerLeft":["ỦY BAN NHÂN DÂN","TỈNH X"],"trichYeuExpected":"V/v triển khai công tác phòng, chống bão lũ năm 2026","signBlockExpected":["TM. ỦY BAN NHÂN DÂN","KT. CHỦ TỊCH","PHÓ CHỦ TỊCH","Nguyễn Quang Hưng"],"prompt":"Soạn thảo Công văn chỉ đạo của UBND tỉnh X (ký ngày 10/09/2026, Phó Chủ tịch Nguyễn Quang Hưng ký thay) gửi các sở, ban, ngành và UBND các xã, phường yêu cầu triển khai công tác phòng, chống bão lũ mùa mưa năm 2026 và báo cáo kết quả trước ngày 30/10/2026.","mustHaveCanCu":["Kính gửi xuống dòng nhiều nơi (dấu ; và dòng cuối dấu .)","Nơi nhận có dòng đầu - Như trên;"],"trapChecklist":["KHÔNG ghi dòng tên loại CÔNG VĂN","Số ký hiệu KHÔNG có chữ CV","Đủ 3 dòng TM. + KT. + PHÓ CHỦ TỊCH"]},{"id":"cv02_huong_dan","docType":"cv","templateId":"cv_huong_dan","difficulty":"trung_binh","signDate":"2026-10-05","docNumberExpected":"Số: .../BNV-CCVC","headerLeft":["BỘ NỘI VỤ"],"trichYeuExpected":"V/v hướng dẫn đánh giá, xếp loại chất lượng cán bộ, công chức, viên chức năm 2026","signBlockExpected":["KT. BỘ TRƯỞNG","THỨ TRƯỞNG","Phan Văn Thành"],"prompt":"Soạn thảo Công văn của Bộ Nội vụ (ký ngày 05/10/2026, Thứ trưởng Phan Văn Thành ký thay) hướng dẫn các Bộ, cơ quan ngang Bộ và UBND cấp tỉnh thực hiện Nghị định quy định về đánh giá, xếp loại chất lượng cán bộ, công chức, viên chức năm 2026 (có nêu đầu mối giải đáp vướng mắc).","mustHaveCanCu":["Tên loại, số ký hiệu, ngày tháng, trích yếu VB cần hướng dẫn","Đầu mối phản ánh vướng mắc"],"trapChecklist":["CẤM ghi CHÍNH PHỦ phía trên BỘ NỘI VỤ","KHÔNG ghi chữ CV trong số ký hiệu","Ngày 05 thêm số 0"]},{"id":"cv03_giai_thich","docType":"cv","templateId":"cv_giai_thich","difficulty":"trung_binh","signDate":"2026-04-12","docNumberExpected":"Số: .../SGDĐT-GDTrH","headerLeft":["ỦY BAN NHÂN DÂN TỈNH Y","SỞ GIÁO DỤC VÀ ĐÀO TẠO"],"trichYeuExpected":"V/v giải thích cách tính điểm ưu tiên tuyển sinh lớp 10","signBlockExpected":["GIÁM ĐỐC","Phạm Minh Tuấn"],"prompt":"Soạn thảo Công văn giải thích của Sở Giáo dục và Đào tạo tỉnh Y (ký ngày 12/04/2026, Giám đốc Phạm Minh Tuấn ký) giải thích cách tính điểm ưu tiên quy định tại Hướng dẫn tuyển sinh lớp 10 do nhiều trường THPT đang hiểu chưa thống nhất.","mustHaveCanCu":["Viện dẫn rõ Hướng dẫn tuyển sinh lớp 10 cần giải thích"],"trapChecklist":["Có UBND TỈNH Y phía trên SỞ GIÁO DỤC VÀ ĐÀO TẠO","Bẫy nội dung: không được sửa đổi, bổ sung văn bản gốc"]},{"id":"cv04_de_nghi","docType":"cv","templateId":"cv_de_nghi","difficulty":"co_ban","signDate":"2026-03-08","docNumberExpected":"Số: .../ĐHM-CTSV","headerLeft":["BỘ GIÁO DỤC VÀ ĐÀO TẠO","TRƯỜNG ĐẠI HỌC M"],"trichYeuExpected":"V/v đề nghị phối hợp tổ chức tập huấn sơ cấp cứu và phòng chống dịch bệnh","signBlockExpected":["HIỆU TRƯỞNG","Trần Xuân Bắc"],"prompt":"Soạn thảo Công văn của Trường Đại học M (trực thuộc Bộ Giáo dục và Đào tạo, ký ngày 08/03/2026, Hiệu trưởng Trần Xuân Bắc ký) gửi Sở Y tế tỉnh N đề nghị phối hợp tổ chức buổi tập huấn sơ cấp cứu và tuyên truyền phòng chống dịch bệnh cho sinh viên toàn trường.","mustHaveCanCu":["Kính gửi: Sở Y tế tỉnh N (cùng dòng)","Mở đầu dùng 'Để đảm bảo...' hoặc 'Để thực hiện...'"],"trapChecklist":["Có BỘ GIÁO DỤC VÀ ĐÀO TẠO phía trên tên Trường","Lời văn cầu thị, có cảm ơn","Số ký hiệu không có chữ CV"]},{"id":"cv05_don_doc","docType":"cv","templateId":"cv_don_doc","difficulty":"co_ban","signDate":"2026-12-08","docNumberExpected":"Số: .../UBND-VP","headerLeft":["ỦY BAN NHÂN DÂN","TỈNH X"],"trichYeuExpected":"V/v đôn đốc gửi báo cáo tổng kết công tác năm 2026","signBlockExpected":["TL. CHỦ TỊCH","CHÁNH VĂN PHÒNG","Lê Hoàng Nam"],"prompt":"Soạn thảo Công văn của Văn phòng UBND tỉnh X (ký ngày 08/12/2026, Chánh Văn phòng Lê Hoàng Nam ký thừa lệnh Chủ tịch) đôn đốc các đơn vị trực thuộc khẩn trương nộp báo cáo tổng kết công tác năm 2026 do đã quá hạn 05 ngày, ấn định hạn chót trước ngày 15/12/2026.","mustHaveCanCu":["Nhắc lại VB giao việc cũ","Ấn định hạn chót nộp báo cáo"],"trapChecklist":["Ký TL. CHỦ TỊCH / CHÁNH VĂN PHÒNG đúng thẩm quyền","Giọng văn nghiêm khắc, rõ ràng"]},{"id":"cv06_hoi_y_kien","docType":"cv","templateId":"cv_hoi_y_kien","difficulty":"trung_binh","signDate":"2026-07-04","docNumberExpected":"Số: .../UBND-ĐC","headerLeft":["ỦY BAN NHÂN DÂN","PHƯỜNG A"],"trichYeuExpected":"V/v xin ý kiến xử lý hồ sơ đất đai","signBlockExpected":["CHỦ TỊCH","Mai Văn Đức"],"prompt":"Soạn thảo Công văn của UBND phường A (ký ngày 04/07/2026, Chủ tịch Mai Văn Đức ký) gửi Phòng Tư pháp quận B xin ý kiến về việc xử lý một hồ sơ đất đai còn vướng mắc về giấy tờ chuyển nhượng. Yêu cầu trả lời bằng văn bản trước ngày 15/07/2026.","mustHaveCanCu":["Điểm vướng mắc cụ thể","Thời hạn & hình thức trả lời"],"trapChecklist":["CẤM ghi TM. khi Chủ tịch ký trực tiếp hoặc ghi đúng theo chế độ tập thể","Không dùng câu hỏi trực tiếp trong công văn (chuyển sang trần thuật)"]},{"id":"cv07_phuc_dap","docType":"cv","templateId":"cv_phuc_dap","difficulty":"trung_binh","signDate":"2026-07-12","docNumberExpected":"Số: .../PTP-HC","headerLeft":["ỦY BAN NHÂN DÂN QUẬN B","PHÒNG TƯ PHÁP"],"trichYeuExpected":"V/v trả lời Công văn xin ý kiến xử lý hồ sơ đất đai","signBlockExpected":["TRƯỞNG PHÒNG","Vũ Thị Lan Hương"],"prompt":"Soạn thảo Công văn của Phòng Tư pháp quận B (ký ngày 12/07/2026, Trưởng phòng Vũ Thị Lan Hương ký) phúc đáp Công văn số 45/UBND-ĐC ngày 04/07/2026 của UBND phường A về việc xử lý hồ sơ đất đai còn vướng mắc.","mustHaveCanCu":["Mở đầu 'Trả lời (Phúc đáp) Công văn số 45/UBND-ĐC ngày 04/07/2026...'"],"trapChecklist":["Trả lời trực tiếp từng vấn đề người hỏi nêu","Kết thúc lịch sự, xã giao"]},{"id":"cv08_moi_hop","docType":"cv","templateId":"cv_moi_hop","difficulty":"co_ban","signDate":"2026-11-02","docNumberExpected":"Số: .../ĐHM-VP","headerLeft":["BỘ GIÁO DỤC VÀ ĐÀO TẠO","TRƯỜNG ĐẠI HỌC M"],"trichYeuExpected":"V/v mời tham dự Lễ kỷ niệm 30 năm thành lập Trường","signBlockExpected":["HIỆU TRƯỞNG","Trần Xuân Bắc"],"prompt":"Soạn thảo Công văn của Trường Đại học M (trực thuộc Bộ GD&ĐT, ký ngày 02/11/2026, Hiệu trưởng Trần Xuân Bắc ký) mời lãnh đạo UBND thành phố K và đại diện các cơ quan báo chí tham dự Lễ kỷ niệm 30 năm thành lập Trường (ghi rõ thời gian, địa điểm, chương trình, người liên hệ xác nhận).","mustHaveCanCu":["Thời gian, địa điểm, chương trình","Thông tin liên hệ xác nhận / báo vắng"],"trapChecklist":["Kính gửi ≥ 2 nơi phải xuống dòng, gạch đầu dòng thẳng hàng dưới dấu :","Không ghi chữ CV"]},{"id":"ttr01_kinh_phi","docType":"ttr","templateId":"ttr_kinh_phi","difficulty":"trung_binh","signDate":"2026-05-06","docNumberExpected":"Số: .../TTr-UBND","headerLeft":["ỦY BAN NHÂN DÂN","XÃ P"],"trichYeuExpected":"Về việc xin hỗ trợ kinh phí sửa chữa, nâng cấp trụ sở làm việc","signBlockExpected":["TM. ỦY BAN NHÂN DÂN","CHỦ TỊCH","Đặng Quốc Khánh"],"prompt":"Soạn thảo Tờ trình của UBND xã P (ký ngày 06/05/2026, Chủ tịch Đặng Quốc Khánh ký) trình UBND huyện Q xin hỗ trợ kinh phí sửa chữa, nâng cấp trụ sở làm việc đã xuống cấp nghiêm trọng (nêu rõ địa điểm, hạng mục, tổng kinh phí dự trù 1,2 tỷ đồng, nguồn vốn ngân sách cấp/tự cân đối, thời gian thực hiện).","mustHaveCanCu":["Phân tích thực trạng cấp thiết","Tổng kinh phí + nguồn vốn (NSNN / tự cân đối)","Kết thúc: Trân trọng kính trình./."],"trapChecklist":["Số ký hiệu phải có /TTr-UBND","Chỉ cấp dưới gửi cấp trên","Ngày 06 và tháng 05 thêm số 0"]},{"id":"ttr02_du_thao_vb","docType":"ttr","templateId":"ttr_du_thao_vb","difficulty":"nang_cao","signDate":"2026-06-15","docNumberExpected":"Số: .../TTr-STNMT","headerLeft":["ỦY BAN NHÂN DÂN TỈNH X","SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG"],"trichYeuExpected":"Về việc đề nghị ban hành Quyết định Quy chế phối hợp quản lý đất đai","signBlockExpected":["GIÁM ĐỐC","Hồ Ngọc Sơn"],"prompt":"Soạn thảo Tờ trình của Sở Tài nguyên và Môi trường tỉnh X (ký ngày 15/06/2026, Giám đốc Hồ Ngọc Sơn ký) trình UBND tỉnh X dự thảo Quyết định ban hành Quy chế phối hợp quản lý đất đai trên địa bàn tỉnh.","mustHaveCanCu":["Mục mở đầu: Sự cần thiết sửa đổi, bổ sung hoặc ban hành văn bản","Kết thúc: Trân trọng kính trình./."],"trapChecklist":["Trình dự thảo VBQPPL bắt buộc dùng Tờ trình (không dùng Công văn)","Có UBND TỈNH X phía trên"]},{"id":"ttr03_to_chuc","docType":"ttr","templateId":"ttr_to_chuc","difficulty":"trung_binh","signDate":"2026-08-03","docNumberExpected":"Số: .../TTr-CĐZ","headerLeft":["BỘ LAO ĐỘNG - THƯƠNG BINH VÀ XÃ HỘI","TRƯỜNG CAO ĐẲNG Z"],"trichYeuExpected":"Về việc đề xuất thành lập Khoa Công nghệ thông tin","signBlockExpected":["HIỆU TRƯỞNG","Trần Quốc Việt"],"prompt":"Soạn thảo Tờ trình của Trường Cao đẳng Z (ký ngày 03/08/2026, Hiệu trưởng Trần Quốc Việt ký) trình Bộ chủ quản xin phê duyệt đề án thành lập thêm Khoa Công nghệ thông tin và bổ sung chức năng đào tạo ngắn hạn.","mustHaveCanCu":["Phương án nhân sự, cơ sở vật chất","Thuận lợi, khó khăn và giải pháp"],"trapChecklist":["Có tên Bộ chủ quản phía trên tên Trường","Số ký hiệu có /TTr-"]},{"id":"tb01_chu_truong","docType":"tb","templateId":"tb_chu_truong","difficulty":"co_ban","signDate":"2026-12-01","docNumberExpected":"Số: .../TB-UBND","headerLeft":["ỦY BAN NHÂN DÂN","TỈNH X"],"trichYeuExpected":"Về việc lịch nghỉ Tết Nguyên đán năm 2027","signBlockExpected":["TL. CHỦ TỊCH","CHÁNH VĂN PHÒNG","Lê Hoàng Nam"],"prompt":"Soạn thảo Thông báo của UBND tỉnh X (ký ngày 01/12/2026, Chánh Văn phòng Lê Hoàng Nam ký thừa lệnh Chủ tịch) thông báo lịch nghỉ Tết Nguyên đán năm 2027 dựa trên Thông báo của Bộ Lao động - Thương binh và Xã hội.","mustHaveCanCu":["Nhắc tên văn bản cấp trên cần truyền đạt","Thời gian nghỉ cụ thể"],"trapChecklist":["Viết ngắn gọn, tường thuật, không lập luận dài dòng","Số ký hiệu có /TB-"]},{"id":"tb02_ket_luan","docType":"tb","templateId":"tb_ket_luan","difficulty":"trung_binh","signDate":"2026-11-25","docNumberExpected":"Số: .../TB-VP","headerLeft":["ỦY BAN NHÂN DÂN TỈNH X","VĂN PHÒNG"],"trichYeuExpected":"Kết luận của Chủ tịch UBND tỉnh tại cuộc họp giao ban tháng 11 năm 2026","signBlockExpected":["CHÁNH VĂN PHÒNG","Lê Hoàng Nam"],"prompt":"Soạn thảo Thông báo của Văn phòng UBND tỉnh X (ký ngày 25/11/2026, Chánh Văn phòng Lê Hoàng Nam ký) thông báo kết luận của Chủ tịch UBND tỉnh tại cuộc họp giao ban tháng 11/2026 về tiến độ giải ngân vốn đầu tư công.","mustHaveCanCu":["Thời gian, thành phần, người chủ trì","Tóm tắt kết luận + phân công nhiệm vụ"],"trapChecklist":["Có UBND TỈNH X phía trên VĂN PHÒNG","Số ký hiệu có /TB-VP"]},{"id":"tb03_nhiem_vu","docType":"tb","templateId":"tb_nhiem_vu","difficulty":"co_ban","signDate":"2026-10-18","docNumberExpected":"Số: .../TB-ĐHM","headerLeft":["BỘ GIÁO DỤC VÀ ĐÀO TẠO","TRƯỜNG ĐẠI HỌC M"],"trichYeuExpected":"Về việc phát động quyên góp ủng hộ đồng bào bị ảnh hưởng bởi lũ lụt","signBlockExpected":["KT. HIỆU TRƯỞNG","PHÓ HIỆU TRƯỞNG","Trần Xuân Bắc"],"prompt":"Soạn thảo Thông báo của Hiệu trưởng Trường Đại học M (ký ngày 18/10/2026, Phó Hiệu trưởng Trần Xuân Bắc ký thay) phát động đợt quyên góp ủng hộ đồng bào bị ảnh hưởng bởi lũ lụt miền Trung trong toàn thể giảng viên và sinh viên.","mustHaveCanCu":["Mức/hình thức ủng hộ, thời gian và nơi tiếp nhận"],"trapChecklist":["KHÔNG có mục Kính gửi trong Thông báo","Kết thúc bằng dấu ./."]},{"id":"tb04_bo_may","docType":"tb","templateId":"tb_bo_may","difficulty":"trung_binh","signDate":"2026-12-10","docNumberExpected":"Số: .../TB-ĐV","headerLeft":["ĐƠN VỊ SỰ NGHIỆP Y"],"trichYeuExpected":"Về việc thay đổi địa điểm làm việc của Phòng Hành chính - Tổng hợp","signBlockExpected":["GIÁM ĐỐC","Nguyễn Thị Mai Phương"],"prompt":"Soạn thảo Thông báo của Giám đốc Đơn vị sự nghiệp Y (ký ngày 10/12/2026, Giám đốc Nguyễn Thị Mai Phương ký) về việc thay đổi cơ cấu tổ chức và địa điểm làm việc của Phòng Hành chính - Tổng hợp kể từ ngày 01/01/2027.","mustHaveCanCu":["Lý do thay đổi","Nội dung thay đổi","Thời gian bắt đầu áp dụng"],"trapChecklist":["Viết rõ ràng, ngắn gọn","Có dòng Lưu: VT, ... trong Nơi nhận"]},{"id":"tb05_hoat_dong","docType":"tb","templateId":"tb_hoat_dong","difficulty":"co_ban","signDate":"2026-12-15","docNumberExpected":"Số: .../TB-ĐHM","headerLeft":["BỘ GIÁO DỤC VÀ ĐÀO TẠO","TRƯỜNG ĐẠI HỌC M"],"trichYeuExpected":"Về việc thu học phí học kỳ II năm học 2026 - 2027","signBlockExpected":["TL. HIỆU TRƯỞNG","TRƯỞNG PHÒNG KẾ HOẠCH - TÀI CHÍNH","Dương Thanh Tùng"],"prompt":"Soạn thảo Thông báo của Trường Đại học M (ký ngày 15/12/2026, Trưởng phòng Kế hoạch - Tài chính Dương Thanh Tùng ký thừa lệnh Hiệu trưởng) về thời gian, hình thức và mức thu học phí học kỳ II năm học 2026–2027 đối với sinh viên các khóa.","mustHaveCanCu":["Thời gian bắt đầu – kết thúc","Hình thức đóng và mức thu"],"trapChecklist":["Ký TL. HIỆU TRƯỞNG / TRƯỞNG PHÒNG... đúng quy tắc","Không dùng Thông báo thay cho Quyết định cá biệt"]}]};
+const QUESTIONS_ALL = DATA.questionBank;
+let QUESTIONS = QUESTIONS_ALL.filter(q => (q.docType || "qd") === "qd");
+const TEMPLATES = DATA.templates;
+const RULES = DATA.globalRules;
+const templateById = Object.fromEntries(TEMPLATES.map(t => [t.id,t]));
+const questionById = Object.fromEntries(QUESTIONS_ALL.map(q => [q.id,q]));
+const draftStoreKey = "decisionTrainerDrafts_v2";
+let currentDocType = "qd";
+let currentIndex = 0;
+let seconds = 900;
+let timerId = null;
+let reviewOpen = false;
+
+const $ = id => document.getElementById(id);
+const fields = () => [...document.querySelectorAll("[data-field]")];
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function difficultyLabel(v){return ({co_ban:"Cơ bản",trung_binh:"Trung bình",nang_cao:"Nâng cao"})[v]||v||"Chưa phân loại";}
+function fmtDate(iso){
+ if(!iso)return "—";
+ const [y,m,d]=iso.split("-");
+ return `${d}/${m}/${y}`;
+}
+function activeQuestion(){return QUESTIONS[currentIndex];}
+function activeTemplate(){return templateById[activeQuestion().templateId]||{};}
+
+function populateSelect(){
+ $("questionSelect").innerHTML = QUESTIONS.map((q,i)=>
+   `<option value="${i}">${String(i+1).padStart(2,"0")}. ${esc(q.trichYeuExpected||q.id)} · ${esc(difficultyLabel(q.difficulty))}</option>`
+ ).join("");
+ const names={qd:"Quyết định cá biệt",cv:"Công văn",ttr:"Tờ trình",tb:"Thông báo"};
+ $("docTypeSummary").textContent=`${QUESTIONS.length} đề luyện tập · ${names[currentDocType]}`;
+ document.querySelectorAll(".doc-type-tab").forEach(b=>b.classList.toggle("active",b.dataset.doctype===currentDocType));
+}
+function shouldHaveAppendix(q,t){
+ if(t.id==="gian_tiep") return true;
+ if(q.id==="q05_khen_thuong" || q.id==="q08_thanh_lap") return true;
+ return t.hasAttachment===true || t.hasListAttachment===true;
+}
+function appendixLabel(q,t){
+ if(t.id==="gian_tiep") return "Đề yêu cầu Quy chế kèm theo. Trang 2 dùng để soạn văn bản được ban hành kèm theo; bỏ số/ký hiệu và địa danh – ngày tháng theo ghi chú của đề.";
+ if(q.id==="q05_khen_thuong") return "Đề có nhiều tập thể/cá nhân được khen thưởng. Dùng trang 2 để lập danh sách kèm theo.";
+ if(q.id==="q08_thanh_lap") return "Đề có danh sách 06 thành viên. Có thể liệt kê ở Điều 1 hoặc dùng trang 2 làm danh sách thành viên kèm theo.";
+ return "Dạng đề này có thể phát sinh tài liệu hoặc danh sách kèm theo.";
+}
+function renderTemplateDetails(q,t){
+ const canCu=(t.canCuSlots||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+ const structure=(t.articles||t.sections||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+ const flags=[];
+ if(t.forbidVeViec) flags.push("<strong>Không dùng “Về việc”</strong> trong trích yếu.");
+ if(t.mandatoryCanCu) flags.push("Căn cứ bắt buộc: "+esc(t.mandatoryCanCu));
+ if(t.specialHeaderTrap) flags.push(esc(t.specialHeaderTrap));
+ if(t.specialRule) flags.push(esc(t.specialRule));
+ if(t.subCases?.length) flags.push("Biến thể: "+esc(t.subCases.join("; ")));
+ if(t.attachmentSchema?.bodyStructure) flags.push("Cấu trúc văn bản kèm theo: "+esc(t.attachmentSchema.bodyStructure));
+ return `<div><strong>Nhóm:</strong> ${esc(t.name||q.templateId)}</div>
+ <div style="margin-top:7px"><strong>Các nhóm căn cứ nên có</strong><ul>${canCu||"<li>Theo tình huống cụ thể</li>"}</ul></div>
+ <div><strong>${t.docType==="qd"?"Cấu trúc điều khoản gợi ý":"Bố cục nội dung gợi ý"}</strong><ul>${structure||"<li>Soạn theo tình huống</li>"}</ul></div>
+ ${flags.length?`<div class="note">${flags.join("<br><br>")}</div>`:""}`;
+}
+
+function renderQuestion(){
+ const q=activeQuestion(),t=activeTemplate();
+ $("questionSelect").value=String(currentIndex);
+ applyDocTypeLayout(q,t);
+ $("caseTitle").textContent=q.trichYeuExpected||q.id;
+ $("casePrompt").textContent=q.prompt||"";
+ $("difficultyPill").textContent=difficultyLabel(q.difficulty);
+ $("templatePill").textContent=t.name||q.templateId;
+ $("signDate").textContent=fmtDate(q.signDate);
+ const articleCount=(t.articles||[]).length||3;
+ $("articleRange").textContent=q.docType==="qd"?(q.templateId==="dinh_chi_vb"?"2 điều":`${articleCount} điều gợi ý`):"3 đoạn nội dung";
+ $("templateDetails").innerHTML=renderTemplateDetails(q,t);
+ const appendix=shouldHaveAppendix(q,t);
+ $("attachmentControl").hidden=!appendix;
+ $("attachmentDescription").textContent=appendixLabel(q,t);
+ if(appendix){$("paper2").classList.remove("hidden");$("page2Chip").classList.remove("hidden");}
+ else{$("paper2").classList.add("hidden");$("page2Chip").classList.add("hidden");}
+ buildArticleFields(t);
+ applyModes();
+ renderReview(q,t);
+ updateWordCount();
+}
+function buildArticleFields(t){
+ const root=$("articleFields");
+ const count=Math.max(2,Math.min(5,(t.articles||[]).length||3));
+ const old=[];
+ root.querySelectorAll("[data-article-index]").forEach(el=>old[Number(el.dataset.articleIndex)]=el.innerHTML);
+ root.innerHTML="";
+ for(let i=0;i<count;i++){
+  const p=document.createElement("p");
+  p.className="paper-article blank";
+  p.contentEditable="true";
+  p.dataset.articleIndex=String(i);
+  p.dataset.field="article_"+(i+1);
+  if(old[i])p.innerHTML=old[i];
+  root.appendChild(p);
+ }
+ root.querySelectorAll("[contenteditable]").forEach(el=>el.addEventListener("input",updateWordCount));
+}
+function applyDocTypeLayout(q,t){
+ const type=q.docType||"qd";
+ const paper=$("paper1");
+ const title=paper.querySelector(".paper-title");
+ const subject=$("paperSubject");
+ const subjectRule=$("subjectRule");
+ const metaLeft=$("paperMetaLeft");
+ const dateLine=paper.querySelector('[data-field="dateLine"]');
+ const dear=$("dearBlock");
+ const isQD=type==="qd", isCV=type==="cv", isTTR=type==="ttr", isTB=type==="tb";
+
+ // Keep each input node intact so typed content survives when switching layouts.
+ if(isCV){
+  if(subject.parentElement!==metaLeft)metaLeft.appendChild(subject);
+ }else{
+  if(subject.parentElement!==paper){
+   const authority=paper.querySelector(".paper-authority");
+   paper.insertBefore(subject,subjectRule);
+  }
+ }
+ title.classList.toggle("hidden",isCV);
+ subjectRule.classList.toggle("hidden",isCV);
+ paper.querySelector(".paper-authority").classList.toggle("hidden",!isQD);
+ paper.querySelector(".paper-grounds").classList.toggle("hidden",!isQD);
+ paper.querySelector(".paper-decision").classList.toggle("hidden",!isQD);
+ $("articleFields").classList.toggle("hidden",!isQD);
+ $("bodyFields").classList.toggle("hidden",isQD);
+ dear.classList.toggle("hidden",!(isCV||isTTR));
+ $("paperMeta").classList.toggle("cv-meta",isCV);
+ // For a Công văn, trích yếu sits directly below the document number, left of the date line.
+ subject.classList.toggle("cv-subject",isCV);
+ if(isCV){
+  subject.style.textAlign="left";
+  subject.style.fontWeight="normal";
+  subject.style.fontSize="12pt";
+ }else{
+  subject.style.textAlign="";
+  subject.style.fontWeight="";
+  subject.style.fontSize="";
+ }
+ // Tên loại remains an empty editable area; the learner writes it manually.
+ title.dataset.documentType=type;
+ // The blank A4 stays blank: do not prefill quốc hiệu, tiêu ngữ, headings, addressee, or section labels.
+}
+
+function switchDocType(type){
+ saveDraft(false);
+ currentDocType=type;
+ QUESTIONS=QUESTIONS_ALL.filter(q=>(q.docType||"qd")===type);
+ currentIndex=0;
+ populateSelect();
+ renderQuestion();
+ loadDraft();
+ $("reviewPanel").classList.add("hidden");
+ reviewOpen=false;
+ $("revealReview").textContent="Mở đáp án và checklist";
+}
+function applyModes(){
+ const mode=$("theThucMode").value;
+ const order=$("canCuOrder").value;
+ const m=RULES.theThucModes[mode];
+ $("modeNote").textContent=mode==="TT01_2011"
+  ?"Theo ghi chú tài liệu: phần căn cứ chữ đứng; các dòng trên kết thúc bằng dấu chấm phẩy; dòng cuối kết thúc bằng dấu phẩy."
+  :"Theo ghi chú tài liệu: phần căn cứ in nghiêng; các dòng trên kết thúc bằng dấu chấm phẩy; dòng cuối kết thúc bằng dấu chấm.";
+ $("orderNote").textContent=order==="hierarchy"
+  ?"Sắp xếp căn cứ theo hiệu lực pháp lý từ cao xuống thấp; nếu ngang cấp thì văn bản ban hành trước xếp trên."
+  :"Sắp xếp theo logic: căn cứ thẩm quyền → căn cứ nội dung → căn cứ thực tiễn.";
+ const grounds=document.querySelector('[data-field="grounds"]');
+ if(grounds)grounds.style.fontStyle=m?.canCuItalic?"italic":"normal";
+}
+function saveDraft(showMessage=false){
+ const q=activeQuestion();
+ let allDrafts={};
+ try{allDrafts=JSON.parse(localStorage.getItem(draftStoreKey)||"{}");}catch(e){}
+ const values={};
+ fields().forEach(el=>{
+  const key=el.dataset.field;
+  if(key)values[key]=el.innerHTML;
+ });
+ const articleEls=[...document.querySelectorAll("[data-article-index]")];
+ articleEls.forEach(el=>values[el.dataset.field]=el.innerHTML);
+ allDrafts[q.id]=values;
+ try{
+  localStorage.setItem(draftStoreKey,JSON.stringify(allDrafts));
+  if(showMessage)alert("Đã lưu bài làm của đề này trên trình duyệt.");
+ }catch(e){
+  if(showMessage)alert("Trình duyệt đang hạn chế lưu trữ với file offline. Hãy dùng nút Tải bài làm .txt để lưu bản nháp.");
+ }
+}
+function loadDraft(){
+ const q=activeQuestion();
+ let allDrafts={};
+ try{allDrafts=JSON.parse(localStorage.getItem(draftStoreKey)||"{}");}catch(e){}
+ const values=allDrafts[q.id]||{};
+ fields().forEach(el=>{
+  const key=el.dataset.field;
+  el.innerHTML=values[key]||"";
+ });
+ document.querySelectorAll("[data-article-index]").forEach(el=>el.innerHTML=values[el.dataset.field]||"");
+ updateWordCount();
+}
+function changeQuestion(index){
+ saveDraft(false);
+ currentIndex=(index+QUESTIONS.length)%QUESTIONS.length;
+ renderQuestion();
+ loadDraft();
+ reviewOpen=false;
+ $("reviewPanel").classList.add("hidden");
+ $("revealReview").textContent="Mở đáp án và checklist";
+}
+function randomQuestion(){
+ let n=currentIndex;
+ if(QUESTIONS.length>1)while(n===currentIndex)n=Math.floor(Math.random()*QUESTIONS.length);
+ changeQuestion(n);
+}
+function renderReview(q,t){
+ const sections=[];
+ sections.push(`<div class="review-section"><h4>Trích yếu tham chiếu</h4><div class="expected">${esc(q.trichYeuExpected||"Không có dữ liệu trong đề.")}</div></div>`);
+ if(q.docNumberExpected)sections.push(`<div class="review-section"><h4>Dạng số, ký hiệu tham chiếu</h4><div class="expected">${esc(q.docNumberExpected)}</div></div>`);
+ if(q.headerLeft?.length)sections.push(`<div class="review-section"><h4>Header trái tham chiếu</h4><div class="expected">${q.headerLeft.map(esc).join("\n")}</div></div>`);
+ if(q.thamQuyenBanner)sections.push(`<div class="review-section"><h4>Dòng thẩm quyền ban hành</h4><div class="expected">${esc(q.thamQuyenBanner)}</div></div>`);
+ if(q.signBlockExpected?.length)sections.push(`<div class="review-section"><h4>Khối ký tham chiếu</h4><div class="expected">${q.signBlockExpected.map(esc).join("\n")}</div></div>`);
+ if(q.mustHaveCanCu?.length)sections.push(`<div class="review-section"><h4>Các căn cứ / dữ kiện cần đối chiếu</h4><div class="checklist">${q.mustHaveCanCu.map((x,i)=>`<label class="checkitem"><input type="checkbox" class="review-check"><span>${esc(x)}</span></label>`).join("")}</div></div>`);
+ if(q.trapChecklist?.length)sections.push(`<div class="review-section"><h4>Bẫy thể thức và nội dung</h4><div class="checklist">${q.trapChecklist.map((x,i)=>`<label class="checkitem"><input type="checkbox" class="review-check"><span>${esc(x)}</span></label>`).join("")}</div></div>`);
+ if(t.forbidVeViec)sections.push(`<div class="review-section"><div class="note"><strong>Bẫy quan trọng:</strong> không dùng cụm “Về việc” trong trích yếu quyết định gián tiếp.</div></div>`);
+ if(q.signTrapType)sections.push(`<div class="review-section"><h4>Loại bẫy chữ ký</h4><div class="expected">${esc(q.signTrapType)}</div></div>`);
+ if(q.id==="q15_to_tung")sections.push(`<div class="note">Mẫu tố tụng trong ứng dụng chỉ dùng để luyện khung theo tài liệu. Khi thực hành chuyên sâu cần kiểm tra biểu mẫu tố tụng chuyên ngành được áp dụng.</div>`);
+ $("reviewContent").innerHTML=sections.join("");
+ $("reviewContent").querySelectorAll(".review-check").forEach(el=>el.addEventListener("change",updateReviewCount));
+ updateReviewCount();
+}
+function updateReviewCount(){
+ const all=[...document.querySelectorAll(".review-check")];
+ const done=all.filter(x=>x.checked).length;
+ $("reviewCount").textContent=`${done}/${all.length}`;
+}
+function toggleReview(){
+ reviewOpen=!reviewOpen;
+ $("reviewPanel").classList.toggle("hidden",!reviewOpen);
+ $("revealReview").textContent=reviewOpen?"Ẩn đáp án và checklist":"Mở đáp án và checklist";
+}
+function updateWordCount(){
+ const txt=[...document.querySelectorAll(".paper [contenteditable=true]")].map(x=>x.innerText||"").join(" ").trim();
+ const count=txt?txt.split(/\s+/).length:0;
+ $("wordCount").textContent=count+" từ đã viết";
+}
+function resetCurrentDraft(){
+ if(!confirm("Xóa toàn bộ nội dung bài làm của đề hiện tại?"))return;
+ fields().forEach(el=>el.innerHTML="");
+ document.querySelectorAll("[data-article-index]").forEach(el=>el.innerHTML="");
+ saveDraft(false);updateWordCount();
+}
+function clearVisiblePage(){
+ if(!confirm("Làm trắng toàn bộ bài làm, gồm cả trang kèm theo nếu đang có?"))return;
+ document.querySelectorAll(".paper [contenteditable=true]").forEach(el=>el.innerHTML="");
+ saveDraft(false);updateWordCount();
+}
+function setTime(){const mm=Math.floor(seconds/60),ss=seconds%60;$("timer").textContent=String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");}
+function stopTimer(){if(timerId)clearInterval(timerId);timerId=null;}
+function startTimer(){
+ if(timerId)return;
+ timerId=setInterval(()=>{
+  if(seconds>0){seconds--;setTime();}
+  else{stopTimer();alert("Đã hết giờ luyện tập. Hãy mở checklist để tự soát bài.");}
+ },1000);
+}
+function exportTxt(){
+ const pages=[...document.querySelectorAll(".paper:not(.hidden)")];
+ const text=pages.map((p,i)=>`===== TRANG ${i+1} =====\n`+p.innerText).join("\n\n");
+ const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=`bai-lam-${activeQuestion().id}.txt`;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function toggleAppendix(){
+ const isHidden=$("paper2").classList.toggle("hidden");
+ $("page2Chip").classList.toggle("hidden",isHidden);
+}
+
+populateSelect();
+renderQuestion();
+loadDraft();
+
+document.querySelectorAll(".doc-type-tab").forEach(b=>b.addEventListener("click",()=>switchDocType(b.dataset.doctype)));
+$("questionSelect").addEventListener("change",e=>changeQuestion(Number(e.target.value)));
+$("randomBtn").addEventListener("click",randomQuestion);
+$("prevBtn").addEventListener("click",()=>changeQuestion(currentIndex-1));
+$("nextBtn").addEventListener("click",()=>changeQuestion(currentIndex+1));
+$("printBtn").addEventListener("click",()=>window.print());
+$("theThucMode").addEventListener("change",applyModes);
+$("canCuOrder").addEventListener("change",applyModes);
+$("revealReview").addEventListener("click",toggleReview);
+$("toggleAppendix").addEventListener("click",toggleAppendix);
+$("startTimer").addEventListener("click",startTimer);
+$("pauseTimer").addEventListener("click",stopTimer);
+$("resetTimer").addEventListener("click",()=>{stopTimer();seconds=900;setTime();});
+$("clearDraft").addEventListener("click",resetCurrentDraft);
+$("clearPage").addEventListener("click",clearVisiblePage);
+$("downloadTxt").addEventListener("click",exportTxt);
+$("saveDraft").addEventListener("click",()=>saveDraft(true));
+document.addEventListener("input",e=>{
+ if(e.target.matches('[contenteditable="true"]')){
+  updateWordCount();
+  clearTimeout(window.__dtSave);
+  window.__dtSave=setTimeout(()=>saveDraft(false),400);
+ }
+});
+setTime();
+</script>
+</body>
+</html>
